@@ -10,11 +10,12 @@
      1. Ordna has to check a licence and count a 7-day trial. The app does neither yet; the page promises both once live.
      2. The download has to be signed with a Developer ID and notarized (macos/release.sh in Ordna's source).
      3. Ordna needs its own terms and privacy pages, linked from the footer here.
-   The page itself went public on 29 Nov 2026 (in the menu and the sitemap), with the store still switched off. */
+   The page itself went public on 29 Nov 2026. On sale from 30 Nov 2026: 0.10.2, signed and notarized, with the licence
+   check and the trial on (Polar organisation ced769d5-…), terms at /ordna/terms/. */
 window.ORDNA_STORE = {
-  live: false,
-  yearly: { price: '€39', checkout: '' },
-  once: { price: '€89', checkout: '' },
-  download: '',
-  version: '0.9.10'
+  live: true,
+  yearly: { price: '€39', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
+  once: { price: '€89', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
+  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-0.10.2/Ordna-0.10.2-mac.zip',
+  version: '0.10.2'
 };
