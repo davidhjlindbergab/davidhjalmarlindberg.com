@@ -16,5 +16,5 @@ window.ORDNA_STORE = {
   yearly: { price: '€39', checkout: '' },
   once: { price: '€89', checkout: '' },
   download: '',
-  version: '0.9.8'
+  version: '0.9.9'
 };

@@ -3,10 +3,12 @@
    animal. Its mood says what Ordna is doing: idle, working (files in hand), asking (one file
    held up), happy, asleep (paused), worry.
 
-   Its motion is built in three layers so that nothing ever starts over or snaps: the innermost
-   layer sways and breathes in one loop that never changes; the middle layer does the gestures
-   (throwing, catching, eating), each of which begins and ends at rest; the outer layer holds
-   the poses of a mood and eases between them. */
+   It is alive all the time, and nothing in it is a canned loop. Every frame each arm is bent anew,
+   joint by joint, so an arm keeps its length and truly curls; slow waves run from the body out to
+   the tips, a breath opens and closes the arms, and everything that changes (coming near, a mood,
+   a press) goes through a spring, so nothing starts, stops or snaps. On top of that sit the
+   gestures (throwing, catching, eating), each of which begins and ends at rest, and the poses of
+   a mood, which ease from one to the next. */
 "use strict";
 
 const OCTO_NS = "http://www.w3.org/2000/svg";
@@ -77,7 +79,7 @@ function octoTile(t) {
       sv("rect", { x: -7.5, y: -7.8, width: 15, height: 15, rx: 4.2, class: "tile-top" })));
 }
 
-/* size in px; mood one of OCTO_MOODS; opts.tiles: hold files whatever the mood. */
+/* size in px; mood one of OCTO_MOODS; opts.tiles: hold files whatever the mood; opts.still: never moves. */
 function octo(size, mood, opts) {
   const id = "octo" + (++octoCount);
   const parts = { arms: [] };
@@ -87,23 +89,23 @@ function octo(size, mood, opts) {
     const pose = sv("g", { class: "pose " + (a.back ? "back" : "front") + (a.dir > 0 ? " left" : " right") + " " + a.name }, act);
     for (const g of [inner, act, pose]) g.style.transformOrigin = a.root[0] + "px " + a.root[1] + "px";   // through the style object: the page allows no style attributes
     const limb = inner.querySelector(".limb"), tile = inner.querySelector(".tile");
-    parts.arms.push({ name: a.name, dir: a.dir, pose, act, tile, limb, rest: a.d, spine: octoSpine(a.name, a.dir),
-      turn: OCTO_ROUND[a.name + a.dir], holder: tile ? tile.parentNode : null, at: a.tile, bent: false });
+    parts.arms.push(Object.assign({ name: a.name, dir: a.dir, pose, act, tile, limb, rest: a.d, turn: OCTO_ROUND[a.name + a.dir],
+      holder: tile ? tile.parentNode : null, at: a.tile }, octoChain(a.name, a.dir, a.tile)));
     return pose;
   });
   parts.mouth = sv("ellipse", { cx: 60, cy: 58.6, rx: 5.6, ry: 6.6, class: "mouth-open" });
-  parts.look = sv("g", { class: "look" },
-    sv("g", { class: "eye-open" },
-      sv("ellipse", { cx: 48.5, cy: 49, rx: 3.3, ry: 4.2 }), sv("ellipse", { cx: 71.5, cy: 49, rx: 3.3, ry: 4.2 })),
+  parts.eyeOpen = sv("g", { class: "eye-open" },
+    sv("ellipse", { cx: 48.5, cy: 49, rx: 3.3, ry: 4.2 }), sv("ellipse", { cx: 71.5, cy: 49, rx: 3.3, ry: 4.2 }));
+  parts.look = sv("g", { class: "look" }, parts.eyeOpen,
     sv("g", { class: "eye-shut" },
       sv("path", { d: "M45 49.5q4 3.6 8 0" }), sv("path", { d: "M67 49.5q4 3.6 8 0" })));
-  parts.bodyPlay = sv("g", { class: "body-play" },
-    sv("g", { class: "body" },
-      sv("path", { d: OCTO_HEAD, fill: "url(#" + id + ")" }),
-      sv("ellipse", { cx: 46, cy: 26, rx: 10, ry: 4.6, class: "shine", transform: "rotate(-32 46 26)" }),
-      sv("g", { class: "eyes" }, parts.look),
-      sv("path", { class: "mouth", d: "M55.5 57.5q4.5 3.4 9 0" }),
-      parts.mouth));
+  parts.body = sv("g", { class: "body" },
+    sv("path", { d: OCTO_HEAD, fill: "url(#" + id + ")" }),
+    sv("ellipse", { cx: 46, cy: 26, rx: 10, ry: 4.6, class: "shine", transform: "rotate(-32 46 26)" }),
+    sv("g", { class: "eyes" }, parts.look),
+    sv("path", { class: "mouth", d: "M55.5 57.5q4.5 3.4 9 0" }),
+    parts.mouth);
+  parts.bodyPlay = sv("g", { class: "body-play" }, parts.body);
   parts.bodyAct = sv("g", { class: "body-act" }, parts.bodyPlay);
   const svg = sv("svg", { viewBox: "0 0 120 120", "aria-hidden": "true", focusable: "false" },
     sv("defs", {},
@@ -118,6 +120,7 @@ function octo(size, mood, opts) {
   box.style.width = box.style.height = size + "px";
   box.append(svg);
   box.octo = parts;
+  parts.still = !!(opts && opts.still);
   octoMood(box, mood, opts);
   return box;
 }
@@ -125,53 +128,214 @@ function octo(size, mood, opts) {
 const octoStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function octoMood(box, mood, opts) {
-  if (!box) return;
+  if (!box || !box.octo) return;
   const m = OCTO_MOODS.includes(mood) ? mood : "idle";
   if (opts) box.dataset.tiles = opts.tiles ? "1" : "";
-  const set = () => {
-    const keep = ["glad", "eating"].filter((c) => box.classList.contains(c)).map((c) => " " + c).join("");
-    box.className = "octo " + m + (box.dataset.tiles ? " tiles" : "") + (parseFloat(box.style.width) < 44 ? " small" : "") + keep;
-  };
-  const was = box.dataset.mood || "";
+  const keep = ["glad", "eating"].filter((c) => box.classList.contains(c)).map((c) => " " + c).join("");
+  box.className = "octo " + m + (box.dataset.tiles ? " tiles" : "") + (parseFloat(box.style.width) < 44 ? " small" : "") + keep;
   box.dataset.mood = m;
-  if (m === "working" && was !== "working") { set(); octoBusy(box, true); return; }
-  if (was === "working" && m !== "working") { octoBusy(box, false).then(() => { if (box.dataset.mood === m) set(); }); return; }
-  set();
+  octoAlive(box);
 }
 
-/* Working: every arm sorts. The loop is stopped at the end of a swing, never in the middle of one. */
-function octoBusy(box, on) {
-  const P = box.octo;
-  if (on) {
-    if (octoStill() || P.busy) return Promise.resolve();
-    P.busy = P.arms.map((a, i) => a.pose.animate(
-      [{ transform: "rotate(0deg)" }, { transform: "rotate(" + (a.dir * 8) + "deg)" }, { transform: "rotate(" + (a.dir * -6) + "deg)" }, { transform: "rotate(0deg)" }],
-      { duration: 1300, iterations: Infinity, delay: (i % 4) * 110, easing: "ease-in-out" }));
-    return Promise.resolve();
+/* ---- alive --------------------------------------------------------------------------------------
+   An arm is a chain of short joints. At rest each joint has the heading the drawing gave it; alive,
+   every heading is turned a little, more toward the tip, and the chain is laid out again from the
+   root. That keeps the arm's length, so it curls and uncurls instead of stretching. */
+function octoChain(name, dir, tileAt) {
+  const pts = octoSpine(name, dir), len = [], head = [];
+  for (let i = 0; i < OCTO_N; i++) {
+    len.push(Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y));
+    head.push(Math.atan2(pts[i + 1].y - pts[i].y, pts[i + 1].x - pts[i].x));
   }
-  const loops = P.busy || [];
-  P.busy = null;
-  return Promise.all(loops.map((loop) => {
-    const t = loop.effect.getComputedTiming();
-    if (t.currentIteration === null || t.currentIteration === undefined) { loop.cancel(); return null; }
-    loop.effect.updateTiming({ iterations: t.currentIteration + 1 });
-    return loop.finished.catch(() => null);
-  }));
+  let grip = null;                               // where the file sits, as seen from the tip
+  if (tileAt) {
+    const tip = pts[OCTO_N], h = head[OCTO_N - 1], dx = tileAt[0] - tip.x, dy = tileAt[1] - tip.y;
+    grip = [dx * Math.cos(-h) - dy * Math.sin(-h), dx * Math.sin(-h) + dy * Math.cos(-h), h];
+  }
+  return { root: [pts[0].x, pts[0].y], len, head, grip, whip: [{ x: 0, v: 0 }, { x: 0, v: 0 }, { x: 0, v: 0 }], calm: { x: 0, v: 0 }, calmTo: 0, carry: { x: 0, v: 0 } };
+}
+
+/* A spring: x goes toward `to`, w is how fast (rad/s), z how damped (1 = no overshoot). */
+function octoSpring(s, to, dt, w, z) {
+  const n = dt > 0.02 ? 2 : 1, h = dt / n;
+  for (let i = 0; i < n; i++) { s.v += (-w * w * (s.x - to) - 2 * z * w * s.v) * h; s.x += s.v * h; }
+  return s.x;
+}
+
+/* What each mood asks of the body: how lively, how fast, how much the arms hang, how busy they are. */
+const OCTO_WAYS = { idle: [0.46, 1, 0, 0], working: [0.7, 1.12, 0, 1], asking: [0.5, 1, 0, 0], happy: [0.7, 1.1, 0, 0], asleep: [0.2, 0.52, 1, 0], worry: [0.56, 1.22, 0.25, 0] };
+const OCTO_LIVE = new Set();
+const OCTO_PTR = { x: 0, y: 0, at: -1e9 };
+let octoRaf = 0, octoLast = 0;
+
+function octoFlow(box) {
+  const P = box.octo;
+  if (!P.flow) {
+    const seed = octoCount * 2.399;              // so two animals on one page never move as one
+    P.flow = { t: seed * 3, wave: seed, breath: seed * 0.7, work: seed, excite: 0, think: false, born: performance.now(), seen: 0,
+      energy: { x: 0.46, v: 0 }, speed: { x: 1, v: 0 }, droop: { x: 0, v: 0 }, busy: { x: 0, v: 0 }, lift: { x: 0, v: 0 }, squash: { x: 0, v: 0 },
+      lean: { x: 0, v: 0 }, gx: 0, gy: 0, blink: -1, blinkAt: 1.5 + (seed % 3), kicks: [] };
+  }
+  return P.flow;
+}
+function octoAlive(box) {
+  if (!box || !box.octo || box.octo.still || octoStill()) return;
+  octoFlow(box);
+  OCTO_LIVE.add(box);
+  if (!octoRaf && !document.hidden) { octoLast = performance.now(); octoRaf = requestAnimationFrame(octoFrame); }
+}
+function octoFrame(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - octoLast) / 1000));
+  octoLast = now;
+  for (const box of OCTO_LIVE) {
+    const f = box.octo.flow;
+    if (!box.isConnected) {                      // taken off the page: forgotten, unless it was only just made
+      if (f.seen ? now - f.seen > 3000 : now - f.born > 10000) OCTO_LIVE.delete(box);
+      continue;
+    }
+    f.seen = now;
+    octoStep(box, dt, now);
+  }
+  octoRaf = OCTO_LIVE.size && !document.hidden ? requestAnimationFrame(octoFrame) : 0;
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && OCTO_LIVE.size && !octoRaf) { octoLast = performance.now(); octoRaf = requestAnimationFrame(octoFrame); } });
+window.addEventListener("pointermove", (e) => { OCTO_PTR.x = e.clientX; OCTO_PTR.y = e.clientY; OCTO_PTR.at = performance.now(); }, { passive: true });
+
+function octoStep(box, dt, now) {
+  const P = box.octo, f = P.flow, r = box.getBoundingClientRect();
+  if (!r.width || r.bottom < -40 || r.top > window.innerHeight + 40) return;      // hidden or out of sight: nothing to draw
+  const way = OCTO_WAYS[box.dataset.mood] || OCTO_WAYS.idle;
+  const excite = Math.max(f.excite, f.think ? 0.55 : 0);
+  const E = Math.max(0, octoSpring(f.energy, way[0] + 0.52 * excite, dt, 3.1, 1));
+  const speed = octoSpring(f.speed, way[1], dt, 2.2, 1), droop = octoSpring(f.droop, way[2], dt, 2.2, 1), busy = octoSpring(f.busy, way[3], dt, 2.6, 1);
+  const lift = octoSpring(f.lift, excite, dt, 4.2, 0.72);
+  const squash = octoSpring(f.squash, 0, dt, 15.5, 0.3);
+  f.t += dt;
+  f.wave += dt * (1.12 + 0.3 * Math.min(1.2, E)) * speed;     // one wave takes five seconds to run out an arm; a little quicker when lively
+  f.breath += dt * 0.92 * speed;
+  f.work += dt * 4.4 * busy;
+  const B = Math.sin(f.breath), B2 = Math.sin(f.breath - 1.05);
+
+  // where it looks: at the pointer when that moved lately, around the room when not, up into its thoughts when asked something
+  let gx, gy, near = 0;
+  if (f.think) { gx = 1.9 * Math.cos(f.t * 1.25); gy = -2.1 + 0.6 * Math.sin(f.t * 1.25); }
+  else if (now - OCTO_PTR.at < 3200) {
+    const dx = OCTO_PTR.x - (r.left + r.width / 2), dy = OCTO_PTR.y - (r.top + r.height * 0.42), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 170) * 2.7;
+    gx = dx / d * k; gy = dy / d * k * 0.8;
+    near = Math.max(0, 1 - d / 420);
+  } else { gx = 1.3 * Math.sin(f.t * 0.29) + 0.5 * Math.sin(f.t * 0.83); gy = 0.5 * Math.sin(f.t * 0.21 + 1) - 0.2; }
+  const ease = 1 - Math.exp(-dt / 0.17);
+  f.gx += (gx - f.gx) * ease; f.gy += (gy - f.gy) * ease;
+  P.look.style.transform = "translate(" + f.gx.toFixed(2) + "px," + f.gy.toFixed(2) + "px)";
+  const lean = octoSpring(f.lean, (f.gx / 2.7) * (0.35 + 0.65 * Math.max(excite, near)), dt, 3.4, 0.8);
+
+  // a blink now and then; sometimes two
+  if (f.blink < 0 && f.t >= f.blinkAt) { f.blink = 0; f.blinkAt = f.t + (Math.random() < 0.22 ? 0.34 : 2.4 + Math.random() * 4.2); }
+  let lid = 1;
+  if (f.blink >= 0) { f.blink += dt / 0.17; if (f.blink >= 1) f.blink = -1; else lid = 1 - 0.93 * Math.pow(Math.sin(Math.PI * f.blink), 0.8); }
+  const big = box.classList.contains("small") ? 1.3 : 1;
+  P.eyeOpen.style.transform = "scale(" + big + "," + (big * lid).toFixed(3) + ")";
+
+  // the body breathes, and floats a moment after each breath, as if the breath had pushed it
+  const breath = 0.013 + 0.007 * E;
+  P.body.style.transform = "scale(" + (1 + breath * 0.8 * B + squash * 0.9).toFixed(4) + "," + (1 - breath * B - squash).toFixed(4) + ")";
+  P.all.style.transform = "translate(" + (0.5 * Math.sin(f.wave * 0.31 + 2) + lean * 0.9).toFixed(2) + "px," +
+    (-(0.9 + 0.8 * E) * B2 - 2.3 * lift + 1.4 * droop + squash * 9).toFixed(2) + "px) rotate(" + (1.1 * Math.sin(f.wave * 0.43) * (1 - 0.6 * droop) + 2.1 * lean).toFixed(2) + "deg)";
+
+  // pushes: a press, a catch, a swallow. Each is given over a few frames, not in one, so even a flick has a soft start
+  for (let i = f.kicks.length - 1; i >= 0; i--) {
+    const k = f.kicks[i];
+    if (f.t < k.at) continue;
+    const part = Math.min(k.left, k.push * dt / k.over);
+    k.to.v += part * k.sign; k.left -= part;
+    if (k.left <= 1e-6) f.kicks.splice(i, 1);
+  }
+
+  const mood = box.dataset.mood, tiles = !!box.dataset.tiles;
+  for (const arm of P.arms) {
+    // the flick travels: the root moves first, the middle follows it, the tip follows the middle and swings past
+    const w0 = octoSpring(arm.whip[0], 0, dt, 11.5, 0.46), w1 = octoSpring(arm.whip[1], w0 * 1.25, dt, 8.6, 0.4), w2 = octoSpring(arm.whip[2], w1 * 1.35, dt, 6.8, 0.36);
+    // an arm with a file in it carries it: steadier, and held a little out from the body so the file is always in view
+    const holds = arm.holder && (mood === "working" || (arm.name === "a" && (tiles || (mood === "asking" && arm.dir < 0))));
+    const carry = octoSpring(arm.carry, holds ? 1 : 0, dt, 5, 1);
+    const quiet = (1 - 0.8 * octoSpring(arm.calm, arm.calmTo, dt, 7, 1)) * (1 - 0.5 * carry);
+    const ph = arm.turn * 0.785, amp = E * quiet;
+    const root = arm.dir * ((0.05 + 0.04 * E) * B * (1 - 0.7 * droop) + 0.07 * lift - 0.15 * droop + 0.1 * carry) - 0.085 * lean;
+    const swing = busy * 0.2 * quiet;
+    const pts = [arm.root.slice()];
+    let x = arm.root[0], y = arm.root[1], turn = 0;
+    for (let i = 0; i < OCTO_N; i++) {
+      const s = (i + 0.5) / OCTO_N, s2 = s * s;
+      turn = root
+        + arm.dir * (amp * (0.05 + 0.62 * Math.pow(s, 1.3)) * Math.sin(f.wave - 3.3 * s - ph)                       // the long wave, out from the body
+          + amp * 0.2 * s2 * Math.sin(f.wave * 1.618 - 5.2 * s + ph * 1.9 + 1)                                      // a second, never in step with the first
+          + amp * 0.1 * s2 * s * Math.sin(f.wave * 2.71 - 7 * s - ph * 0.6)                                         // a shiver at the very tip
+          - droop * 0.26 * s
+          + swing * (0.5 + 0.5 * s) * Math.sin(f.work - 1.3 * s - arm.turn * 2.356)
+          + w0 * (1 - s) * (1 - s) + w1 * 2 * s * (1 - s) + w2 * s2)
+        - 0.05 * lean * s;
+      const h = arm.head[i] + turn;
+      x += arm.len[i] * Math.cos(h); y += arm.len[i] * Math.sin(h);
+      pts.push([x, y]);
+    }
+    arm.limb.setAttribute("d", octoOutline(pts));
+    if (arm.holder) {
+      const h = arm.head[OCTO_N - 1] + turn, g = arm.grip, c = Math.cos(h), sn = Math.sin(h);
+      arm.holder.setAttribute("transform", "translate(" + (x + g[0] * c - g[1] * sn).toFixed(2) + " " + (y + g[0] * sn + g[1] * c).toFixed(2) + ") rotate(" + (arm.at[2] + (h - g[2]) * 57.2958).toFixed(1) + ")");
+    }
+  }
+}
+
+/* Push a spring: `push` of speed, spread over `over` seconds, starting `wait` seconds from now. */
+function octoPush(box, to, push, wait, over) {
+  const f = box.octo.flow;
+  if (f) f.kicks.push({ to, at: f.t + (wait || 0), push: Math.abs(push), left: Math.abs(push), sign: push < 0 ? -1 : 1, over: over || 0.07 });
+}
+
+/* How excited it is: 0 left alone, 1 you are right there. It swells and settles; it never jumps. */
+function octoEnergy(box, target) { if (box && box.octo) { octoAlive(box); if (box.octo.flow) box.octo.flow.excite = Math.max(0, Math.min(1, target)); } }
+/* The eyes follow the pointer by themselves; kept so older callers still work. */
+function octoLook(box) { if (box && box.octo) octoAlive(box); }
+/* Thinking about what you asked: the eyes go up and round. */
+function octoThink(box, on) { if (box && box.octo) { octoAlive(box); if (box.octo.flow) box.octo.flow.think = !!on; } }
+/* A hand that is busy with a gesture keeps still otherwise, so the gesture reads. */
+function octoCalm(arms, ms) {
+  for (const a of arms) { a.calmTo = 1; clearTimeout(a.calmT); a.calmT = setTimeout(() => { a.calmTo = 0; }, ms); }
 }
 
 const octoHands = (box) => [box.octo.arms.find((a) => a.name === "a" && a.dir > 0), box.octo.arms.find((a) => a.name === "a" && a.dir < 0)];
 const octoSpot = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width]; };
 const rot = (deg) => ({ transform: "rotate(" + deg + "deg)" });
 
-/* A glad moment: eyes closed, a small smile, a lift. Begins and ends at rest. */
+/* Pressed: the body gives like something soft, and a flick runs round the arms and out to their tips. */
+function octoPoke(box, free) {
+  if (!box || !box.octo) return;
+  box.classList.add("glad");
+  setTimeout(() => box.classList.remove("glad"), 560);
+  if (octoStill() || box.octo.still) return;
+  octoAlive(box);
+  const f = box.octo.flow;
+  if (!f) return;
+  octoPush(box, f.squash, 1.2, 0, 0.06);         // pushes, not jumps: the springs take it from here
+  octoPush(box, f.energy, 1.5, 0, 0.2);
+  octoPush(box, f.lift, 2.4, 0.08, 0.12);
+  for (const arm of box.octo.arms) {             // each arm a moment after the one beside it: the flick runs round the body
+    if (free === false && arm.calmTo) continue;
+    octoPush(box, arm.whip[0], 4.8 + 0.9 * Math.sin(arm.turn * 1.7), 0.035 * arm.turn, 0.08);
+  }
+}
+
+/* A glad moment: eyes closed, a small smile, a lift, and the arms fly up. Begins and ends at rest. */
 function octoCheer(box) {
   if (!box || !box.octo || box.classList.contains("glad")) return;
   box.classList.add("glad");
   setTimeout(() => box.classList.remove("glad"), 1100);
-  if (octoStill()) return;
-  box.octo.bodyAct.animate([{ transform: "none" }, { transform: "translateY(-6px)", offset: 0.4 }, { transform: "translateY(0.8px) scale(1.02,.98)", offset: 0.78 }, { transform: "none" }],
-    { duration: 700, easing: "cubic-bezier(.3,.1,.3,1)" });
-  for (const a of box.octo.arms) a.act.animate([rot(0), rot(a.dir * 11), rot(a.dir * -2), rot(0)], { duration: 760, easing: "ease-in-out" });
+  if (octoStill() || box.octo.still) return;
+  octoAlive(box);
+  const f = box.octo.flow;
+  if (!f) return;
+  octoPush(box, f.lift, 5.5, 0, 0.12); octoPush(box, f.squash, -0.55, 0, 0.1); octoPush(box, f.energy, 1.2, 0, 0.2);
+  for (const arm of box.octo.arms) octoPush(box, arm.whip[0], 5.2, 0.02 * arm.turn, 0.09);
 }
 
 /* Throw n files, one hand after the other: the arm draws back with the file in it, whips
@@ -193,6 +357,7 @@ function octoThrow(box, n, release) {
       setTimeout(() => {
         const from = octoSpot(hand.tile);
         hand.pose.classList.remove("hold");
+        if (P.flow) octoPush(box, hand.whip[1], hand.dir * 2.6, 0, 0.06);    // the arm follows through after the file has left it
         release(j * 2 + h, from);
       }, start + t0 + beat * at);
     }
@@ -202,6 +367,7 @@ function octoThrow(box, n, release) {
     hand.act.animate(frames, { duration: length, delay: start });
     total = Math.max(total, start + length);
   });
+  octoCalm(hands.slice(0, Math.min(2, n)), total);
   const lean = [{ transform: "none" }];
   for (let i = 0; i < n; i++) {
     lean.push({ transform: "translateY(1.6px) scale(1.015,.975)", offset: (i * (beat / 2) + beat * 0.4) / total });
@@ -215,13 +381,18 @@ function octoThrow(box, n, release) {
 /* Reach up for files on their way in. caught(h) puts one in hand h for a moment. */
 function octoReach(box, ms) {
   const hands = octoHands(box);
+  octoCalm(hands, ms);
   for (const hand of hands) {
     hand.act.animate([Object.assign(rot(0), { easing: "cubic-bezier(.3,0,.3,1)" }), Object.assign(rot(hand.dir * 22), { offset: Math.min(0.4, 260 / ms) }),
       Object.assign(rot(hand.dir * 22), { offset: 1 - Math.min(0.35, 320 / ms), easing: "cubic-bezier(.4,0,.3,1)" }), rot(0)], { duration: ms });
   }
   return {
     spot: (h) => octoSpot(hands[h % 2].tile),
-    caught: (h) => { const p = hands[h % 2].pose; p.classList.add("hold"); setTimeout(() => p.classList.remove("hold"), 430); },
+    caught: (h) => {
+      const hand = hands[h % 2], p = hand.pose;
+      p.classList.add("hold"); setTimeout(() => p.classList.remove("hold"), 430);
+      if (box.octo.flow) octoPush(box, hand.whip[2], -hand.dir * 2.2, 0, 0.05);   // the hand gives under what lands in it
+    },
   };
 }
 
@@ -231,12 +402,13 @@ function octoEat(box) {
   box.classList.add("eating");
   const open = m.animate([{ transform: "scale(0)" }, { transform: "scale(1.08)", offset: 0.7 }, { transform: "scale(1)" }], { duration: 200, fill: "forwards", easing: "ease-out" });
   const hands = octoHands(box);
+  octoCalm(hands, 60000);
   const hold = hands.map((hand) => hand.act.animate([rot(0), rot(hand.dir * 13)], { duration: 240, fill: "forwards", easing: "cubic-bezier(.3,0,.3,1)" }));
   return {
     spot: () => octoSpot(m),
     bite: () => {
       m.animate([{ transform: "scale(1)" }, { transform: "scale(1.12,.28)", offset: 0.45 }, { transform: "scale(1)" }], { duration: 190, easing: "ease-in-out" });
-      P.bodyAct.animate([{ transform: "none" }, { transform: "translateY(1.4px) scale(1.02,.975)", offset: 0.45 }, { transform: "none" }], { duration: 190, easing: "ease-in-out" });
+      if (P.flow) octoPush(box, P.flow.squash, 0.45, 0, 0.05); else P.bodyAct.animate([{ transform: "none" }, { transform: "translateY(1.4px) scale(1.02,.975)", offset: 0.45 }, { transform: "none" }], { duration: 190, easing: "ease-in-out" });
     },
     done: () => {
       const shut = m.animate([{ transform: "scale(1)" }, { transform: "scale(0)" }], { duration: 170, fill: "forwards", easing: "ease-in" });
@@ -245,82 +417,9 @@ function octoEat(box) {
         const back = hand.act.animate([rot(hand.dir * 13), rot(0)], { duration: 380, fill: "forwards", easing: "cubic-bezier(.3,0,.3,1)" });
         back.finished.then(() => { hold[i].cancel(); back.cancel(); }).catch(() => null);
       });
-      P.bodyAct.animate([{ transform: "none" }, { transform: "translateY(2px) scale(1.03,.96)", offset: 0.3 }, { transform: "translateY(-2.4px) scale(.985,1.025)", offset: 0.62 }, { transform: "none" }],
-        { duration: 520, delay: 120, easing: "ease-in-out" });
+      octoCalm(hands, 380);
+      if (P.flow) octoPush(box, P.flow.squash, 0.7, 0, 0.08);    // the swallow
       setTimeout(() => octoCheer(box), 560);
     },
   };
-}
-
-/* ---- alive: arms that flow, a body that floats, eyes that follow -------------------------------
-   Not a canned animation: every frame the arms are bent anew along a travelling wave, and how
-   strong the wave is ("energy") eases toward what was asked for. So it swells when you come near
-   and settles when you leave, with no beginning or end to see. */
-function octoFlow(box) {
-  const P = box.octo;
-  if (!P.flow) P.flow = { energy: 0, target: 0, surge: 0, clock: 0, lx: 0, ly: 0, at: null, seen: 0, raf: 0, last: 0 };
-  return P.flow;
-}
-function octoEnergy(box, target) { if (box && box.octo) { octoFlow(box).target = target; octoRun(box); } }
-function octoLook(box, x, y) { if (box && box.octo) { const f = octoFlow(box); f.at = [x, y]; f.seen = performance.now(); octoRun(box); } }
-function octoRun(box) {
-  const P = box.octo, f = octoFlow(box);
-  if (f.raf || octoStill()) return;
-  f.last = performance.now();
-  const tick = (now) => {
-    const dt = Math.min(50, now - f.last);
-    f.last = now;
-    f.surge *= Math.exp(-dt / 900);              // a press swells the wave and lets it die away; nothing jumps
-    f.energy += (f.target + f.surge - f.energy) * (1 - Math.exp(-dt / 460));
-    const E = f.energy;
-    f.clock += dt * (0.00066 + 0.0002 * Math.min(1.6, E));      // slow: one wave takes about three seconds to pass
-    let lx = 0, ly = 0;
-    const looking = f.at && now - f.seen < 2600;
-    if (looking) {
-      const r = box.getBoundingClientRect(), dx = f.at[0] - (r.left + r.width / 2), dy = f.at[1] - (r.top + r.height * 0.42), d = Math.hypot(dx, dy) || 1;
-      const k = Math.min(1, d / 170) * 2.7;
-      lx = dx / d * k; ly = dy / d * k * 0.8;
-    }
-    const ease = 1 - Math.exp(-dt / 150);
-    f.lx += (lx - f.lx) * ease; f.ly += (ly - f.ly) * ease;
-    P.look.style.transform = "translate(" + f.lx.toFixed(2) + "px," + f.ly.toFixed(2) + "px)";
-    const on = E > 0.004;
-    P.all.style.transform = on ? "translateY(" + (-2.2 * Math.min(1.3, E) + 0.9 * E * Math.sin(f.clock * 1.3)).toFixed(2) + "px) rotate(" + (f.lx * 0.7 * Math.min(1, E)).toFixed(2) + "deg)" : "";
-    for (const arm of P.arms) {
-      if (!on) {
-        if (arm.bent) { arm.limb.setAttribute("d", arm.rest); if (arm.holder) arm.holder.setAttribute("transform", "translate(" + arm.at[0] + " " + arm.at[1] + ") rotate(" + arm.at[2] + ")"); arm.bent = false; }
-        continue;
-      }
-      const pts = [];
-      let off = 0;
-      for (const p of arm.spine) {
-        off = arm.dir * E * (7.4 * Math.pow(p.s, 1.45) * Math.sin(f.clock * 2.1 - arm.turn * 0.78 - 3.1 * p.s) + 0.8 * Math.pow(p.s, 2) * Math.sin(f.clock * 2.9 + arm.turn * 1.9 - 4.2 * p.s));
-        pts.push([p.x + p.nx * off, p.y + p.ny * off]);
-      }
-      arm.limb.setAttribute("d", octoOutline(pts));
-      if (arm.holder) {
-        const tip = arm.spine[OCTO_N];
-        arm.holder.setAttribute("transform", "translate(" + (arm.at[0] + tip.nx * off).toFixed(2) + " " + (arm.at[1] + tip.ny * off).toFixed(2) + ") rotate(" + (arm.at[2] + off * 1.6).toFixed(1) + ")");
-      }
-      arm.bent = true;
-    }
-    const settled = !on && f.target === 0 && f.surge < 0.01 && !looking && Math.hypot(f.lx, f.ly) < 0.03;
-    f.raf = settled ? 0 : requestAnimationFrame(tick);
-    if (settled) { P.look.style.transform = ""; f.lx = f.ly = 0; }
-  };
-  f.raf = requestAnimationFrame(tick);
-}
-
-/* Pressed: a squeeze, a glad blink, and a surge through the arms. */
-function octoPoke(box, free) {
-  if (!box || !box.octo || octoStill()) return;
-  const f = octoFlow(box);
-  f.surge = 1.25;
-  octoRun(box);
-  if (free !== false) {
-    box.octo.bodyAct.animate([{ transform: "none" }, { transform: "translateY(2.4px) scale(1.07,.92)", offset: 0.22 }, { transform: "translateY(-3.4px) scale(.96,1.05)", offset: 0.52 },
-      { transform: "translateY(.6px) scale(1.015,.985)", offset: 0.8 }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.3,.1,.3,1)" });
-  }
-  box.classList.add("glad");
-  setTimeout(() => box.classList.remove("glad"), 520);
 }

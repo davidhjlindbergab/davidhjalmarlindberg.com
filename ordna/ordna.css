@@ -126,9 +126,9 @@ footer .name { display: flex; align-items: center; gap: 9px; color: var(--ink); 
 footer .name img { width: 26px; height: 26px; }
 
 /* ---- the octopus ---------------------------------------------------------------------------- */
-/* Three layers, so nothing starts over or snaps: .arm and .body loop for ever and are never
-   changed; .act and .body-act carry the gestures, run from the script; .pose and .body-pose hold
-   a mood's pose and ease between them. */
+/* Its life is drawn by the script, frame by frame (octo.js): the arms' curl, the breath, the float,
+   the blink. Here are only its colours, the gestures' layers (.act, .body-act) and a mood's pose
+   (.pose, .body-pose), which eases from one to the next. Without the script it is a still drawing. */
 .octo { display: inline-block; line-height: 0; flex: none; transition: opacity .5s ease; }
 .octo svg { width: 100%; height: 100%; overflow: visible; display: block; stroke: none; fill: none; }
 .octo svg * { stroke: none; }
@@ -146,20 +146,14 @@ footer .name img { width: 26px; height: 26px; }
 .octo .tile { opacity: 0; transform: scale(.3); transition: opacity .1s ease, transform .2s cubic-bezier(.3, 1.7, .5, 1); }
 .octo.tiles .a .tile, .octo.working .tile, .octo.asking .a.right .tile, .octo .hold .tile { opacity: 1; transform: none; }
 
-.octo .body { transform-origin: 60px 66px; animation: octo-bob 5s ease-in-out infinite; }
+.octo .body { transform-origin: 60px 67px; }      /* it breathes from where the arms join, so the two never part */
 .octo .body-act, .octo .body-play, .octo .body-pose, .octo .all { transform-origin: 60px 70px; }
-.octo .all { transform-box: view-box; }
-.octo .arm { animation: octo-sway 5s ease-in-out infinite; }
-.octo .n1 { animation-delay: -1.25s; } .octo .n2 { animation-delay: -2.5s; } .octo .n3 { animation-delay: -3.75s; }
-.octo .eye-open { transform-origin: 60px 49px; animation: octo-blink 6.2s infinite; }
-@keyframes octo-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.8px); } }
-@keyframes octo-sway { 0%, 100% { transform: rotate(calc(var(--d) * -3.5deg)); } 50% { transform: rotate(calc(var(--d) * 4.5deg)); } }
-@keyframes octo-blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+.octo .all { transform-box: view-box; will-change: transform; }
+.octo .eye-open { transform-origin: 60px 49px; }
 
 .octo .pose, .octo .body-pose, .octo .eyes { transition: transform .55s cubic-bezier(.3, .1, .3, 1); }
 .octo.asking .pose.a.right { transform: rotate(-17deg); }
 .octo.asking .body-pose { transform: rotate(3deg); }
-.octo.asleep .pose { transform: rotate(calc(var(--d) * -8deg)); }
 .octo.asleep { opacity: .8; }
 .octo.worry .eyes { transform: translate(-2.2px, 1.6px); }
 
@@ -172,10 +166,10 @@ footer .name img { width: 26px; height: 26px; }
 
 /* in the sidebar and other small places: bolder eyes, no highlight */
 .octo.small .shine { display: none; }
-.octo.small .eye-open { animation: none; transform: scale(1.3); }
+.octo.small .eye-open { transform: scale(1.3); }
 .octo.small svg .mouth, .octo.small svg .eye-shut path { stroke-width: 3.6; }
 
-@media (prefers-reduced-motion: reduce) { .octo .body, .octo .arm, .octo .eye-open, .octo.happy .body-act { animation: none !important; } .octo .pose, .octo .body-pose, .octo .eyes, .octo .tile { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .octo.happy .body-act { animation: none !important; } .octo .pose, .octo .body-pose, .octo .eyes, .octo .tile { transition: none; } }
 
 .cube { position: fixed; left: 0; top: 0; width: 20px; height: 20px; border-radius: 6px; background: var(--marker); z-index: 60; pointer-events: none;
   box-shadow: inset 0 -3px 0 var(--marker-deep), 0 4px 10px rgba(36, 24, 84, .25); will-change: transform; }
