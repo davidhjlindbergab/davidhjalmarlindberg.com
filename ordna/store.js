@@ -10,7 +10,7 @@
      1. Ordna has to check a licence and count a 7-day trial. The app does neither yet; the page promises both once live.
      2. The download has to be signed with a Developer ID and notarized (macos/release.sh in Ordna's source).
      3. Ordna needs its own terms and privacy pages, linked from the footer here.
-     4. Take `noindex` out of /ordna/index.html, and add the page to sitemap.xml and to the site's menus. */
+   The page itself went public on 29 Nov 2026 (in the menu and the sitemap), with the store still switched off. */
 window.ORDNA_STORE = {
   live: false,
   yearly: { price: '€39', checkout: '' },
