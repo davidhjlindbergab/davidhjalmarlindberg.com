@@ -194,6 +194,7 @@ h3 { position: relative; font-size: 28px; font-weight: 600; line-height: 1.14286
 .featured .caption p { grid-area: 1 / 2; margin: 0; font-size: 21px; line-height: 1.19048; letter-spacing: .011em; }
 .featured .discipline { grid-column: 3; font-size: 12px; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px 20px; }
+.project-grid > .project:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .dinos { margin-top: 80px; }
 .dinos .wide { aspect-ratio: 2.4 / 1; }
 .dinos .wide img { object-position: 50% 50%; }
