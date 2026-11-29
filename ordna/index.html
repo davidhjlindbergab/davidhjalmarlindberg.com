@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ordna · Every file, in its place</title>
+<meta name="description" content="Ordna reads every file that lands on your Mac, understands which project it belongs to and files it there, with the reason shown and one press to take it back. Nothing leaves your computer.">
+<!-- Until Ordna is on sale: see store.js for what to change the day it is. -->
+<meta name="theme-color" content="#120f20">
+<link rel="canonical" href="https://davidhjalmarlindberg.com/ordna/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Ordna">
+<meta property="og:title" content="Ordna · Every file, in its place">
+<meta property="og:description" content="Ordna reads every file that lands on your Mac, understands which project it belongs to and files it there. Nothing leaves your computer.">
+<meta property="og:url" content="https://davidhjalmarlindberg.com/ordna/">
+<meta property="og:image" content="https://davidhjalmarlindberg.com/ordna/images/ordna-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ordna's mark, a violet octopus holding a gold file in each raised arm, beside the name Ordna.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/ordna-icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="images/ordna-touch-180.png">
+<link rel="stylesheet" href="ordna.css?v=0.9.9">
+<script src="store.js"></script>
+<script src="/stats.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#top"><img src="images/ordna-icon-64.png" alt="" width="28" height="28">Ordna</a>
+    <a class="by" href="/">by David Hjalmar Lindberg</a>
+    <a class="hop" href="#how">How it decides</a>
+    <a class="hop" href="#safe">Safe</a>
+    <a class="hop" href="#shared">Shared folders</a>
+    <a class="hop" href="#octopus">The octopus</a>
+    <a class="hop" href="#get"><span data-or-price="yearly">€39</span> a year</a>
+    <a class="go" href="#get">Get Ordna</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="open">
+    <div class="wrap">
+      <div>
+        <h1>Every file, in its place. By&nbsp;itself.</h1>
+        <p class="lead">Ordna reads every file that lands on your Mac, understands which project it belongs to, and files it there. Each move comes with its reason, and one press takes it back.</p>
+        <div class="ctas">
+          <a class="btn solid" data-or-try href="mailto:me@davidhjalmarlindberg.com?subject=Ordna%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Ordna%20is%20on%20sale.">Tell me when it's on sale</a>
+          <a class="btn" href="#how">See how it decides</a>
+        </div>
+        <p class="fine" data-or-live="Free for 7 days. Then €39 a year, or €89 once. For the Mac, macOS 12 or later.">€39 a year, or €89 once. On sale soon. For the Mac, macOS 12 or later.</p>
+      </div>
+      <div class="desk" id="desk" aria-label="The octopus sorts loose files into three projects">
+        <span class="tag">Downloads</span>
+        <div class="shelves" aria-hidden="true">
+          <div class="shelf"><b>Client film</b><em>0</em><span></span></div>
+          <div class="shelf"><b>Taxes 2026</b><em>0</em><span></span></div>
+          <div class="shelf"><b>House plans</b><em>0</em><span></span></div>
+        </div>
+        <button class="who" id="who" type="button" aria-label="Ordna's octopus"></button>
+        <div class="pile" aria-hidden="true">
+          <i style="left:2%;bottom:0"></i><i style="left:22%;bottom:0;transform:rotate(8deg)"></i><i style="left:43%;bottom:0"></i><i style="left:64%;bottom:0;transform:rotate(-6deg)"></i>
+          <i style="left:12%;bottom:26px;transform:rotate(-10deg)"></i><i style="left:34%;bottom:25px;transform:rotate(5deg)"></i><i style="left:54%;bottom:26px;transform:rotate(12deg)"></i>
+          <b>Loose files</b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <h2>It reads. It understands. It files.</h2>
+        <p class="lead">There are no rules to write. Ordna looks at a file the way you would, and decides the way you would.</p>
+      </div>
+      <ul class="three">
+        <li><span class="k"></span><h3>It reads every file</h3><p>The name, the words inside a document, where a download came from, and the files that arrived with it. A file is never moved on a hunch.</p></li>
+        <li><span class="k mid"></span><h3>It understands your projects</h3><p>Point Ordna at the folders your projects already live in. It learns what belongs where from what is there, and from every answer you give it.</p></li>
+        <li><span class="k done"></span><h3>It files, or it asks</h3><p>What clearly belongs somewhere is filed at once. When Ordna is not sure, it asks one question, and one answer moves the whole group.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="safe">
+    <div class="wrap split">
+      <div>
+        <div class="head"><h2>Nothing moves without a reason.</h2><p class="lead">Software that moves your files has to earn your trust. Ordna is built to keep every one of them safe, and to show its work.</p></div>
+        <ul class="points">
+          <li><span><b>The reason, on every file.</b> “Because its name mentions Harbor Film.” Ask “Why?” and Ordna shows everything it read.</span></li>
+          <li><span><b>Undo and redo.</b> One press puts back the last move: one file, a group, or a whole plan.</span></li>
+          <li><span><b>A log of everything.</b> Every move Ordna has made, from where to where, and whether it acted alone or on your word.</span></li>
+          <li><span><b>It never overwrites.</b> A file that is already there stays. Copies between disks are checked before the original goes.</span></li>
+          <li><span><b>It never deletes by itself.</b> Delete is a button only you press, and it goes to the Trash.</span></li>
+          <li><span><b>You choose how much it does alone.</b> Show me everything first, file what it is sure of, or file its best guesses too.</span></li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="images/home-ready-800.webp" srcset="images/home-ready-800.webp 800w, images/home-ready-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 55vw" width="1600" height="1000" loading="lazy" alt="Ordna's Home: files it is ready to file, each with where it would go and why, waiting for a yes."></figure>
+    </div>
+  </section>
+
+  <section id="shared">
+    <div class="wrap split flip">
+      <div>
+        <div class="head"><h2>Made for the folders you share.</h2><p class="lead">A file dropped into a team folder is seen by everyone. Ordna knows which folders those are, and treats them with care.</p></div>
+        <ul class="points">
+          <li><span><b>It asks before each file goes where others can see it,</b> even when it is certain.</span></li>
+          <li><span><b>It never makes, renames or rearranges folders there.</b> Your team's structure stays your team's.</span></li>
+          <li><span><b>Files that are only in the cloud are never opened,</b> so nothing is downloaded behind your back.</span></li>
+          <li><span><b>A folder it cannot judge counts as shared</b> until you say it is yours alone.</span></li>
+        </ul>
+        <ul class="places"><li>Dropbox</li><li>Google Drive</li><li>iCloud Drive</li><li>OneDrive</li><li>Box</li><li>Servers and drives</li></ul>
+      </div>
+      <figure class="shot"><img src="images/setup-projects-800.webp" srcset="images/setup-projects-800.webp 800w, images/setup-projects-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 55vw" width="1600" height="1000" loading="lazy" alt="Ordna's setup: project folders it found, each marked with where it lives and who sees it."></figure>
+    </div>
+  </section>
+
+  <section id="octopus">
+    <div class="wrap split">
+      <div>
+        <div class="head"><h2>Meet the one who does the work.</h2><p class="lead">Ordna is an octopus, because it keeps many things in hand at once. It sits in the corner of the window and you can see what it is doing.</p></div>
+        <ul class="points">
+          <li><span><b>Ask it.</b> “The contract from March.” “What did you file today?” “Any duplicates?” It answers, and shows you the files.</span></li>
+          <li><span><b>It throws what it files,</b> and the file turns from gold to green on its way home.</span></li>
+          <li><span><b>It catches what you undo, and eats what you delete.</b></span></li>
+          <li><span><b>It is alive.</b> Its arms flow when you come near, and its eyes follow you across the window.</span></li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="images/talk-800.webp" srcset="images/talk-800.webp 800w, images/talk-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 55vw" width="1600" height="1000" loading="lazy" alt="A conversation with Ordna's octopus: it has found a file, said what is waiting, and checked for duplicates."></figure>
+    </div>
+  </section>
+
+  <section id="mess">
+    <div class="wrap">
+      <div class="head"><h2>And when the mess is already there.</h2><p class="lead">The first time, Ordna reads everything lying loose and hands you a plan: every file, where it would go, and why. Nothing in it happens until you have read it and said yes.</p></div>
+      <div class="pair">
+        <figure class="shot"><img src="images/rescue-800.webp" srcset="images/rescue-800.webp 800w, images/rescue-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 46vw" width="1600" height="1000" loading="lazy" alt="Ordna's Rescue: a plan for the files already lying in Downloads and on the Desktop."></figure>
+        <figure class="shot"><img src="images/tidy-800.webp" srcset="images/tidy-800.webp 800w, images/tidy-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 46vw" width="1600" height="1000" loading="lazy" alt="Ordna's Tidy up: the last seven days, files kept twice, versions, and big files long untouched."></figure>
+      </div>
+      <ul class="three" style="margin-top:16px">
+        <li><h3>The same file, twice</h3><p>Ordna finds files kept more than once and sets the extra copies aside. One copy always stays.</p></li>
+        <li><h3>Versions of one thing</h3><p>v2, final, final-final: shown side by side with the newest marked. Which one counts is yours to say.</p></li>
+        <li><h3>Big and long forgotten</h3><p>Old installers and large files nobody has changed in half a year, with what they cost you in space.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="private">
+    <div class="wrap">
+      <div class="head"><h2>Your files stay yours.</h2><p class="lead">Everything Ordna does, it does on your Mac. Nothing about your files is sent anywhere: no account, no upload, no cloud reading your documents.</p></div>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="wrap">
+      <div class="head"><h2 data-or-live="Seven days free. Then a year, or for good.">On sale soon.</h2><p class="lead">Two ways to own it. Both are the whole of Ordna, on two of your Macs.</p></div>
+      <div class="plans">
+        <div class="plan">
+          <p class="what">By the year</p>
+          <p class="price"><span data-or-price="yearly">€39</span><small>a year</small></p>
+          <ul><li>Every update while you subscribe</li><li>Two Macs, one person</li><li>Cancel whenever you like</li><li data-or-only hidden>Free to try for 7 days</li></ul>
+          <a class="btn" data-or-buy="yearly" data-or-label="Choose the year" href="#get" hidden>Choose the year</a>
+        </div>
+        <div class="plan best">
+          <p class="what">Once</p>
+          <p class="price"><span data-or-price="once">€89</span><small>once</small></p>
+          <ul><li>Yours to keep, with every 1.x update</li><li>Two Macs, one person</li><li>No subscription</li><li data-or-only hidden>Free to try for 7 days</li></ul>
+          <a class="btn solid" data-or-buy="once" data-or-label="Buy it once" href="#get" hidden>Buy it once</a>
+        </div>
+      </div>
+      <div class="after">
+        <div class="ctas"><a class="btn solid" data-or-try href="mailto:me@davidhjalmarlindberg.com?subject=Ordna%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Ordna%20is%20on%20sale.">Tell me when it's on sale</a></div>
+        <p class="fine" data-or-live="Everything works in the 7 days. Prices include VAT. For Macs with Apple silicon or Intel, macOS 12 or later.">Ordna isn't on sale yet. The button opens your mail app, and I'll write to you the day it is. Prices include VAT. For Macs with Apple silicon or Intel, macOS 12 or later.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="head"><h2>Questions.</h2></div>
+      <div class="faq">
+        <details><summary>Is my data sent anywhere?</summary><p>No. Ordna reads your files on your Mac and keeps what it learns there. There is no account and nothing is uploaded.</p></details>
+        <details><summary>Is there an AI model inside?</summary><p>No. Ordna ships with no language model and uses no cloud service. Its own engine reads names, contents and origins, weighs the evidence, and learns from your answers. That is why it can show you the reason for every move. Two things are optional and off until you switch them on: Ordna can consult a model you run on your own Mac for the hard cases, and the octopus has a smart mode that sends your question and the names of the files it looks up (never their contents) to an online AI service, with your own key.</p></details>
+        <details><summary>What if it gets one wrong?</summary><p>Press Undo, or “Put back” on the file. Ordna also takes note: a move you take back teaches it not to do that again.</p></details>
+        <details><summary>Will it rearrange my project folders?</summary><p>No. In folders of your own, Ordna only adds new files where files like them already are. It never renames or moves what is there.</p></details>
+        <details><summary>Does it work with Dropbox and Google Drive?</summary><p>Yes. It recognises Dropbox, Google Drive, iCloud Drive, OneDrive, Box, network drives and external drives, and asks before a file goes into a folder other people can see.</p></details>
+        <details><summary>What does it need?</summary><p>A Mac with macOS 12 or later, Apple silicon or Intel. Previews of video clips, and grouping takes into shots, also need ffmpeg installed.</p></details>
+        <details data-or-only hidden><summary>Can I try it first?</summary><p>Yes. Every part of Ordna works for 7 days. After that it stops filing until you buy; nothing it filed is touched.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="name"><img src="images/ordna-icon-64.png" alt="" width="26" height="26">Ordna</span>
+    <a href="/">Made in Sweden by David Hjalmar Lindberg</a>
+    <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>
+    <a href="/privacy/">Privacy</a>
+    <span>© 2026 David HJ Lindberg AB</span>
+  </div>
+</footer>
+<script src="octo.js?v=0.9.9"></script>
+<script src="ordna.js?v=0.9.9"></script>
+</body>
+</html>

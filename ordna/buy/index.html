@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy Ordna</title>
+<meta name="robots" content="noindex">
+<!--
+  A fixed address for the checkout: Ordna's own Buy button and links in e-mails and posts point here, so the checkout
+  can change without a new Ordna. It reads ../store.js: with the store live it offers the two plans; until then it
+  sends the visitor back to the product page, where the button asks to be told when Ordna is on sale.
+-->
+<link rel="canonical" href="https://davidhjalmarlindberg.com/ordna/">
+<link rel="icon" href="../images/ordna-icon-64.png" sizes="64x64" type="image/png">
+<style>
+  @font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+  html { background: #120f20; color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 400 17px/1.5 "Schibsted Grotesk", -apple-system, system-ui, sans-serif; color: #aaa3c6; }
+  main { margin: 0 24px; max-width: 520px; }
+  h1 { color: #f2effb; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 12px; }
+  p { margin: 0 0 22px; }
+  .plans { display: grid; gap: 12px; }
+  a.plan { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 22px; border-radius: 18px; background: #1b172e; color: #f2effb; text-decoration: none; font-weight: 600; }
+  a.plan:hover, a.plan:focus-visible { background: #262140; outline: none; }
+  a.plan b { font-size: 22px; } a.plan span { color: #aaa3c6; font-weight: 400; font-size: 15px; }
+  a.back { color: #a892ff; }
+</style>
+<script src="../store.js"></script>
+</head>
+<body>
+<main>
+  <h1>Buy Ordna</h1>
+  <p id="say">Opening…</p>
+  <div class="plans" id="plans" hidden>
+    <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year. Every update while you subscribe.</span></a>
+    <a class="plan" id="once" data-lk-buy href="../"><b></b><span>once. Yours to keep, with every 1.x update.</span></a>
+  </div>
+  <p><a class="back" href="../">Back to Ordna</a></p>
+</main>
+<script>
+  (function () {
+    var s = window.ORDNA_STORE || {}, say = document.getElementById('say');
+    if (!(s.live && s.yearly && s.yearly.checkout && s.once && s.once.checkout)) { window.location.replace('../#get'); return; }
+    var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'], extra = '';
+    try {
+      var q = new URLSearchParams(window.location.search);
+      for (var i = 0; i < keep.length; i++) { var v = q.get(keep[i]); if (v) extra += '&' + keep[i] + '=' + encodeURIComponent(v.slice(0, 120)); }
+    } catch (e) { /* the plain links are fine */ }
+    ['yearly', 'once'].forEach(function (k) {
+      var a = document.getElementById(k);
+      a.href = s[k].checkout + '?theme=dark' + extra;
+      a.querySelector('b').textContent = s[k].price;
+    });
+    say.textContent = 'Free for 7 days, then choose how to pay. VAT included.';
+    document.getElementById('plans').hidden = false;
+  })();
+</script>
+<script src="/stats.js" defer></script>
+</body>
+</html>
