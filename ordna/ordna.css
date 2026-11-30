@@ -175,3 +175,8 @@ footer .name img { width: 26px; height: 26px; }
   box-shadow: inset 0 -3px 0 var(--marker-deep), 0 4px 10px rgba(36, 24, 84, .25); will-change: transform; }
 .cube i { position: absolute; inset: 0; border-radius: inherit; background: var(--sorted); box-shadow: inset 0 -3px 0 var(--sorted-deep); opacity: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shelf span i, .pile i { animation: none; transition: none; } }
+
+/* why order matters: the three cards, then one line that leads on to how Ordna does it */
+.why-end { margin-top: 26px; font-size: 17px; max-width: 46em; }
+.why-end a { color: var(--ink); text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.why-end a:hover { text-decoration-color: var(--violet); }
