@@ -32,21 +32,21 @@
   <h1>Buy Ordna</h1>
   <p id="say">Opening…</p>
   <div class="plans" id="plans" hidden>
-    <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year. Every update while you subscribe.</span></a>
-    <a class="plan" id="once" data-lk-buy href="../"><b></b><span>once. Yours to keep, with every 1.x update.</span></a>
+    <a class="plan" id="monthly" data-lk-buy href="../"><b></b><span>a month. Cancel whenever you like.</span></a>
+    <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year. Five months free, next to paying by the month.</span></a>
   </div>
   <p><a class="back" href="../">Back to Ordna</a></p>
 </main>
 <script>
   (function () {
     var s = window.ORDNA_STORE || {}, say = document.getElementById('say');
-    if (!(s.live && s.yearly && s.yearly.checkout && s.once && s.once.checkout)) { window.location.replace('../#get'); return; }
+    if (!(s.live && s.monthly && s.monthly.checkout && s.yearly && s.yearly.checkout)) { window.location.replace('../#get'); return; }
     var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'], extra = '';
     try {
       var q = new URLSearchParams(window.location.search);
       for (var i = 0; i < keep.length; i++) { var v = q.get(keep[i]); if (v) extra += '&' + keep[i] + '=' + encodeURIComponent(v.slice(0, 120)); }
     } catch (e) { /* the plain links are fine */ }
-    ['yearly', 'once'].forEach(function (k) {
+    ['monthly', 'yearly'].forEach(function (k) {
       var a = document.getElementById(k);
       a.href = s[k].checkout + '?theme=dark' + extra;
       a.querySelector('b').textContent = s[k].price;
