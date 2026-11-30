@@ -16,8 +16,8 @@ window.BLICK_STORE = {
   live: true,
   monthly: { price: '\u20ac49', checkout: 'https://buy.polar.sh/polar_cl_ckr0X9FwjOHj01flRe8hq6phO5JdZixgoTARB2yzqwe' },
   yearly: { price: '\u20ac495', checkout: 'https://buy.polar.sh/polar_cl_ZSTUFMM4WkBDfQlGgL7B5v69gHi7ND5iS0fOl4U5LT4' },
-  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/blick-3.4.2/Blick-3.4.2-mac.zip',
-  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/blick-3.4.2/Blick-3.4.2-windows-x64.zip',
-  version: '3.4.2',
-  versionWin: '3.4.2'
+  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/blick-3.14.0/Blick-3.14.0-mac.zip',
+  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/blick-3.14.0/Blick-3.14.0-windows-x64.zip',
+  version: '3.14.0',
+  versionWin: '3.14.0'
 };
