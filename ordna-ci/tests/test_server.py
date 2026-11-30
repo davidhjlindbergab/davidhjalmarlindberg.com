@@ -597,12 +597,9 @@ class OneCopy(base.Case):
                                 stderr=subprocess.STDOUT, text=True)
 
     def test_a_second_copy_will_not_start_unless_it_replaces_the_first(self):
-        import shutil
         import time
         from reda.server import running_copies
-        if not shutil.which("lsof"):
-            self.skipTest("lsof is needed to find the copy to stop")
-        self.reda.cfg.set("port", 7480)
+        self.reda.cfg.set("port", 7480)          # the new copy asks the old one to stop (/api/quit): no lsof needed
         first = self.run_copy()
         second = third = None
         try:

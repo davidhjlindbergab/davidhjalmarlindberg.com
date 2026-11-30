@@ -14,11 +14,30 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 
 
+def alive(pid: int) -> bool:
+    """Is that program still running? (On Windows, os.kill(pid, 0) would send it Ctrl-C instead of asking.)"""
+    if os.name == "nt":
+        from reda import winplat
+        return winplat.process_alive(pid)
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def engine_dir() -> str:
+    """Where the engine is: beside the tests in the source, or in the installed app."""
+    import reda
+    return os.path.dirname(os.path.dirname(os.path.abspath(reda.__file__)))
+
+
 class InsideTheApp(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(dir=os.environ.get("REDA_TEST_DIR") or None)
         os.environ["REDA_HOME"] = os.path.join(self.dir, "home")
 
+    @unittest.skipIf(os.name == "nt", "the Mac's LaunchAgent; Windows' Run key is checked in windows/ci/smoke.py")
     def test_starting_at_login_opens_the_app_quietly(self):
         from reda import agent
         plist = os.path.join(self.dir, "agent.plist")
@@ -53,24 +72,25 @@ class InsideTheApp(unittest.TestCase):
         code = ("import os,subprocess,sys,time;p=subprocess.Popen([sys.executable,'-m','reda','start','--no-open'],"
                 "env=dict(os.environ,REDA_PARENT_PID=str(os.getpid())),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);"
                 "print(p.pid,flush=True);time.sleep(60)")
-        app = subprocess.Popen([sys.executable, "-c", code], cwd=HERE, stdout=subprocess.PIPE, text=True)
+        app = subprocess.Popen([sys.executable, "-c", code], cwd=engine_dir(), stdout=subprocess.PIPE, text=True)
         engine = int(app.stdout.readline())
         time.sleep(2)
-        os.kill(engine, 0)                                             # running
+        self.assertTrue(alive(engine))                                 # running
         app.kill()
         app.wait()
         app.stdout.close()
         for _ in range(40):
-            try:
-                os.kill(engine, 0)
-            except OSError:
+            if not alive(engine):
                 return
             time.sleep(0.25)
-        os.kill(engine, 15)
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/PID", str(engine), "/F"], capture_output=True)
+        else:
+            os.kill(engine, 15)
         self.fail("the engine kept running after the app was gone")
 
     def test_the_dashboard_asks_the_app_for_folders(self):
-        with open(os.path.join(HERE, "reda", "web", "app.js"), encoding="utf-8") as fh:
+        with open(os.path.join(engine_dir(), "reda", "web", "app.js"), encoding="utf-8") as fh:
             js = fh.read()
         self.assertEqual(js.count('api("/api/choose-folder"'), 1)       # only as the fallback outside the app
         self.assertIn('native("choose-folder"', js)
