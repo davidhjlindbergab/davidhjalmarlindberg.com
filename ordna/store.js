@@ -19,11 +19,13 @@
 /* 30 Nov 2026, evening: the Mac zip in the GitHub release carried a hidden ._ file beside every file, and macOS called
    the unzipped app damaged. The zip in /ordna/get/ is the same signed and notarized app without them, so `download`
    points there. A zip for the Mac must be made with: ditto -c -k --norsrc --noextattr --keepParent */
+/* 0.12.0 (the quieter look, the octopus that understands sets of files and orders): both downloads are assets of the
+   release ordna-0.12.0 again. Its Mac zip is made by macos/release.sh, which now packs without the ._ files. */
 window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
-  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-0.11.0-mac.zip',
-  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-0.11.0/Ordna-0.11.0-windows-setup.exe',
-  version: '0.11.0'
+  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-0.12.0/Ordna-0.12.0-mac.zip',
+  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-0.12.0/Ordna-0.12.0-windows-setup.exe',
+  version: '0.12.0'
 };
