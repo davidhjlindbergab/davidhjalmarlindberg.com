@@ -127,6 +127,10 @@ def arrive():
         filed = [e["message"] for e in st.get("events") or [] if e.get("type") == "file"]
         return (names or filed) and {"waiting": names, "filed": filed, "counts": st.get("counts")}
     got = wait_for(seen, 90, "the new files to be noticed")
+    time.sleep(8)
+    st = call("GET", "/api/state?since=-1")
+    got["events"] = [(e.get("type"), e.get("message")) for e in st.get("events") or []][:12]
+    got["downloads_now"] = sorted(os.listdir(downloads))
     assert os.path.exists(os.path.join(downloads, "Shortcut to something.lnk")), "the shortcut was moved"
     assert not any("Shortcut to something" in n for n in got["waiting"]), got
     return got
@@ -153,6 +157,23 @@ def window():
         return True
     user32.EnumWindows(each, 0)
     return {"hwnd": hwnd, "windows_titled_Ordna": len(wins), "shot": s1}
+
+
+def menu():
+    """The octopus's menu, as if clicked: pause, resume, start with Windows."""
+    from reda import winapp, winplat
+    tray = user32.FindWindowW("OrdnaTray", None)
+    assert tray
+    before = winplat.autostart()
+    user32.PostMessageW(ctypes.c_void_p(tray), 0x0111, winapp.MENU["pause"], 0)
+    wait_for(lambda: call("GET", "/api/state?since=-1").get("paused"), 15, "pause")
+    user32.PostMessageW(ctypes.c_void_p(tray), 0x0111, winapp.MENU["pause"], 0)
+    wait_for(lambda: not call("GET", "/api/state?since=-1").get("paused"), 15, "resume")
+    user32.PostMessageW(ctypes.c_void_p(tray), 0x0111, winapp.MENU["login"], 0)
+    off = wait_for(lambda: winplat.autostart() != before and ("off" if not winplat.autostart() else "on"), 10, "login toggled")
+    user32.PostMessageW(ctypes.c_void_p(tray), 0x0111, winapp.MENU["login"], 0)
+    wait_for(lambda: winplat.autostart() == before, 10, "login back")
+    return {"pause": "ok", "login": off, "autostart": winplat.autostart()}
 
 
 def goto():
@@ -209,6 +230,7 @@ step("setup survey", survey)
 step("setup", setup)
 step("files land in Downloads", arrive)
 step("the window", window)
+step("the octopus's menu", menu)
 step("the menu asks the window for a page", goto)
 step("a file dropped on the icon", drop)
 step("delete and undo", trash_and_undo)

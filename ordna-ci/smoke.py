@@ -45,9 +45,13 @@ def _():
 
 @check("https to Polar (certificates from Windows)")
 def _():
+    import urllib.error
     import urllib.request
-    with urllib.request.urlopen("https://api.polar.sh/healthz", timeout=20) as r:
-        return r.status
+    try:                                         # any answer from the server means the secure connection worked
+        with urllib.request.urlopen("https://api.polar.sh/v1/customer-portal/license-keys/validate", timeout=20) as r:
+            return r.status
+    except urllib.error.HTTPError as exc:
+        return "TLS fine, the server answered %d" % exc.code
 
 
 @check("known folders")

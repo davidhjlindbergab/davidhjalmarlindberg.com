@@ -34,7 +34,7 @@ jobs:
           $py = "$env:LOCALAPPDATA\Programs\Ordna\python\python.exe"
           $env:REDA_TEST_DIR = "$env:RUNNER_TEMP"
           cd ordna-ci
-          & $py -X utf8 -m unittest discover -s tests -t . 2>&1 | Tee-Object -FilePath ..\out\unittest.txt
+          & $py -X utf8 -m unittest discover -s tests 2>&1 | Tee-Object -FilePath ..\out\unittest.txt
           if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: The Windows pieces
         shell: pwsh
