@@ -1,0 +1,67 @@
+name: Ordna for Windows, tested
+# Runs only for the branch that carries a build to test. Installs Ordna the way a buyer does, runs the engine's own
+# tests with Ordna's Python, checks each Windows piece, uses the app, and uninstalls it. Nothing is published.
+on:
+  push:
+    branches: [claude/ordna-windows-test]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ordna (silently, as the installer does for one user)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          $setup = Get-ChildItem ordna-ci\Ordna-*-windows-setup.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $app = "$env:LOCALAPPDATA\Programs\Ordna"
+          Get-ChildItem $app | Format-Table Name, Length | Out-String | Tee-Object -FilePath out\installed.txt
+          if (-not (Test-Path "$app\Ordna.exe")) { throw "Ordna.exe missing" }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Ordna.lnk")) { throw "no Start menu entry" }
+          Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Ordna | Out-String | Tee-Object -FilePath out\uninstall-entry.txt
+          (Get-Item "$app\Ordna.exe").VersionInfo | Format-List | Out-String | Tee-Object -FilePath out\version.txt
+      - name: ffmpeg for the test media
+        shell: pwsh
+        run: choco install ffmpeg -y --no-progress | Select-Object -Last 3
+      - name: The engine's own tests, with Ordna's Python
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $py = "$env:LOCALAPPDATA\Programs\Ordna\python\python.exe"
+          $env:REDA_TEST_DIR = "$env:RUNNER_TEMP"
+          cd ordna-ci
+          & $py -X utf8 -m unittest discover -s tests -t . 2>&1 | Tee-Object -FilePath ..\out\unittest.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: The Windows pieces
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          & "$env:LOCALAPPDATA\Programs\Ordna\python\python.exe" -X utf8 ordna-ci\smoke.py out 2>&1 | Tee-Object -FilePath out\smoke.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: The app, used
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          & "$env:LOCALAPPDATA\Programs\Ordna\python\python.exe" -X utf8 ordna-ci\apptest.py out 2>&1 | Tee-Object -FilePath out\apptest.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Uninstall
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Ordna"
+          Start-Process "$app\Uninstall Ordna.exe" -ArgumentList '/S' -Wait
+          Start-Sleep -Seconds 8
+          $left = if (Test-Path $app) { (Get-ChildItem -Recurse $app | Measure-Object).Count } else { 0 }
+          $entry = Test-Path HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Ordna
+          $run = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run -ErrorAction SilentlyContinue).Ordna
+          "files left: $left; uninstall entry: $entry; run key: $run; settings kept: $(Test-Path $env:LOCALAPPDATA\Ordna)" | Tee-Object -FilePath out\uninstalled.txt
+          if ($left -ne 0 -or $entry -or $run) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ordna-windows-test
+          path: out/
