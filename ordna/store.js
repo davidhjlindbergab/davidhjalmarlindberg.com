@@ -16,11 +16,14 @@
    The page itself went public on 29 Nov 2026. On sale from 30 Nov 2026, for Mac and Windows: 0.11.0, the Mac app signed
    and notarized, both with the licence check and the trial on (Polar organisation ced769d5-…), terms at /ordna/terms/.
    The product page's "Try it free for 7 days" goes to /ordna/download/, which picks the file for the visitor's computer. */
+/* 30 Nov 2026, evening: the Mac zip in the GitHub release carried a hidden ._ file beside every file, and macOS called
+   the unzipped app damaged. The zip in /ordna/get/ is the same signed and notarized app without them, so `download`
+   points there. A zip for the Mac must be made with: ditto -c -k --norsrc --noextattr --keepParent */
 window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
-  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-0.11.0/Ordna-0.11.0-mac.zip',
+  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-0.11.0-mac.zip',
   downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-0.11.0/Ordna-0.11.0-windows-setup.exe',
   version: '0.11.0'
 };
