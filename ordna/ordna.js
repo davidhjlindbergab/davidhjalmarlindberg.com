@@ -10,7 +10,8 @@
   var store = window.ORDNA_STORE || {};
   each('[data-or-price]', function (el) { var p = store[el.getAttribute('data-or-price')]; if (p && p.price) el.textContent = p.price; });
   if (store.live && store.download && store.yearly && store.yearly.checkout && store.once && store.once.checkout) {
-    each('[data-or-try]', function (a) { a.textContent = 'Try it free for 7 days'; a.href = store.download; a.setAttribute('data-lk-download', ''); });
+    // the trial: /ordna/download/ picks the Mac or the Windows file for the visitor's computer
+    each('[data-or-try]', function (a) { a.textContent = 'Try it free for 7 days'; a.href = 'download/'; });
     each('[data-or-buy]', function (a) { var p = store[a.getAttribute('data-or-buy')]; a.href = p.checkout + '?theme=dark'; a.textContent = a.getAttribute('data-or-label'); a.setAttribute('data-lk-buy', ''); a.hidden = false; });
     each('[data-or-live]', function (el) { el.textContent = el.getAttribute('data-or-live'); });
     each('[data-or-only]', function (el) { el.hidden = false; });
