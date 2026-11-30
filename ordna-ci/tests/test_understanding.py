@@ -253,6 +253,7 @@ class Understands(base.Case):
         done = rescue.run(self.reda, assets, opts, real=True)
         self.assertEqual(sorted(os.listdir(self.lib)), ["Flat Renovation", "Harbor Film"])
 
+    @unittest.skipIf(os.name == "nt", "the stand-in for the speech tool is a shell script")
     def test_it_listens_when_nothing_else_explains_a_sound(self):
         import stat
         bin_dir = os.path.join(self.root, "bin")                     # stands in for a speech model on this Mac

@@ -31,7 +31,8 @@ jobs:
         shell: pwsh
         continue-on-error: true
         run: |
-          $env:REDA_TEST_DIR = "$env:RUNNER_TEMP"
+          $env:REDA_TEST_DIR = "$env:USERPROFILE\reda-tests"
+          New-Item -ItemType Directory -Force $env:REDA_TEST_DIR | Out-Null
           $env:PATH = "C:\ProgramData\chocolatey\bin;$env:PATH"
           cd ordna-ci
           cmd /c "`"%LOCALAPPDATA%\Programs\Ordna\python\python.exe`" -X utf8 -m unittest discover -s tests -v > ..\out\unittest.txt 2>&1"

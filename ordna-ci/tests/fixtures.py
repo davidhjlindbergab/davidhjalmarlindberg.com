@@ -44,8 +44,43 @@ def setx(path, name, value):
 
 
 def origin(path, urls, agent="Chrome"):
+    if os.name == "nt":                          # Windows: what every browser writes beside a download
+        with open(path + ":Zone.Identifier", "w") as fh:
+            fh.write("[ZoneTransfer]\nZoneId=3\n" + ("ReferrerUrl=%s\n" % urls[1] if len(urls) > 1 else "")
+                     + "HostUrl=%s\n" % urls[0])
+        return
     setx(path, WHERE, plistlib.dumps(urls, fmt=plistlib.FMT_BINARY))
     setx(path, QUAR, ("0083;65000000;%s;" % agent).encode())
+
+
+if os.name == "nt":
+    # Windows dates a file's arrival by when it was made (st_birthtime), which os.utime leaves alone. A test that
+    # makes a file look old sets that date too, as an old download would have it.
+    import ctypes
+    from ctypes import wintypes
+    _utime = os.utime
+    _k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    _k32.CreateFileW.restype = wintypes.HANDLE
+    _k32.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID, wintypes.DWORD,
+                                 wintypes.DWORD, wintypes.HANDLE]
+    _k32.SetFileTime.argtypes = [wintypes.HANDLE, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
+    _k32.CloseHandle.argtypes = [wintypes.HANDLE]
+
+    def _utime_and_birth(path, times=None, *args, **kwargs):
+        _utime(path, times, *args, **kwargs)
+        when = (times[1] if times else None) if not kwargs.get("ns") else kwargs["ns"][1] / 1e9
+        if when is None or not isinstance(path, (str, bytes, os.PathLike)):
+            return
+        h = _k32.CreateFileW(os.fsdecode(path), 0x100, 0x7, None, 3, 0x02000000, None)   # FILE_WRITE_ATTRIBUTES
+        if h in (None, wintypes.HANDLE(-1).value):
+            return
+        ft = ctypes.c_ulonglong(int((when + 11644473600) * 1e7))
+        try:
+            _k32.SetFileTime(h, ctypes.byref(ft), None, None)
+        finally:
+            _k32.CloseHandle(h)
+
+    os.utime = _utime_and_birth
 
 
 def ff(*args):

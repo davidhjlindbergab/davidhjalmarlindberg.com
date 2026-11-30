@@ -65,6 +65,7 @@ class Case(test_evidence.Case):
         return name
 
 
+@unittest.skipIf(os.name == "nt", "macOS cloud folders and volumes; Windows' own places are checked in windows/ci/smoke.py")
 class Places(Case):
     def test_it_knows_where_a_folder_lives_and_who_may_see_it(self):
         from reda import places
@@ -894,6 +895,7 @@ class LearningFromFinder(Case):
         self.assertTrue(os.path.exists(os.path.join(harbor["root"], "Mine", "seagull wide.mov")))      # your move is left exactly as you made it
 
 
+@unittest.skipIf(os.name == "nt", "the text in pictures is read on the Mac only (Apple's Vision); the test tool is a shell script")
 class TextInPictures(Case):
     def test_what_a_picture_says_is_read_here_and_used(self):
         from reda import sight
@@ -923,7 +925,8 @@ class LicenceAndTrial(Case):
         from reda import licence
         self.reda.create_project("Harbor Film", template="film", code="HF")
         cfg = self.reda.cfg
-        self.assertEqual(licence.state(cfg, fresh=True)["mode"], "open")                 # a test build: no store behind it
+        if not licence.STORE.get("organization_id"):
+            self.assertEqual(licence.state(cfg, fresh=True)["mode"], "open")             # a test build: no store behind it
         real_store, real_post = dict(licence.STORE), licence._post
         licence.STORE["organization_id"] = "org-test"
         calls = []

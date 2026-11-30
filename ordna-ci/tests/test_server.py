@@ -356,7 +356,7 @@ class Server(base.Case):
                          (0, 3, 1, "similar"))
         group = state["waiting"][0]
         self.assertEqual((group["count"], group["from"], group["kind"], group["found"], len(group["thumbs"]),
-                          [h["name"] for h in group["hints"]], group["where"].split("/")[-1]),
+                          [h["name"] for h in group["hints"]], os.path.basename(group["where"])),
                          (3, "Higgsfield", "video", False, 3, ["Harbor Film"], "Downloads"))
         status, raw, headers = self.call("GET", "/api/lthumb/%d" % group["thumbs"][0], headers={"Cookie": self.cookie})
         self.assertEqual((status, headers["Content-Type"], raw[:2]), (200, "image/jpeg", b"\xff\xd8"))
@@ -389,7 +389,7 @@ class Server(base.Case):
         self.app.find_roots = [("This Mac", world)]
         self.assertEqual(self.call("POST", "/api/project/folders", {"name": "Tuvstar"}, {"Cookie": self.cookie})[0], 403)
         status, found = post("/api/project/folders", {"name": "Tuvstar", "wide": True})
-        self.assertEqual((status, [(f["shown"].split("/")[-1], f["folders"]) for f in found["found"]]),
+        self.assertEqual((status, [(os.path.basename(f["path"]), f["folders"]) for f in found["found"]]),
                          (200, [("03_Tuvstar", ["01_audio", "02_edit", "03_export"])]))
         status, p = post("/api/adopt", {"path": found["found"][0]["path"], "name": "Tuvstar"})
         self.assertEqual((status, p["name"], p["home"]), (200, "Tuvstar", 1))
@@ -445,7 +445,7 @@ class Server(base.Case):
         p = json.loads(raw)
         self.assertEqual((status, p["name"], p["home"]), (200, "Nordlys Film", 1))
         info = self.poll("/api/projects", lambda r: r and r[0]["inside"] == 10 and not r[0]["learning"] and r[0]["about"])[0]
-        self.assertEqual((info["home"], info["connected"], info["kind"], info["root"].split("/")[-1]),
+        self.assertEqual((info["home"], info["connected"], info["kind"], os.path.basename(info["root"])),
                          (True, True, "Film and video", "Nordlys Film"))
         self.assertTrue({"aurora", "abisko"} <= set(info["about"]), info["about"])
         self.assertTrue({"01_Footage", "02_Audio", "03_Stills", "Docs"} <= set(info["places"]), info["places"])

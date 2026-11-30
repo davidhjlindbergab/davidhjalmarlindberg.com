@@ -109,7 +109,7 @@ class Case(unittest.TestCase):
         return out
 
     def rel(self, path):
-        return os.path.relpath(path, self.lib)
+        return os.path.relpath(path, self.lib).replace(os.sep, "/")
 
     def files(self, **where):
         sql = "SELECT * FROM files WHERE 1=1" + "".join(" AND %s=?" % k for k in where)
