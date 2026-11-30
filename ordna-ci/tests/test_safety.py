@@ -361,8 +361,10 @@ class TidyUp(Case):
         self.assertEqual((len(v), len(v[0]["files"]), v[0]["base"]), (1, 3, "harbor film script.pdf"))
         w = insights.week(self.reda)
         self.assertEqual((w["filed"], w["forgotten"]["count"], w["projects"]), (3, 2, [{"name": "Harbor Film", "count": 3}]))
-        done = insights.set_aside_paths(self.reda, [big, "/etc/hosts"])                      # only what the list offered
-        self.assertEqual((done["moved"], os.path.exists(big), os.path.exists("/etc/hosts")), (1, False, True))
+        system = os.path.join(os.environ.get("SystemRoot", "C:\\Windows"), "System32", "drivers", "etc", "hosts") \
+            if os.name == "nt" else "/etc/hosts"
+        done = insights.set_aside_paths(self.reda, [big, system])                            # only what the list offered
+        self.assertEqual((done["moved"], os.path.exists(big), os.path.exists(system)), (1, False, True))
         self.assertEqual(self.reda.undo_last()["restored"], 1)
         self.assertTrue(os.path.isfile(big))
 
