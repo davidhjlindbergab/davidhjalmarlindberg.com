@@ -460,7 +460,7 @@ class Server(base.Case):
         self.call("POST", "/api/adopt", {"path": acme["path"], "template": acme["kind"]}, good)
         job = self.poll("/api/rescue", lambda r: r["state"] == "ready")
         self.assertEqual(job["options"], {"scope": str(self.reda.db.one("SELECT id FROM projects WHERE name='Acme Spot'")["id"])})
-        moving = [(g["name"], g["root"].split("/")[-1], [x["from"] for f in g["folders"] for x in f["examples"]]) for g in job["report"]["groups"]]
+        moving = [(g["name"], os.path.basename(g["root"]), [x["from"] for f in g["folders"] for x in f["examples"]]) for g in job["report"]["groups"]]
         self.assertEqual(moving, [("Acme Spot", "Acme Spot", ["Acme Spot moodboard.jpg"])])
         self.assertIn("Acme Spot moodboard.jpg", os.listdir(self.downloads))            # a plan, nothing more
         self.assertEqual([(q["name"], q["home"], q["connected"]) for q in state["projects"]], [("Nordlys Film", True, True)])
