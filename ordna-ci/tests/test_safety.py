@@ -735,10 +735,58 @@ class AskTheOctopus(Case):
         lost = self.ask("where is my tax return")
         self.assertIn("named “tax return” and found none", lost["text"])
         self.assertNotIn("files", lost)
-        near = self.ask("the harbor film budget presentation")
-        self.assertIn("Nothing I know has “presentation” in its name", near["text"])
+        near = self.ask("the harbor film budget moodboard")
+        self.assertIn("Nothing I know has “moodboard” in its name", near["text"])
+        self.assertTrue(self.ask("the harbor film budget presentation")["text"].startswith("No presentation matches, so I went by the name. 2 files match"))
         self.assertEqual(self.ask("???")["text"][:6], "Ask me")
         self.assertIn("text", self.ask("x" * 400))
+
+    def test_a_set_of_files_said_the_way_people_say_it(self):
+        """ "The videos I just downloaded" is a set of files, in Swedish too, and a word built with "fil" is read by its first half."""
+        self.come(self.copy_as("old drone shot.mov"), self.copy_as("holiday beach.jpg"))
+        self.reda.db.run("UPDATE loose SET at=? WHERE name IN ('old drone shot.mov', 'holiday beach.jpg', 'mystery clip.mov')", (time.time() - 9 * 86400,))
+        self.come(self.copy_as("IMG_4411.mov"), self.copy_as("IMG_4412.mov"), self.copy_as("IMG_4413.mp4"), self.copy_as("party photo.jpg"))
+        new = ["IMG_4411.mov", "IMG_4412.mov", "IMG_4413.mp4"]
+        for q in ("Vad är alla nya filmfiler jag precis laddat ner?", "what are all the new video files I just downloaded?", "show me the videos I just downloaded",
+                  "mina senaste videor", "vilka filmer har kommit in idag?", "new videos"):
+            a = self.ask(q)
+            self.assertEqual(sorted(f["name"] for f in a["files"]), new, q)
+            self.assertTrue(a["text"].startswith("3 videos ") and "waiting in" in a["text"], (q, a["text"]))
+            self.assertEqual(a["act"], {"label": "Answer them on Home", "go": "now"})
+        self.assertIn("3 videos arrived today at", self.ask("the videos I just downloaded")["text"])
+        self.assertTrue(self.ask("visa alla filmer")["text"].startswith("I know of 5 videos"))             # all of them, the old ones too
+        self.assertEqual(self.ask("my latest video")["files"][0]["name"], "IMG_4413.mp4")                    # one, when one is asked for
+        self.assertIn(" files arrived today at", self.ask("vad laddade jag ner nyss?")["text"])
+        self.assertTrue(self.ask("finns det några ljudfiler?")["text"].startswith("No. I know of no sounds"))
+        self.assertTrue(self.ask("har jag några bilder?")["text"].startswith("Yes. 2 pictures"))
+        self.assertIn("I know of no spreadsheets", self.ask("mina kalkylark")["text"])
+        self.assertIn("I know of no files on the Desktop", self.ask("visa allt på skrivbordet")["text"])
+        self.assertNotIn("Did you mean", self.ask("qwerty filmfiler precis")["text"])                        # no far-fetched guesses
+
+    def test_an_order_about_files_is_proposed_and_waits_for_a_yes(self):
+        from reda import smart
+        self.reda.create_project("Bookkeeping")
+        self.come(self.copy_as("IMG_4411.mov"), self.copy_as("IMG_4412.mov"), self.doc("invoice 2291.pdf", "Invoice 2291."))
+        a = self.ask("flytta alla nya videor till Bookkeeping")
+        self.assertEqual((a["text"], a["proposal"]["label"], a["proposal"]["count"]),
+                         ("I can move 3 videos to Bookkeeping. Nothing has moved yet.", "Yes, move 3 files to Bookkeeping", 3))
+        self.assertEqual(len(self.waiting()), 4)                                                          # nothing has happened
+        done = smart.apply(self.octo.app, a["proposal"]["token"])
+        self.assertEqual((done["moved"], done["project"], len(self.waiting())), (3, "Bookkeeping", 1))
+        self.assertEqual(self.reda.undo_last()["restored"], 3)
+        self.assertIn("Where to? Say the project", self.ask("can you move the invoice")["text"])
+        listed = self.ask("the videos I just downloaded")
+        self.assertEqual(len(listed["files"]), 3)
+        gone = self.ask("delete them")                                                                    # "them" is the set of the last answer
+        self.assertEqual((gone["proposal"]["label"], gone["text"]), ("Yes, move 3 files to the Trash", "I can move 3 files to the Trash. Undo brings them back. Nothing has moved yet."))
+        self.assertEqual(self.ask("did you delete anything?")["text"][:24], "Nothing has been deleted")  # a question is still a question
+        self.assertNotIn("proposal", self.ask("why did you move the budget"))
+        self.assertEqual(sorted(p["name"] for p in self.reda.db.projects()), ["Bookkeeping", "Harbor Film"])            # and no project was made up
+        made = self.ask("put the IMG videos in a new project called “Summer Trip”")
+        self.assertEqual((made["text"], made["proposal"]["label"]), ("I can move 2 files to Summer Trip, a new project. Nothing has moved yet.", "Yes, move 2 files to Summer Trip (new project)"))
+        self.assertEqual(smart.apply(self.octo.app, made["proposal"]["token"])["new"], True)
+        self.assertIn("1 group of files waits on Home", self.ask("sort my downloads")["text"])                # not an order about files: where to do it
+        self.assertEqual(self.ask("any big files I can delete?")["act"], {"label": "Open Tidy up", "go": "tidy"})
 
     def test_a_model_on_this_mac_only_rewords_the_question(self):
         class Brain:
