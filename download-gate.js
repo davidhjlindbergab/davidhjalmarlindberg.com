@@ -72,6 +72,14 @@
      addresses: it reads k, n, x, p and test, and files the address as a download (nedladdning) in its tab Test.
      The new one (stats-collector.gs) sees lead: 1, writes the
      whole row to the tab E-post, and moves what the old one filed there once. */
+  /* Napp, Bobber's view of each trial (the Andrum page loads it): a download's address goes there too, with the link.
+     Not a buyer's, and nothing on pages without it. */
+  var lastHref = '';
+  function napp(email, buyer) {
+    if (buyer || !window.BobberNapp || typeof window.BobberNapp.lead !== 'function') return;
+    try { window.BobberNapp.lead(email, /^https:/.test(lastHref) ? lastHref : ''); } catch (e) {}
+  }
+
   function send(product, file, email, buyer) {
     var q = new URLSearchParams(location.search), test = q.get('stats') === 'test';
     var lead = {
@@ -85,6 +93,7 @@
       if (window.console) console.info('[download-gate] would send', lead);
       return;
     }
+    napp(email, buyer);
     var body = JSON.stringify(lead);
     try {
       fetch(COLLECTOR, { method: 'POST', body: body, mode: 'no-cors', credentials: 'omit', keepalive: true }).catch(function () {});
@@ -258,6 +267,7 @@
     var a = e.target && e.target.closest && e.target.closest('a[data-gate]');
     if (!a || e.button !== 0) return;
     if (passing === a) { passing = null; return; }
+    lastHref = a.href || '';
     var o = {
       product: a.getAttribute('data-gate'),
       file: fileOf(a),
