@@ -9,10 +9,11 @@
      be told when Ordna is on sale. Live, the buttons lead to the trial and to each plan's checkout. */
   var store = window.ORDNA_STORE || {};
   each('[data-or-price]', function (el) { var p = store[el.getAttribute('data-or-price')]; if (p && p.price) el.textContent = p.price; });
+  each('[data-or-plan]', function (el) { var p = store[el.getAttribute('data-or-plan')]; if (!p || !p.price) el.hidden = true; });   // a plan that is not in the store is not shown
   if (store.live && store.download && store.monthly && store.monthly.checkout && store.yearly && store.yearly.checkout) {
     // the trial: /ordna/download/ picks the Mac or the Windows file for the visitor's computer
     each('[data-or-try]', function (a) { a.textContent = 'Try it free for 7 days'; a.href = 'download/'; });
-    each('[data-or-buy]', function (a) { var p = store[a.getAttribute('data-or-buy')]; a.href = p.checkout + '?theme=dark'; a.textContent = a.getAttribute('data-or-label'); a.setAttribute('data-lk-buy', ''); a.hidden = false; });
+    each('[data-or-buy]', function (a) { var p = store[a.getAttribute('data-or-buy')]; if (!p || !p.checkout) return; a.href = p.checkout + '?theme=dark'; a.textContent = a.getAttribute('data-or-label'); a.setAttribute('data-lk-buy', ''); a.hidden = false; });
     each('[data-or-live]', function (el) { el.textContent = el.getAttribute('data-or-live'); });
     each('[data-or-only]', function (el) { el.hidden = false; });
   }

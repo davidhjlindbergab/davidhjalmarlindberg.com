@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <!--
   A fixed address for the checkout: Ordna's own Buy button and links in e-mails and posts point here, so the checkout
-  can change without a new Ordna. It reads ../store.js: with the store live it offers the two plans; until then it
+  can change without a new Ordna. It reads ../store.js: with the store live it offers the plans; until then it
   sends the visitor back to the product page, where the button asks to be told when Ordna is on sale.
 -->
 <link rel="canonical" href="https://davidhjalmarlindberg.com/ordna/">
@@ -20,6 +20,7 @@
   h1 { color: #f2effb; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 12px; }
   p { margin: 0 0 22px; }
   .plans { display: grid; gap: 12px; }
+  a.plan[hidden] { display: none; }
   a.plan { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 22px; border-radius: 18px; background: #1b172e; color: #f2effb; text-decoration: none; font-weight: 600; }
   a.plan:hover, a.plan:focus-visible { background: #262140; outline: none; }
   a.plan b { font-size: 22px; } a.plan span { color: #aaa3c6; font-weight: 400; font-size: 15px; }
@@ -34,6 +35,7 @@
   <div class="plans" id="plans" hidden>
     <a class="plan" id="monthly" data-lk-buy href="../"><b></b><span>a month. Cancel whenever you like.</span></a>
     <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year. Five months free, next to paying by the month.</span></a>
+    <a class="plan" id="once" data-lk-buy href="../" hidden><b></b><span>once. Yours to keep, with every 1.x update.</span></a>
   </div>
   <p><a class="back" href="../">Back to Ordna</a></p>
 </main>
@@ -46,8 +48,10 @@
       var q = new URLSearchParams(window.location.search);
       for (var i = 0; i < keep.length; i++) { var v = q.get(keep[i]); if (v) extra += '&' + keep[i] + '=' + encodeURIComponent(v.slice(0, 120)); }
     } catch (e) { /* the plain links are fine */ }
-    ['monthly', 'yearly'].forEach(function (k) {
+    ['monthly', 'yearly', 'once'].forEach(function (k) {
       var a = document.getElementById(k);
+      if (!s[k] || !s[k].checkout) return;
+      a.hidden = false;
       a.href = s[k].checkout + '?theme=dark' + extra;
       a.querySelector('b').textContent = s[k].price;
     });
