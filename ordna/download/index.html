@@ -63,6 +63,7 @@ footer a:hover { color: var(--ink); }
 <script src="../store.js"></script>
 <script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&k=nk_bfd13a9eb7b3f036e5a5e0" defer></script>
 <script src="/download-gate.js"></script>
+<script src="../pixel.js?v=1.0.0"></script>
 <script src="/stats.js" defer></script>
 </head>
 <body>
@@ -87,7 +88,7 @@ footer a:hover { color: var(--ink); }
 <div class="ctas"><a class="btn solid" href="mailto:me@davidhjalmarlindberg.com?subject=Ordna%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Ordna%20is%20on%20sale.">Tell me when it's on sale</a><a class="btn" href="../">Back to Ordna</a></div>
 </div>
 </div></main>
-<footer><div class="wrap"><span>© 2026 David HJ Lindberg AB</span><nav><a href="../terms/">Licence agreement</a><a href="/privacy/">Privacy</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 David HJ Lindberg AB</span><nav><a href="../terms/">Licence agreement</a><a href="/privacy/">Privacy</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><button type="button" data-or-cookies hidden>Cookie settings</button></nav></div></footer>
 <script>
 (function () {
   /* Mac or Windows: what the visitor's computer says, or ?os=mac / ?os=windows (the link under the form sets it).
@@ -97,6 +98,7 @@ footer a:hover { color: var(--ink); }
   var win = !!s.downloadWin && (q ? /^win/i.test(q) : /Windows/i.test(navigator.userAgent || ''));
   var to = win ? s.downloadWin : s.download;
   function go() {
+    if (window.ordnaPixel) window.ordnaPixel('StartTrial', { content_name: 'Ordna', content_category: win ? 'Windows' : 'Mac' });
     document.getElementById('ask').hidden = true;
     document.getElementById('wait').hidden = false;
     location.href = to;
