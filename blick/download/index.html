@@ -70,10 +70,10 @@ footer a:hover { color: var(--ink); }
 <div id="tips" hidden></div>
 <div class="ctas"><a class="btn solid" href="../buy/" data-lk-buy id="buy">See the plans</a><a class="btn line" href="../">Back to Blick</a></div>
 <p class="fine" id="wait-for">For a Mac with Apple silicon, on macOS 13 or later. Signed and notarized by Apple.</p><p class="fine" id="other-wait" hidden><a href="#" id="other-link-wait"></a></p></div>
-<noscript><h1>Download Blick</h1><p class="lead">The download starts from this page with JavaScript switched on. Blick runs for 7 days with everything, exports included.</p><p class="fine">For a Mac with Apple silicon, on macOS 13 or later, and for Windows 10 and 11, 64-bit.</p></noscript>
-<div id="soon" hidden><h1>The download is not up yet.</h1>
-<p class="lead">Blick is not out yet. Leave me a line and I'll write to you the day it is.</p>
-<div class="ctas"><a class="btn solid" href="mailto:me@davidhjalmarlindberg.com?subject=Blick%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Blick%20is%20on%20sale.">Tell me when it's on sale</a><a class="btn line" href="../">Back to Blick</a></div></div>
+<div id="soon"><h1>Coming soon.</h1>
+<p class="lead">Blick is not out yet. Leave your e-mail address and I'll write to you the day it is.</p>
+<div id="soon-form" hidden></div>
+<div class="ctas"><a class="btn solid" id="soon-mail" data-notify="Blick" href="mailto:me@davidhjalmarlindberg.com?subject=Blick%3A%20tell%20me%20when%20it%27s%20out&amp;body=Tell%20me%20when%20Blick%20is%20out.">Tell me when it's out</a><a class="btn line" href="../">Back to Blick</a></div></div>
 </div></main>
 <footer><div class="wrap"><span>© 2026 David HJ Lindberg AB</span><nav><a href="../terms/">Licence agreement</a><a href="../privacy/">Privacy</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a></nav></div></footer>
 <script>
@@ -104,7 +104,10 @@ footer a:hover { color: var(--ink); }
     var gate = window.DownloadGate, file = decodeURIComponent(to.split('/').pop());
     if (!gate) go();
     else gate.run({ product: 'Blick', file: file, href: to, after: document.getElementById('tips') }, go);
-  } else document.getElementById('soon').hidden = false;
+  } else if (window.DownloadGate) {   // not out yet: the form that asks to be told the day it is, in the page
+    window.DownloadGate.notify({ product: 'Blick', mount: document.getElementById('soon-form'), text: '' });
+    document.getElementById('soon-mail').remove();
+  }
 })();
 </script>
 </body>
