@@ -1,2 +1,2 @@
-cb15b4c3be4a6ead0723db5256e59fbe2c9f5d13828c45e79de2951c9b00fcc2  Andrum-1.10.0-macOS.dmg
-170248ed8749e0bf1b994bc70c3b66febc2d02d49176eec043e43b21f8eb31be  Andrum-1.10.0-Windows-Setup.exe
+74a3e266b005d2782aac468a9c1dc805bf49921ee68a5c447a3722ff5bbb2d2b  Andrum-1.11.0-macOS.dmg
+1a379913a7adfa503f3414f1144e3ffb1d78a0f19661930c6d466c31dd1d2ed6  Andrum-1.11.0-Windows-Setup.exe
