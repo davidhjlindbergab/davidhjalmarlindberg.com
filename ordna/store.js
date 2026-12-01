@@ -28,13 +28,15 @@
 /* 1.0.0 (1 Dec 2026; prepared as 0.13.0, which was never released on its own): the trial is 14 days and ends with what Ordna did in them; Ordna online (the octopus's smart mode with nothing
    to set up, part of the trial and of the two subscriptions; /ordna/online.json says where its service is); a generated
    picture or clip is known by what the file says about itself. A key now has to be Ordna's own: the app carries the two
-   benefit ids, "Ordna licence key" (the subscriptions) and "Ordna licence key (pay once)". */
+   benefit ids, "Ordna licence key" (the subscriptions) and "Ordna licence key (pay once)".
+   Both 1.0.0 downloads are served from /ordna/get/ on this site, as Andrum's are from /andrum/download/ (each is
+   under GitHub's 100 MB a file); a GitHub release for them is optional. */
 window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
   once: { price: '€89', checkout: 'https://buy.polar.sh/polar_cl_3sRiotWFNAT4rKpQeKylYvUgmASGkmZK99PSl3lhZdG' },
-  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-1.0.0/Ordna-1.0.0-mac.zip',
-  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-1.0.0/Ordna-1.0.0-windows-setup.exe',
+  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.0.0-mac.zip',
+  downloadWin: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.0.0-windows-setup.exe',
   version: '1.0.0'
 };
