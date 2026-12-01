@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bobber · He knows where they bite</title>
-<meta name="description" content="Bobber is an app for your ads, for Mac and Windows. It reads Meta, TikTok, Google and YouTube side by side, tells you which ads pay for themselves, and follows every trial until it is a sale. Nothing changes without your yes.">
+<title>Bobber · The AI that knows which of your ads pay</title>
+<meta name="description" content="Bobber is an AI ad manager for Mac and Windows. One intelligence over Meta, TikTok, Google and YouTube: it counts your real sales, gives every ad a verdict, and tells you each morning what to do, with a button that does it. Free for 14 days.">
 <!-- Until Bobber is on sale: see store.js for what to change the day it is. -->
-<meta name="theme-color" content="#050a1c">
+<meta name="theme-color" content="#03050b">
 <link rel="canonical" href="https://davidhjalmarlindberg.com/bobber/">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Bobber">
-<meta property="og:title" content="Bobber · He knows where they bite">
-<meta property="og:description" content="A quiet fisherman for your ads. He reads your waters on Meta, TikTok, Google and YouTube, and follows every bite until it is a sale. For Mac and Windows.">
+<meta property="og:title" content="Bobber · The AI that knows which of your ads pay">
+<meta property="og:description" content="One intelligence over Meta, TikTok, Google and YouTube. It counts your real sales, gives every ad a verdict, and tells you what to do, with a button that does it. Free for 14 days, for Mac and Windows.">
 <meta property="og:url" content="https://davidhjalmarlindberg.com/bobber/">
 <meta property="og:image" content="https://davidhjalmarlindberg.com/bobber/images/bobber-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
 <link rel="icon" href="images/bobber-icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="images/bobber-touch-180.png">
 <script>document.documentElement.className = 'js';</script>
-<link rel="stylesheet" href="bobber.css?v=1.3.0">
-<script src="store.js?v=1.3.0"></script>
+<link rel="stylesheet" href="bobber.css?v=1.3.2">
+<script src="store.js?v=1.3.1b"></script>
 <script src="/stats.js" defer></script>
 <!-- Napp (Bobber): who tries Bobber, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
 <script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&amp;k=nk_11da85e8d38c7ba359cc21" defer></script>
@@ -31,10 +31,10 @@
 <!-- the float's colours, drawn once and used by every float on the page -->
 <svg class="defs" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="rg-float" x1=".35" y1="0" x2=".65" y2="1"><stop offset="0" stop-color="#ffa55c"/><stop offset=".3" stop-color="#ff5f6d"/><stop offset=".5" stop-color="#e0409f"/><stop offset=".72" stop-color="#7a3dff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient>
+    <linearGradient id="rg-float" x1=".35" y1="0" x2=".65" y2="1"><stop offset="0" stop-color="#ffa55c"/><stop offset=".3" stop-color="#ff5f6d"/><stop offset=".5" stop-color="#d64fb0"/><stop offset=".72" stop-color="#5567dc"/><stop offset="1" stop-color="#16b4f2"/></linearGradient>
     <radialGradient id="rg-shade" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0a0f3a" stop-opacity=".38"/></radialGradient>
-    <radialGradient id="rg-glow"><stop offset="0" stop-color="#ff9a5a" stop-opacity=".85"/><stop offset=".35" stop-color="#e0409f" stop-opacity=".34"/><stop offset="1" stop-color="#7a3dff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="rg-streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a" stop-opacity=".9"/><stop offset=".3" stop-color="#e0409f" stop-opacity=".5"/><stop offset="1" stop-color="#7a3dff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="rg-glow"><stop offset="0" stop-color="#ff9a5a" stop-opacity=".85"/><stop offset=".35" stop-color="#d64fb0" stop-opacity=".34"/><stop offset="1" stop-color="#5567dc" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rg-streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a" stop-opacity=".9"/><stop offset=".3" stop-color="#d64fb0" stop-opacity=".5"/><stop offset="1" stop-color="#5567dc" stop-opacity="0"/></linearGradient>
     <linearGradient id="rg-dull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a8b5"/><stop offset=".5" stop-color="#8a8f9d"/><stop offset=".5" stop-color="#666b79"/><stop offset="1" stop-color="#4b505d"/></linearGradient>
     <filter id="rg-b" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
     <filter id="rg-b2" x="-80%" y="-30%" width="260%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
@@ -47,7 +47,7 @@
   <div class="wrap">
     <a class="name" href="#top"><img src="images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a>
     <a class="by" href="/">by David Hjalmar Lindberg</a>
-    <a class="hop" href="#still">Why it's still</a>
+    <a class="hop" href="#why">Why Bobber</a>
     <a class="hop" href="#today">What he does</a>
     <a class="hop" href="#catches">Catches</a>
     <a class="hop" href="#yes">Your yes</a>
@@ -69,10 +69,10 @@
         <div class="mirror-who" id="who-mirror" aria-hidden="true"></div>
       </div>
       <div class="under">
-        <p class="lead">Bobber is a quiet fisherman for your ads. He reads your waters on Meta, TikTok, Google and YouTube, tells you which bait is working, and follows every bite until it is a sale.</p>
+        <p class="lead">Bobber is the AI that runs your ads with you. It reads Meta, TikTok, Google and YouTube at once, counts the money that really reached you, and tells you each morning exactly what to do. One click does it.</p>
         <div class="ctas">
           <a class="btn solid" data-bo-try href="download/">Try it free for 14 days</a>
-          <a class="btn" href="#still">See why yours is still</a>
+          <a class="btn" href="#why">See what the ads managers miss</a>
         </div>
         <p class="fine">Free for 14 days. Then <span data-bo-price="monthly">€49</span> a month, or <span data-bo-price="yearly">€490</span> a year. For Mac and Windows.</p>
       </div>
@@ -121,6 +121,37 @@
     <button class="again" id="again" type="button">Watch the dead day again</button>
   </div>
 
+  <!-- The fisher, alive (fisher.js): drawn live in the browser. He arrives when he is scrolled into view: the light
+       comes up, he looks at you, and he casts. Where he cannot be drawn, a still picture shows. -->
+  <section class="alive" id="fisher" aria-label="Bobber's fisher">
+    <canvas id="fisher-stage" role="img" data-start="arrive" data-seen="0.45" data-self="mix" aria-label="A small iridescent figure in a bell-shaped hat, fishing on a mirror floor. He casts his line, looks towards the pointer, and now and then he lands a catch."></canvas>
+    <img class="still" src="images/fisher-poster.jpg" alt="" width="1600" height="1000" loading="lazy">
+    <p class="fisher-note"><span class="fine-ptr">Move the pointer and he looks. Press him, or wait, for a bite.</span><span class="touch-ptr">Tap him, or wait, for a bite.</span></p>
+  </section>
+
+  <!-- Bobber beside the platforms' own ads managers. Every line is something the app does today; keep it that way. -->
+  <section id="why">
+    <div class="wrap">
+      <div class="head focus">
+        <h2>Smarter than the ads manager you are using.</h2>
+        <p class="say">Meta Ads Manager, Google Ads and TikTok each show you their own corner, counted their own way. <b>Bobber is one intelligence over all of them, counted on the money that actually reached you.</b></p>
+      </div>
+      <div class="versus focus" role="table" aria-label="The platforms' ads managers beside Bobber">
+        <div class="vs-head" role="row"><span role="columnheader"></span><span role="columnheader">The ads managers</span><span role="columnheader">Bobber</span></div>
+        <div role="row"><b role="rowheader">What you see</b><span role="cell">One platform at a time, each in its own tab</span><span role="cell">Meta, TikTok, Google and YouTube in one list</span></div>
+        <div role="row"><b role="rowheader">What is counted</b><span role="cell">The sales each platform credits to itself</span><span role="cell">Your real sales from Polar, Stripe or Shopify, beside what each platform claims</span></div>
+        <div role="row"><b role="rowheader">Who judges</b><span role="cell">Columns of numbers. The verdict is yours to work out</span><span role="cell">A verdict on every ad: it pays for itself, it costs more than it brings in, or it is too early to say</span></div>
+        <div role="row"><b role="rowheader">What to do</b><span role="cell">You find the problem, then the setting</span><span role="cell">A short list each morning, and a button on every item that does it</span></div>
+        <div role="row"><b role="rowheader">Questions</b><span role="cell">Reports to build and export</span><span role="cell">Ask in plain words. The AI sees the whole account and answers with your own numbers</span></div>
+        <div role="row"><b role="rowheader">After the click</b><span role="cell">What the pixel reports</span><span role="cell">Each person, from the ad to the trial opened, used and bought</span></div>
+        <div role="row"><b role="rowheader">While you sleep</b><span role="cell">Rules you build yourself, one platform at a time</span><span role="cell">Autopilot looks every three hours, across all of them, and never raises a budget without your yes</span></div>
+        <div role="row"><b role="rowheader">Whose side</b><span role="cell">Free, and it earns more the more you spend</span><span role="cell">One price, whatever you spend. It has no reason to tell you to spend more</span></div>
+        <div role="row"><b role="rowheader">Your numbers</b><span role="cell">Live with the platform</span><span role="cell">Stay on your own computer</span></div>
+      </div>
+      <div class="ctas focus"><a class="btn solid" data-bo-try href="download/">Try it free for 14 days</a></div>
+    </div>
+  </section>
+
   <section id="still">
     <div class="wrap">
       <div class="head focus">
@@ -155,7 +186,7 @@
           </div>
           <div>
             <p class="wrong">That was you, at one in the morning, in an ads manager built for people with a team. No offence. I was there too.</p>
-            <p class="right">Bobber does the watching. Each day opens with how things stand, in one sentence, and a short list of what to do about it. Every item has a button that does it.</p>
+            <p class="right">Bobber does the watching, and the thinking. Each day opens with how things stand, in one sentence, and a short list of what to do about it. Every item has a button that does it.</p>
           </div>
         </li>
       </ul>
@@ -166,7 +197,7 @@
     <div class="wrap">
       <div class="head focus">
         <h2>He doesn't say much. He points.</h2>
-        <p class="lead">Bobber works out what a result may cost you: what you keep from a sale and, if you sell with a free trial, how many trials become sales, counted on your real ones. That line is the surface. Every ad is above it, below it, or too new to tell.</p>
+        <p class="lead">This is the intelligent part. Bobber works out what a result may cost you: what you keep from a sale and, if you sell with a free trial, how many trials become sales, counted on your real ones. That line is the surface. Every ad is above it, below it, or too new to tell.</p>
       </div>
       <ul class="surface focus">
         <li>
@@ -201,7 +232,7 @@
       </ul>
       <figure class="shot focus"><img src="images/app-today.webp" width="2208" height="1376" loading="lazy" decoding="async" alt="Bobber’s Today view: the headline The ads are making money, a result of plus 1,938 euros over 14 days, four figures, and a list headed Do this now with a button on each item."><figcaption>Today, with the sample shop that comes with Bobber. One sentence, then what to do about it.</figcaption></figure>
       <ul class="four">
-        <li class="focus"><h3>Ask him</h3><p>Ask Bobber sees the whole account and answers with your own numbers. His suggestions come as cards with a button, he writes new ad texts, and he can look at the picture in an ad.</p></li>
+        <li class="focus"><h3>Ask him anything</h3><p>Ask Bobber is an AI that sees the whole account and answers with your own numbers. His suggestions come as cards with a button, he writes new ad texts, and he can look at the picture in an ad.</p></li>
         <li class="focus"><h3>Every ad in one list</h3><p>Campaigns, ad groups and ads from every platform in one place. Pause, start and change budgets there. On Meta also the audience, the words and the picture.</p></li>
         <li class="focus"><h3>Where they slip away</h3><p>The way from a view to a sale, day by day, and where people drop out. On Meta also by country, placement, age and device.</p></li>
         <li class="focus"><h3>New bait</h3><p>A new ad on Meta in three steps, or a campaign on Google search, YouTube or TikTok. He can write the words, and everything is made paused until you start it.</p></li>
@@ -301,7 +332,7 @@
   <section id="get">
     <div class="wrap">
       <div class="head focus">
-        <h2>Fourteen days free. Then one price.</h2>
+        <h2>Fourteen days free. Then one price for all of it.</h2>
         <p class="lead">One price for the whole of Bobber: every platform, the AI, Catches and Autopilot. No share of what you spend, and none of what you sell.</p>
       </div>
       <div class="plans focus">
@@ -348,7 +379,7 @@
     <div class="wrap split">
       <div class="head focus">
         <h2>Stop watching a still bobber.</h2>
-        <p class="lead">All of Bobber, free for 14 days.</p>
+        <p class="lead">The whole of Bobber, AI and all, free for 14 days. No card. Connect your ads tonight and see what he says in the morning.</p>
         <div class="ctas"><a class="btn solid" data-bo-try href="download/">Try it free for 14 days</a></div>
         <p class="fine">For Mac and Windows. I made it for my own ads first.</p>
       </div>
@@ -368,6 +399,7 @@
   </div>
 </footer>
 <script src="mascot.js?v=1.1.0"></script>
+<script src="fisher-gate.js?v=1" data-fisher="fisher.js?v=3" defer></script>
 <script src="bobber.js?v=1.1.0"></script>
 </body>
 </html>

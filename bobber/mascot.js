@@ -12,7 +12,7 @@
    His colours are the app's: blue, violet, pink and coral, which meet only in the float and in the light it throws. */
 (function (root) {
   'use strict';
-  const C = { blue: '#2f6bff', violet: '#7a3dff', pink: '#e0409f', coral: '#ff8a47', night: '#050a1c' };
+  const C = { blue: '#16b4f2', violet: '#5567dc', pink: '#d64fb0', coral: '#ff6a2b', night: '#03050b' };
   function mascot(o) {
     o = Object.assign({ id: 'bm', rod: true, bobber: true, lid: 0, band: false, grain: true, bg: null, look: [-0.35, 0.1], glow: true, tilt: -4, feet: true, hand: undefined, w: null, h: null, vb: '-77 30 540 480', lit: 1, eyeScale: 1, decor: false }, o || {});
     const p = o.id, u = n => 'url(#' + p + n + ')';

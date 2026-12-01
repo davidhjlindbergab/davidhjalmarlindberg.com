@@ -9,8 +9,8 @@
 @font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("/fonts/inter-var-latin.woff") format("woff"); }
 :root {
   color-scheme: dark;
-  --night: #050a1c; --ink: #f1f5ff; --body: #aab4d4; --mute: #7985ab; --dead: #858b9b; --line: rgba(150, 170, 255, .17);
-  --blue: #2f6bff; --violet: #7a3dff; --pink: #e0409f; --coral: #ff8a47;
+  --night: #03050b; --ink: #f1f5ff; --body: #aab4d4; --mute: #7985ab; --dead: #858b9b; --line: rgba(150, 170, 255, .17);
+  --blue: #16b4f2; --violet: #5567dc; --pink: #d64fb0; --coral: #ff6a2b;
   --f: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
   --g: max(22px, 4.5vw); --bar: 52px;
   /* the dialog that asks for an e-mail address before a trial download (/download-gate.js), should the page get one */
@@ -262,3 +262,33 @@ footer .name img { width: 26px; height: 26px; border-radius: 6px; }
 .shot { margin: clamp(40px, 5vw, 76px) 0; }
 .shot img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.4vw, 18px); background: #070d24; box-shadow: 0 0 0 1px var(--line), 0 40px 120px -40px rgba(47, 107, 255, .35), 0 30px 80px -30px rgba(0, 0, 0, .8); }
 .shot figcaption { margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--mute); }
+
+/* ---------- the fisher, alive (fisher.js) ---------- */
+/* He is drawn on near-black and his canvas is not see-through, so its edges fade into the page. The line about him
+   stands under the picture, clear of his reflection. */
+.alive { display: grid; margin: 0; padding: 0; max-width: none; }
+.alive canvas, .alive .still { grid-area: 1 / 1; width: 100%; height: min(82vh, 860px); min-height: 520px; display: block; background: #050506;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); }
+.alive canvas { touch-action: pan-y; cursor: pointer; }
+.alive .still { object-fit: contain; display: none; }
+.nogl .alive canvas, .no-js .alive canvas { display: none; }
+.nogl .alive .still, .no-js .alive .still { display: block; }
+.fisher-note { grid-area: 2 / 1; margin: -8px 0 0; padding: 0 20px; text-align: center; font-size: 13px; color: #7f8aa3; }
+.fisher-note .touch-ptr { display: none; }
+@media (hover: none) { .fisher-note .fine-ptr { display: none; } .fisher-note .touch-ptr { display: inline; } }
+.nogl .fisher-note, .no-js .fisher-note { display: none; }
+
+/* ---------- Bobber beside the ads managers ---------- */
+.versus { display: grid; gap: 0; margin-top: clamp(26px, 3vw, 44px); border-top: 1px solid var(--line, rgba(150, 180, 255, .16)); }
+.versus > div { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(14px, 2.4vw, 36px); padding: 18px 0; border-bottom: 1px solid var(--line, rgba(150, 180, 255, .16)); align-items: baseline; }
+.versus b { color: var(--ink); font-weight: 600; }
+.versus span { color: var(--mute); text-wrap: pretty; }
+.versus span:last-child { color: var(--ink); }
+.versus .vs-head span { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+.versus .vs-head span:last-child { color: #7fd6ff; }
+#why .ctas { margin-top: clamp(26px, 3vw, 40px); }
+@media (max-width: 720px) {
+  .versus > div { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+  .versus .vs-head { display: none; }
+  .versus span:nth-child(2) { text-decoration: line-through; text-decoration-color: rgba(150, 160, 190, .5); font-size: 15px; }
+}
