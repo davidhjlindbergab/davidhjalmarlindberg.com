@@ -13,10 +13,10 @@
      downloadWin  the installer for Windows 10 and 11, 64-bit (the same release; /ordna/download/ offers it to a visitor
                   on Windows, and to anyone who asks for it there). Empty: Windows is not offered.
      version    the version those links hold
-   Before `live` is set to true:
-     1. Ordna has to check a licence and count a 7-day trial. The app does neither yet; the page promises both once live.
-     2. The download has to be signed with a Developer ID and notarized (macos/release.sh in Ordna's source).
-     3. Ordna needs its own terms and privacy pages, linked from the footer here.
+   What had to be so before `live` was set to true, all of it done by 30 Nov 2026:
+     1. Ordna checks a licence and counts a trial (7 days then, 14 from 0.13.0).
+     2. The download is signed with a Developer ID and notarized (macos/release.sh in Ordna's source).
+     3. Ordna has its own terms and privacy pages, linked from the footer here.
    The page itself went public on 29 Nov 2026. On sale from 30 Nov 2026, for Mac and Windows: 0.11.0, the Mac app signed
    and notarized, both with the licence check and the trial on (Polar organisation ced769d5-…), terms at /ordna/terms/.
    The product page's "Try it free for 14 days" (7 until 0.13.0) goes to /ordna/download/, which picks the file for the visitor's computer. */
