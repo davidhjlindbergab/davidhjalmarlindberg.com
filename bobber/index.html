@@ -121,6 +121,13 @@
     <button class="again" id="again" type="button">Watch the dead day again</button>
   </div>
 
+  <!-- The fisher, alive (fisher.js): drawn live in the browser. Where he cannot be drawn, a still picture shows. -->
+  <section class="fisher" id="fisher" aria-label="Bobber's fisher">
+    <canvas id="fisher-stage" role="img" aria-label="A small iridescent figure in a bell-shaped hat, fishing on a mirror floor. He looks towards the pointer, and now and then he gets a bite."></canvas>
+    <img class="still" src="images/fisher-poster.jpg" alt="" width="1600" height="1000" loading="lazy">
+    <p class="fisher-note"><span class="fine-ptr">Move the pointer and he looks. Press him, or wait, for a bite.</span><span class="touch-ptr">Tap him, or wait, for a bite.</span></p>
+  </section>
+
   <section id="still">
     <div class="wrap">
       <div class="head focus">
@@ -368,6 +375,7 @@
   </div>
 </footer>
 <script src="mascot.js?v=1.1.0"></script>
+<script src="fisher-gate.js?v=1" data-fisher="fisher.js?v=1" defer></script>
 <script src="bobber.js?v=1.1.0"></script>
 </body>
 </html>

@@ -262,3 +262,16 @@ footer .name img { width: 26px; height: 26px; border-radius: 6px; }
 .shot { margin: clamp(40px, 5vw, 76px) 0; }
 .shot img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.4vw, 18px); background: #070d24; box-shadow: 0 0 0 1px var(--line), 0 40px 120px -40px rgba(47, 107, 255, .35), 0 30px 80px -30px rgba(0, 0, 0, .8); }
 .shot figcaption { margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--mute); }
+
+/* ---------- the fisher, alive (fisher.js) ---------- */
+/* He is drawn on near-black and his canvas is not see-through: his section is that colour, and its edges fade into the page. */
+.fisher { position: relative; height: min(82vh, 860px); min-height: 520px; background: #050506; margin: 0; padding: 0; max-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); }
+.fisher canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: pointer; }
+.fisher .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: none; }
+.nogl .fisher canvas, .no-js .fisher canvas { display: none; }
+.nogl .fisher .still, .no-js .fisher .still { display: block; }
+.fisher-note { position: absolute; left: 0; right: 0; bottom: 17%; margin: 0; padding: 0 20px; text-align: center; font-size: 13px; color: #7f8aa3; pointer-events: none; }
+.fisher-note .touch-ptr { display: none; }
+@media (hover: none) { .fisher-note .fine-ptr { display: none; } .fisher-note .touch-ptr { display: inline; } }
+.nogl .fisher-note, .no-js .fisher-note { display: none; }
