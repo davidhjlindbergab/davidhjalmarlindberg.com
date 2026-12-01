@@ -7,10 +7,10 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#120f20">
 <!--
-  The trial download. The product page's "Try it free for 7 days" comes here. It reads ../store.js and offers the file
+  The trial download. The product page's "Try it free for 14 days" comes here. It reads ../store.js and offers the file
   for the visitor's computer: Windows when the browser says Windows (or ?os=windows), otherwise the Mac. The other
-  one is a link under it. First the visitor's e-mail address (/download-gate.js, the same form as Blick's and
-  Andrum's), unless they gave it before or bought Ordna.
+  one is a link under it. The download starts at once; under it, tips by e-mail are offered (/download-gate.js, as on
+  Blick's, Andrum's and Bobber's pages), unless the visitor gave an address before or bought Ordna.
 -->
 <link rel="icon" href="../images/ordna-icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="../images/ordna-touch-180.png">
@@ -63,12 +63,13 @@ footer a:hover { color: var(--ink); }
 <script src="../store.js"></script>
 <script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&k=nk_bfd13a9eb7b3f036e5a5e0" defer></script>
 <script src="/download-gate.js"></script>
+<script src="../pixel.js?v=1.0.0"></script>
 <script src="/stats.js" defer></script>
 </head>
 <body>
 <header class="bar"><div class="wrap"><a href="../"><img src="../images/ordna-icon-64.png" alt="" width="28" height="28">Ordna</a><a class="back" href="../">Back to Ordna</a></div></header>
 <main><div class="wrap">
-<div id="ask" hidden><h1 id="ask-title">Download Ordna</h1><p class="lead">Leave your e-mail address and the download starts straight away. Ordna works in full for 7 days; no card, no account.</p><div id="ask-form"></div><p class="fine" id="other" hidden><a id="other-link" href="?os=windows"></a></p></div>
+<div id="ask" hidden><h1 id="ask-title">Download Ordna</h1><p class="lead">Ordna works in full for 14 days; no card, no account.</p><div id="ask-form"></div><p class="fine" id="other" hidden><a id="other-link" href="?os=windows"></a></p></div>
 <div id="wait" hidden><h1>Your download is starting…</h1>
 <ol class="steps" id="steps-mac">
   <li><span><b>Open the zip</b> in your Downloads folder, and move <b>Ordna</b> to Applications.</span></li>
@@ -80,14 +81,15 @@ footer a:hover { color: var(--ink); }
   <li><span>Ordna for Windows is new and not yet signed with a Windows certificate, so the first time Windows may say it protected your PC: choose <b>More info</b>, then <b>Run anyway</b>.</span></li>
   <li><span><b>Follow the setup</b> in the window that opens. While Ordna files, its octopus sits by the clock in the taskbar.</span></li>
 </ol>
+<div id="tips" hidden></div>
 <div class="ctas"><a class="btn solid" data-lk-buy href="../buy/">See the two ways to pay</a><a class="btn" href="../">Back to Ordna</a></div>
-<p class="fine" id="wait-for">For Macs with Apple silicon or Intel, macOS 12 or later. If the download did not start, <a id="again" href="#">start it again</a>.</p></div>
+<p class="fine" id="wait-for">For Macs with Apple silicon or Intel, macOS 12 or later. If the download did not start, <a id="again" href="#">start it again</a>.</p><p class="fine" id="other-wait" hidden><a id="other-link-wait" href="?os=windows"></a></p></div>
 <div id="soon"><h1>The download is not up yet.</h1>
 <p class="lead">Ordna is not on sale yet. Leave me a line and I'll write to you the day it is.</p>
 <div class="ctas"><a class="btn solid" href="mailto:me@davidhjalmarlindberg.com?subject=Ordna%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Ordna%20is%20on%20sale.">Tell me when it's on sale</a><a class="btn" href="../">Back to Ordna</a></div>
 </div>
 </div></main>
-<footer><div class="wrap"><span>© 2026 David HJ Lindberg AB</span><nav><a href="../terms/">Licence agreement</a><a href="/privacy/">Privacy</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 David HJ Lindberg AB</span><nav><a href="../terms/">Licence agreement</a><a href="/privacy/">Privacy</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><button type="button" data-or-cookies hidden>Cookie settings</button></nav></div></footer>
 <script>
 (function () {
   /* Mac or Windows: what the visitor's computer says, or ?os=mac / ?os=windows (the link under the form sets it).
@@ -97,6 +99,7 @@ footer a:hover { color: var(--ink); }
   var win = !!s.downloadWin && (q ? /^win/i.test(q) : /Windows/i.test(navigator.userAgent || ''));
   var to = win ? s.downloadWin : s.download;
   function go() {
+    if (window.ordnaPixel) window.ordnaPixel('StartTrial', { content_name: 'Ordna', content_category: win ? 'Windows' : 'Mac' });
     document.getElementById('ask').hidden = true;
     document.getElementById('wait').hidden = false;
     location.href = to;
@@ -111,18 +114,18 @@ footer a:hover { color: var(--ink); }
     document.getElementById('wait-for').firstChild.textContent = 'For Windows 10 and 11, 64-bit. If the download did not start, ';
   }
   if (s.downloadWin && s.download) {
-    var other = document.getElementById('other-link');
-    other.textContent = win ? 'On a Mac? Download for Mac' : 'On Windows? Download for Windows';
-    other.href = '?os=' + (win ? 'mac' : 'windows');
+    ['other-link', 'other-link-wait'].forEach(function (id) {
+      var other = document.getElementById(id);
+      other.textContent = win ? 'On a Mac? Download for Mac' : 'On Windows? Download for Windows';
+      other.href = '?os=' + (win ? 'mac' : 'windows');
+    });
     document.getElementById('other').hidden = false;
+    document.getElementById('other-wait').hidden = false;
   }
-  // first the visitor's e-mail address (/download-gate.js), unless they bought Ordna or gave it before
+  // the download first; then tips by e-mail are offered under it (/download-gate.js), unless they bought Ordna or gave an address before
   var gate = window.DownloadGate, file = decodeURIComponent(to.split('/').pop());
   if (!gate) go();
-  else {
-    document.getElementById('ask').hidden = false;
-    gate.run({ product: 'Ordna', file: file, text: '', button: win ? 'Download for Windows' : 'Download for Mac', mount: document.getElementById('ask-form') }, go);
-  }
+  else gate.run({ product: 'Ordna', file: file, href: to, after: document.getElementById('tips') }, go);
 })();
 </script>
 </body>

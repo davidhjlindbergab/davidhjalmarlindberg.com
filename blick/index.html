@@ -20,11 +20,13 @@
 <link rel="icon" href="images/blick-mark.svg" type="image/svg+xml">
 <link rel="icon" href="images/blick-icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="images/blick-touch-180.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Blick","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13 or later on Apple silicon; Windows 10 and 11, 64-bit","softwareVersion":"3.4.2","description":"Blick is the intelligent color engine for AI film. It analyzes every clip and creates a perfect cinematic grade for it, fits it to every shot of the cut, and adds a complete film lab. AI color grading for Mac and Windows.","url":"https://davidhjalmarlindberg.com/blick/","downloadUrl":"https://davidhjalmarlindberg.com/blick/download/","image":"https://davidhjalmarlindberg.com/blick/images/blick-og.jpg","author":{"@type":"Organization","name":"David HJ Lindberg AB","url":"https://davidhjalmarlindberg.com/"},"offers":[{"@type":"Offer","name":"Blick, by the month","price":"49","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://davidhjalmarlindberg.com/blick/buy/"},{"@type":"Offer","name":"Blick, by the year","price":"495","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://davidhjalmarlindberg.com/blick/buy/"}]}</script>
 <link rel="stylesheet" href="blick.css?v=3.8">
 <script>document.documentElement.classList.add('js');</script>
 <script src="store.js"></script>
 <script src="/stats.js" defer></script>
+<script src="/download-gate.js" defer></script>
+<!-- Napp (Bobber): who tries Blick, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
+<script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&amp;k=nk_4279ce7d0111d319bcd4bd" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -45,7 +47,7 @@
       <a href="workflow/">Workflow</a>
       <a href="specs/">Tech specs</a>
     </nav>
-    <a class="btn line small" href="#get">Get Blick</a>
+    <a class="btn line small" href="#get">Coming soon</a>
   </div>
 </header>
 
@@ -60,10 +62,10 @@
       <h1 id="hero-title" class="rise soft">Perfect grades.<br> Created by AI.</h1>
       <p class="lead rise">Blick is the intelligent color engine for AI film. It analyzes every clip, understands its light, its color and its skin, and creates a cinematic grade built for that exact picture. One press. Every shot. One film.</p>
       <div class="ctas rise">
-        <a class="btn solid" href="download/" data-lk-download data-bk-cta>Try it free for 7 days</a>
+        <a class="btn solid" data-notify="Blick" href="mailto:me@davidhjalmarlindberg.com?subject=Blick%3A%20tell%20me%20when%20it%27s%20out&amp;body=Tell%20me%20when%20Blick%20is%20out.">Tell me when it's out</a>
         <a class="more" href="#film">Watch it work</a>
       </div>
-      <p class="fine rise" data-bk-soon="€49 a month or €495 a year. On sale soon.">Free for 7 days. Then €49 a month or €495 a year.</p>
+      <p class="fine rise" data-bk-live="Free for 7 days. Then €49 a month or €495 a year.">Coming soon. €49 a month or €495 a year.</p>
     </div>
   </section>
 
@@ -130,8 +132,8 @@
 
       <dl class="list">
         <div class="rise"><dt>Smart analysis</dt><dd>Seven frames across the clip are read before a pixel is touched: the darkest and brightest points, how much color and in which hues, where the skin is, how the light falls.</dd></div>
-        <div class="rise"><dt>The perfect grade, built in <span class="v" data-v="3.7">Coming in 3.7</span></dt><dd>The engine carries what more than 3,300 finished cinematic grades have in common: where their tones lie, the color of their shadows and their lights, how rich they run, where skin sits. It takes your clip there.</dd></div>
-        <div class="rise"><dt>Precision at both ends <span class="v" data-v="3.7">Coming in 3.7</span></dt><dd>Black and white are set exactly where your picture begins to clip. The darkest point is black, the brightest is white, and nothing burns or crushes that did not before.</dd></div>
+        <div class="rise"><dt>The perfect grade, built in <span class="v" data-v="3.7">Blick 3.7</span></dt><dd>The engine carries what more than 3,300 finished cinematic grades have in common: where their tones lie, the color of their shadows and their lights, how rich they run, where skin sits. It takes your clip there.</dd></div>
+        <div class="rise"><dt>Precision at both ends <span class="v" data-v="3.7">Blick 3.7</span></dt><dd>Black and white are set exactly where your picture begins to clip. The darkest point is black, the brightest is white, and nothing burns or crushes that did not before.</dd></div>
       </dl>
       <p class="cap rise"><a class="more" href="grade/">Everything about Grade</a></p>
     </div>
@@ -140,7 +142,7 @@
   <section class="sec" id="cut" aria-labelledby="cut-title">
     <div class="wrap">
       <div class="head rise">
-        <p class="eyebrow">Every shot <span class="v" data-v="3.7">Coming in 3.7</span></p>
+        <p class="eyebrow">Every shot <span class="v" data-v="3.7">Blick 3.7</span></p>
         <h2 id="cut-title">One press.<br> The whole film.</h2>
         <p class="lead"><strong>A look is never pasted across a cut.</strong> The engine solves it again on every clip: light, contrast, color, shadows and skin, each fitted to that shot. Fourteen different pictures go in. One film comes out.</p>
       </div>
@@ -169,7 +171,7 @@
   <section class="sec" id="learned" aria-labelledby="learned-title">
     <div class="wrap">
       <div class="head rise">
-        <p class="eyebrow">The engine <span class="v" data-v="3.7">Coming in 3.7</span></p>
+        <p class="eyebrow">The engine <span class="v" data-v="3.7">Blick 3.7</span></p>
         <h2 id="learned-title">Intelligence built from<br> thousands of finished grades.</h2>
         <p class="lead"><strong>More than 3,300 of them, studied frame by frame.</strong> Blick's engine was never handed rules for what looks good. It learned from graded pictures: where a finished frame puts its black and its white, how far each color goes at each brightness, where skin sits. What they share became its sense of a perfect grade.</p>
       </div>
@@ -190,7 +192,7 @@
   <section class="sec" id="filmlab" aria-labelledby="filmlab-title">
     <div class="wrap">
       <div class="head rise">
-        <p class="eyebrow">Film <span class="v" data-v="3.8">Coming in 3.8</span></p>
+        <p class="eyebrow">Film <span class="v" data-v="3.8">Blick 3.8</span></p>
         <h2 id="filmlab-title">A complete film lab.<br> Inside the grade.</h2>
         <p class="lead"><strong>46 film presets in eight families,</strong> each shown on your own frame before you choose: negative, print, slide, 16 mm, 8 mm, black and white, vintage and lab. Under them runs a film engine that models the stock itself, from the dyes in the negative to the weave in the gate.</p>
       </div>
@@ -239,7 +241,7 @@
   <section class="sec" id="library" aria-labelledby="library-title">
     <div class="wrap">
       <div class="head rise">
-        <p class="eyebrow">The library <span class="v" data-v="3.7">Coming in 3.7</span></p>
+        <p class="eyebrow">The library <span class="v" data-v="3.7">Blick 3.7</span></p>
         <h2 id="library-title">3,773 cinematic looks.<br> Each rebuilt on your clip.</h2>
         <p class="lead"><strong>Every look is a finished frame.</strong> Choose one and the engine grades your clip to it: not a filter laid over the picture, but that look's tone and color solved again on yours. Smart sorting puts the looks that suit your frame first, and your own saved grades live beside them.</p>
       </div>
@@ -295,7 +297,7 @@
       </figure>
 
       <dl class="list">
-        <div class="rise"><dt>Scene-aware matching <span class="v" data-v="3.5">Coming in 3.5</span></dt><dd>Clips that look alike as they come are held as one scene and corrected together. Prepare never pulls apart what already matched.</dd></div>
+        <div class="rise"><dt>Scene-aware matching <span class="v" data-v="3.5">Blick 3.5</span></dt><dd>Clips that look alike as they come are held as one scene and corrected together. Prepare never pulls apart what already matched.</dd></div>
         <div class="rise"><dt>A finish for the cut</dt><dd>Hold keeps level and color steady, Clean-up takes out noise and grit, Deband rebuilds smooth ramps, Sharpen lifts the edges, Upscale goes up to UHD.</dd></div>
         <div class="rise"><dt>An automatic check</dt><dd>Blick goes through every clip and lists what an eye would stop at in a screening: a level that pulses, a sky that bands, a frame that repeats, a hand that changes shape.</dd></div>
       </dl>
@@ -306,7 +308,7 @@
   <section class="sec" id="care" aria-labelledby="care-title">
     <div class="wrap">
       <div class="head rise">
-        <p class="eyebrow">Skin <span class="v" data-v="3.5">Coming in 3.5</span></p>
+        <p class="eyebrow">Skin <span class="v" data-v="3.5">Blick 3.5</span></p>
         <h2 id="care-title">Skin stays skin.</h2>
         <p class="lead"><strong>A grade is only as good as the people in it.</strong> The engine reads the skin tones under every look, on every clip, and holds them where finished pictures keep theirs. Where a look would push a face too warm or too red, it gives way there, for that clip alone.</p>
       </div>
@@ -333,8 +335,8 @@
       </figure>
       <dl class="list four">
         <div class="rise"><dt>Adjust</dt><dd>Tone with its curves, Color, Hues, Finish and Vignette. Each window can be enlarged, and each can be switched off to see what it does.</dd></div>
-        <div class="rise"><dt>Film <span class="v" data-v="3.8">Coming in 3.8</span></dt><dd>Negative, Print, Process, Halation, Gate and Grain, with 46 presets and a place for your own.</dd></div>
-        <div class="rise"><dt>Sliders that go all the way <span class="v" data-v="3.6">Coming in 3.6</span></dt><dd>Nearly white, nearly black, one grey, four times the color. What Generate sets stays well inside; the far ends are for you.</dd></div>
+        <div class="rise"><dt>Film <span class="v" data-v="3.8">Blick 3.8</span></dt><dd>Negative, Print, Process, Halation, Gate and Grain, with 46 presets and a place for your own.</dd></div>
+        <div class="rise"><dt>Sliders that go all the way <span class="v" data-v="3.6">Blick 3.6</span></dt><dd>Nearly white, nearly black, one grey, four times the color. What Generate sets stays well inside; the far ends are for you.</dd></div>
         <div class="rise"><dt>Seven scopes</dt><dd>Blick Scope, waveform, parade, vectorscope, histogram, CIE diagram and numbers, as many at once as you like.</dd></div>
       </dl>
     </div>
@@ -355,7 +357,7 @@
       </figure>
       <dl class="list four">
         <div class="rise"><dt>Four editors</dt><dd>A way in and back for DaVinci Resolve, Premiere Pro, Final Cut Pro and CapCut. The finished clips return as a sequence, each where its original sits.</dd></div>
-        <div class="rise"><dt>Projects that wait for you <span class="v" data-v="3.7">Coming in 3.7</span></dt><dd>A project opens as it was closed. Blick keeps what it read of every file, and reads a file again only if it has changed.</dd></div>
+        <div class="rise"><dt>Projects that wait for you <span class="v" data-v="3.7">Blick 3.7</span></dt><dd>A project opens as it was closed. Blick keeps what it read of every file, and reads a file again only if it has changed.</dd></div>
         <div class="rise"><dt>Renders for the edit</dt><dd>ProRes up to 4444 XQ, DNxHR, HEVC, H.264, CineForm, lossless, and DPX, TIFF or PNG sequences.</dd></div>
         <div class="rise"><dt>On your computer</dt><dd>The engine reads, grades and renders where the clips are. Nothing is uploaded, so there is no queue and there are no credits to buy.</dd></div>
       </dl>
@@ -366,24 +368,24 @@
   <section class="sec" id="get" aria-labelledby="get-title">
     <div class="wrap">
       <div class="head rise">
-        <p class="eyebrow">Get Blick</p>
-        <h2 id="get-title" data-bk-soon="On sale soon.">Seven days free.<br> Then by the month or the year.</h2>
+        <p class="eyebrow">Blick</p>
+        <h2 id="get-title" data-bk-live="Seven days free.&lt;br&gt; Then by the month or the year.">Coming soon.</h2>
       </div>
       <div class="buy rise">
         <div class="plans">
-          <div class="plan"><p class="plan-name">Monthly</p><p class="price" data-bk-price="monthly">€49</p><p class="price-note">a month</p><div class="plan-cta" data-bk-plan="monthly"><a class="btn line" href="https://buy.polar.sh/polar_cl_ckr0X9FwjOHj01flRe8hq6phO5JdZixgoTARB2yzqwe" data-lk-buy>Subscribe by the month</a></div></div>
-          <div class="plan"><p class="plan-name">Yearly</p><p class="price" data-bk-price="yearly">€495</p><p class="price-note">a year</p><div class="plan-cta" data-bk-plan="yearly"><a class="btn line" href="https://buy.polar.sh/polar_cl_ZSTUFMM4WkBDfQlGgL7B5v69gHi7ND5iS0fOl4U5LT4" data-lk-buy>Subscribe by the year</a></div></div>
+          <div class="plan"><p class="plan-name">Monthly</p><p class="price" data-bk-price="monthly">€49</p><p class="price-note">a month</p><div class="plan-cta" data-bk-plan="monthly"></div></div>
+          <div class="plan"><p class="plan-name">Yearly</p><p class="price" data-bk-price="yearly">€495</p><p class="price-note">a year</p><div class="plan-cta" data-bk-plan="yearly"></div></div>
         </div>
         <ul class="facts">
           <li>Prepare, Grade and Export, all of it</li>
           <li>Every update for as long as you subscribe</li>
           <li>On two computers of your own</li>
-          <li data-bk-only>Free to try for 7 days, exports included</li>
+          <li data-bk-only hidden>Free to try for 7 days, exports included</li>
         </ul>
-        <div class="ctas"><a class="btn solid" href="download/" data-lk-download data-bk-cta>Try it free for 7 days</a></div>
-        <p class="fine" data-bk-soon="Blick isn't on sale yet. The button opens your mail app, and I'll write to you the day it is.&lt;br&gt; For a Mac with Apple silicon, on macOS 13 or later.">Everything works in the 7 days, exports included.<br> For Macs with Apple silicon and for Windows 10 and 11.</p>
+        <div class="ctas"><a class="btn solid" data-notify="Blick" href="mailto:me@davidhjalmarlindberg.com?subject=Blick%3A%20tell%20me%20when%20it%27s%20out&amp;body=Tell%20me%20when%20Blick%20is%20out.">Tell me when it's out</a></div>
+        <p class="fine" data-bk-live="Everything works in the 7 days, exports included.&lt;br&gt; For Macs with Apple silicon and for Windows 10 and 11.">Blick is coming soon. Leave your e-mail address and I'll write to you the day it's out.<br> For a Mac with Apple silicon, on macOS 13 or later.</p>
       </div>
-      <p class="behind rise" data-bk-behind>The download today is Blick <span data-bk-version>3.4.2</span>. What these pages mark as coming is finished and arrives as a free update, on the Mac first. <a class="more" href="specs/#versions">What each version brings</a></p>
+      <p class="behind rise" data-bk-behind hidden>The download today is Blick <span data-bk-version>3.4.2</span>. What these pages mark as coming is finished and arrives as a free update, on the Mac first. <a class="more" href="specs/#versions">What each version brings</a></p>
       <p class="behind rise" data-bk-behind-win hidden>Blick for the Mac is at <span data-bk-version>3.7.0</span>, Blick for Windows at <span data-bk-version-win>3.4.2</span>; Windows follows. <a class="more" href="specs/#versions">What each version brings</a></p>
     </div>
   </section>
@@ -405,7 +407,7 @@
           <div class="a"><p>It is made for them, but it takes any Rec. 709 clips that should look like one film: stock footage, phone clips, renders.</p></div></details>
         <details><summary>What does it cost?<svg viewBox="0 0 15 15" aria-hidden="true"><path d="M7.5 1v13M1 7.5h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
           <div class="a"><p>€49 a month or €495 a year, with every update for as long as you subscribe. Cancel whenever you like.</p></div></details>
-        <details data-bk-only><summary>Can I try it first?<svg viewBox="0 0 15 15" aria-hidden="true"><path d="M7.5 1v13M1 7.5h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <details data-bk-only hidden><summary>Can I try it first?<svg viewBox="0 0 15 15" aria-hidden="true"><path d="M7.5 1v13M1 7.5h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
           <div class="a"><p>Yes. Download it and everything works for 7 days, exports included. After that, exporting needs a subscription. Add the key from your receipt in the same app; nothing to reinstall.</p></div></details>
         <details><summary>What can I open in it?<svg viewBox="0 0 15 15" aria-hidden="true"><path d="M7.5 1v13M1 7.5h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
           <div class="a"><p>MP4 and MOV files in H.264, HEVC, ProRes or DNxHR, at 8, 10 or 12 bits. Drop a folder and Blick takes every clip in it, or bring the sequence from your editor.</p></div></details>
@@ -437,7 +439,7 @@
     <div class="wrap">
       <svg class="eye-small rise" viewBox="-8.8 -4.8 17.6 9.6" width="168" height="92" aria-hidden="true"><use href="#blick-eye" fill="url(#eye-plain-light)"/></svg>
       <h2 id="end-title" class="rise soft">Your film.<br> Perfectly graded.</h2>
-      <div class="ctas rise"><a class="btn solid" href="download/" data-lk-download data-bk-cta>Try it free for 7 days</a></div>
+      <div class="ctas rise"><a class="btn solid" data-notify="Blick" href="mailto:me@davidhjalmarlindberg.com?subject=Blick%3A%20tell%20me%20when%20it%27s%20out&amp;body=Tell%20me%20when%20Blick%20is%20out.">Tell me when it's out</a></div>
     </div>
   </section>
 </main>
@@ -460,6 +462,6 @@
   </div>
 </footer>
 
-<script src="blick.js?v=3.8.1"></script>
+<script src="blick.js?v=3.8"></script>
 </body>
 </html>

@@ -9,8 +9,8 @@
 <!--
   The trial download. The product page's "Try it free for 14 days" comes here, and so does the line in Bobber that
   says a newer version is out. It reads ../store.js. Mac or Windows: what the visitor's computer says, or ?os=mac /
-  ?os=windows (the link under the form sets it). First the visitor's e-mail address (/download-gate.js, the same form
-  as Blick's, Andrum's and Ordna's), unless they gave it before.
+  ?os=windows (the links under it set it). The download starts at once; under it, tips by e-mail are offered
+  (/download-gate.js, as on Blick's, Andrum's and Ordna's pages), unless the visitor gave an address before.
 -->
 <link rel="canonical" href="https://davidhjalmarlindberg.com/bobber/">
 <link rel="icon" href="../images/bobber-icon-64.png" sizes="64x64" type="image/png">
@@ -21,12 +21,14 @@
 <script src="../mascot.js?v=1.1.0"></script>
 <script src="/download-gate.js"></script>
 <script src="/stats.js" defer></script>
+<!-- Napp (Bobber): who tries Bobber, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
+<script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&amp;k=nk_11da85e8d38c7ba359cc21" defer></script>
 </head>
 <body>
 <header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a><a class="back" href="../">Back to Bobber</a></div></header>
 <main class="doc"><div class="wrap">
 <div id="ask" hidden>
-  <div class="top"><div><h1 id="ask-title">Download Bobber</h1><p class="lead">Leave your e-mail address and the download starts straight away. Bobber works in full for 14 days, with no card.</p></div><div class="fisher" id="fisher" aria-hidden="true"></div></div>
+  <div class="top"><div><h1 id="ask-title">Download Bobber</h1><p class="lead">Bobber works in full for 14 days, with no card.</p></div><div class="fisher" id="fisher" aria-hidden="true"></div></div>
   <div id="ask-form"></div>
   <p class="fine" id="other" hidden><a id="other-link" href="?os=windows"></a></p>
 </div>
@@ -42,6 +44,7 @@
     <li><span>Bobber for Windows is new and not yet signed with a Windows certificate, so the first time Windows may say it protected your PC: choose <b>More info</b>, then <b>Run anyway</b>.</span></li>
     <li><span><b>Follow the setup.</b> Make a Bobber account, connect where you advertise, and Bobber reads your account. It changes nothing until you have said yes.</span></li>
   </ol>
+  <div id="tips" hidden></div>
   <div class="ctas"><a class="btn solid" data-lk-buy href="../buy/">See the two ways to pay</a><a class="btn" href="../">Back to Bobber</a></div>
   <p class="fine"><span id="wait-for">Bobber <span id="ver"></span> for Macs with Apple silicon or Intel, macOS 12 or later.</span> If the download did not start, <a id="again" href="#">start it again</a>.<span id="other-wait" hidden> <a id="other-link-wait" href="?os=windows"></a></span></p>
 </div>
@@ -88,13 +91,10 @@
     document.getElementById('other').hidden = false;
     document.getElementById('other-wait').hidden = false;
   }
-  // first the visitor's e-mail address (/download-gate.js), unless they gave it before
+  // the download first; then tips by e-mail are offered under it (/download-gate.js), unless they gave an address before
   var gate = window.DownloadGate, file = decodeURIComponent(to.split('/').pop());
   if (!gate) go();
-  else {
-    document.getElementById('ask').hidden = false;
-    gate.run({ product: 'Bobber', file: file, text: '', button: win ? 'Download for Windows' : 'Download for Mac', mount: document.getElementById('ask-form') }, go);
-  }
+  else gate.run({ product: 'Bobber', file: file, href: to, after: document.getElementById('tips') }, go);
 })();
 </script>
 <script>

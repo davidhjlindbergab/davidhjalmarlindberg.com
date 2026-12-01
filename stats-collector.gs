@@ -25,7 +25,9 @@
  *
  * Since 21 Nov 2026 a purchase comes the same way: back from Polar's checkout the page reads the buyer's own name and
  * address with the one-time session Polar hands it, and sends them with t: 'buy'. The row's Typ is then "köp"
- * (a download's is "nedladdning"). The tab "Adresser" is the list to write to: one row per address, with the
+ * (a download's is "nedladdning"). Since 1 Dec 2026 an address left to be told when a product is out (Blick's
+ * "Coming soon") comes with t: 'notify' and Fil "Coming soon"; this version writes its Typ as "anmälan" (the version
+ * deployed before it writes "nedladdning", with the same Fil). The tab "Adresser" is the list to write to: one row per address, with the
  * products, whether they have bought, the first and the latest time. Its last column, Avregistrerad, is David's to
  * fill in by hand for anyone who asks not to be written to; the script never touches it.
  *
@@ -50,7 +52,7 @@ var SYSTEMS = ['iOS', 'iPadOS', 'Android', 'macOS', 'Windows', 'Linux', 'ChromeO
 var EVENTS = { dl: 'nedladdning', buy: 'köpklick', notify: 'säg till', mail: 'mejl', out: 'utlänk', use: 'användning', exp: 'export' };
 var LEAD_HEADER = ['Tid', 'E-post', 'Produkt', 'Fil', 'Källa', 'Kampanj', 'Sida', 'Typ', 'Namn'];
 var LIST_HEADER = ['E-post', 'Namn', 'Produkter', 'Köpt', 'Först', 'Senast', 'Avregistrerad'];
-var PRODUCTS = ['Andrum', 'Blick', 'Lika', 'Colobri', 'Ordna'];
+var PRODUCTS = ['Andrum', 'Blick', 'Lika', 'Colobri', 'Ordna', 'Bobber'];
 var ADDRESS = /^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[^\s@<>()",;:\\.]{2,}$/;
 
 function doGet() {
@@ -150,7 +152,7 @@ function leadRow_(hit, now) {
     clean_(hit.s, /^[a-z0-9][a-z0-9 ._\-()\/]*$/i, 60).toLowerCase(),
     clean_(hit.c, /^[\w\-. +%]+$/, 60),
     path_(hit.p),
-    hit.t === 'buy' ? 'köp' : 'nedladdning',
+    hit.t === 'buy' ? 'köp' : hit.t === 'notify' ? 'anmälan' : 'nedladdning',
     hit.t === 'buy' && typeof hit.nm === 'string' ? hit.nm.replace(/[\u0000-\u001f<>="]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) : ''
   ];
 }

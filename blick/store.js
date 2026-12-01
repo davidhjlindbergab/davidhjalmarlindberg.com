@@ -12,8 +12,12 @@
      versionWin the version the Windows link holds, where it is not the Mac's (left out: the same)
    The product pages also read the versions to say what the download has: a part of the app that came with a later
    version than `version` is marked "Coming in 3.7" there, and "New" once `version` is that version (blick.js). */
+/* Paused on 1 Dec 2026 (David: "Pausa möjligheten att ladda ner Blick från min sida, kanske ett coming soon istället där
+   man får skriva upp sig om man vill veta"): `live` is false, so the pages say Coming soon and ask for an address
+   (/download-gate.js, data-notify). The addresses below stay filled in: putting Blick back on sale is `live: true` here
+   and the pages' HTML as it was in pull request 68 (see the README). */
 window.BLICK_STORE = {
-  live: true,
+  live: false,
   monthly: { price: '\u20ac49', checkout: 'https://buy.polar.sh/polar_cl_ckr0X9FwjOHj01flRe8hq6phO5JdZixgoTARB2yzqwe' },
   yearly: { price: '\u20ac495', checkout: 'https://buy.polar.sh/polar_cl_ZSTUFMM4WkBDfQlGgL7B5v69gHi7ND5iS0fOl4U5LT4' },
   download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/blick-3.4.2/Blick-3.4.2-mac.zip',
