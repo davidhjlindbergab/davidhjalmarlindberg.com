@@ -263,8 +263,12 @@
     var known = remembered();
     if (known) { send(o.product, o.file, known.e); return done(known.e); }
     if (o.after) {   // the download first, then the offer of tips in the page
-      done(null);
-      offer(o, o.after);
+      /* Once the page has loaded: a download started while the page still loads cancels what it is loading, among it
+         the product's Napp script that hands the address on to the trial system (seen live on 1 Dec 2026). */
+      var started = false;
+      var start = function () { if (started) return; started = true; done(null); offer(o, o.after); };
+      if (document.readyState === 'complete') start();
+      else { window.addEventListener('load', start); setTimeout(start, 4000); }
       return;
     }
     if (o.mount) {
