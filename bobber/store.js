@@ -20,7 +20,8 @@
      2. The page says what Bobber does with Google Ads, YouTube, TikTok, Stripe and Shopify. Those were built against
         the platforms' documentation and tried on stand-ins, and Catches has run with a test address only. Try each on
         a real account.
-     3. Take `noindex` out of index.html, terms/ and privacy/, add the page to sitemap.xml and the menus, and write the
+     3. Publish the draft release bobber-2.7.0 in this repository (it holds the download), so that `download` answers.
+     4. Take `noindex` out of index.html, terms/ and privacy/, add the page to sitemap.xml and the menus, and write the
         on-sale words into index.html itself as well ("On sale soon", "Tell me when it's on sale" and the small
         print): readers without scripts, link previews and most crawlers see only the HTML. */
 window.BOBBER_STORE = {
