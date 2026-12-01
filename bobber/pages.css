@@ -1,0 +1,50 @@
+/* Bobber's store and legal pages: the product page's night, type, bar, pills and footer (bobber.css), and one column
+   of text. The fisherman stands at the top of the store pages, drawn by mascot.js as everywhere else. */
+.bar .back { margin-left: auto; font-size: 14px; letter-spacing: -0.016em; }
+main.doc { padding: clamp(52px, 7.5vw, 104px) 0 clamp(70px, 9vw, 130px); }
+.doc .wrap { max-width: calc(760px + 2 * var(--g)); }
+.doc h1 { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -0.024em; text-wrap: balance; }
+.doc .updated { color: var(--mute); font-size: 14px; letter-spacing: -0.016em; margin-top: 14px; }
+.doc .lead { margin-top: 22px; }
+.doc h2 { font-size: clamp(22px, 2vw, 26px); line-height: 1.2; letter-spacing: 0.006em; max-width: none; margin: 46px 0 12px; }
+.doc p, .doc li { color: var(--body); max-width: 40em; text-wrap: pretty; }
+.doc p + p, .doc ul + p, .doc p + ul { margin-top: 12px; }
+.doc ul.dots { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
+.doc ul.dots li::marker { color: var(--mute); }
+.doc a { text-underline-offset: 3px; text-decoration-color: rgba(190, 205, 255, .45); color: var(--ink); }
+.doc a:hover { text-decoration-color: var(--ink); }
+.doc b { color: var(--ink); font-weight: 600; }
+.doc .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 30px; }
+.doc .ctas .btn { text-decoration: none; }
+.doc .btn.solid { color: var(--night); }
+.doc .fine { margin-top: 22px; }
+.doc .fine a { color: var(--body); }
+
+/* the fisherman beside the heading of a store page */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+.top .fisher { width: clamp(120px, 20vw, 190px); margin: 0 -8px -6px 0; }
+.top .fisher svg { width: 100%; height: auto; overflow: visible; }
+.bm-eye { transform: translateY(calc(var(--lid, 0) * 18px)); transition: transform .45s cubic-bezier(.3, .7, .2, 1); }
+.blink .bm-eye { transform: translateY(20px); transition-duration: .08s; }
+@media (max-width: 560px) { .top { grid-template-columns: minmax(0, 1fr); } .top .fisher { width: 120px; order: -1; margin: 0 0 6px -14px; } }
+
+/* the two ways to pay */
+.choose { display: grid; gap: 12px; margin-top: 30px; }
+.choose a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 18px; align-items: baseline; padding: 22px 26px; border-radius: 24px; border: 1px solid var(--line); background: rgba(150, 170, 255, .05); text-decoration: none; transition: border-color .2s, background .2s, box-shadow .3s; }
+.choose a:hover, .choose a:focus-visible { border-color: rgba(190, 205, 255, .6); background: rgba(150, 170, 255, .09); box-shadow: 0 0 60px rgba(224, 64, 159, .16), 0 0 90px rgba(47, 107, 255, .14); }
+.choose b { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.015em; }
+.choose span { color: var(--body); }
+.choose i { font-style: normal; color: var(--ink); font-size: 15px; white-space: nowrap; }
+@media (max-width: 560px) { .choose a { grid-template-columns: auto minmax(0, 1fr); } .choose i { grid-column: 1 / -1; } }
+
+/* steps after a download, and the key after a purchase */
+ol.steps { margin-top: 28px; padding: 0; list-style: none; display: grid; counter-reset: s; border-top: 1px solid var(--line); }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); max-width: none; }
+ol.steps li::before { content: counter(s); color: var(--mute); font-weight: 600; }
+.key { margin-top: 28px; padding: 22px 26px 24px; border-radius: 24px; border: 1px solid var(--line); background: rgba(150, 170, 255, .05); display: grid; gap: 14px; }
+.key .label { color: var(--mute); font-size: 14px; }
+.key code { font: 600 clamp(17px, 2.2vw, 22px)/1.3 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0; color: var(--ink); word-break: break-all; user-select: all; -webkit-user-select: all; }
+.key .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.key .btn { height: 42px; padding: 0 21px; font-size: 15px; text-decoration: none; cursor: pointer; background: none; font-family: inherit; }
+.key .btn.solid { background: var(--ink); }
+#ask-form { margin-top: 26px; max-width: 520px; }

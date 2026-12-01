@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thank you · Bobber</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#050a1c">
+<link rel="icon" href="../images/bobber-icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="../images/bobber-touch-180.png">
+<link rel="stylesheet" href="../bobber.css?v=1.1.0">
+<link rel="stylesheet" href="../pages.css?v=1.1.0">
+<script src="../mascot.js?v=1.1.0"></script>
+<script src="/stats.js" defer></script>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a><a class="back" href="../">Back to Bobber</a></div></header>
+<main class="doc"><div class="wrap">
+<div class="top"><div><h1>Thank you.</h1><p class="lead">Bobber is yours for as long as you subscribe. One thing is left: adding your licence key.</p></div><div class="fisher" id="fisher" aria-hidden="true"></div></div>
+<div class="key" id="key" hidden>
+  <span class="label">Your licence key</span>
+  <code id="keyText"></code>
+  <div class="row"><a class="btn solid" id="keyOpen" href="#">Open Bobber and fill it in</a><button class="btn" id="keyCopy" type="button">Copy the key</button></div>
+</div>
+<ol class="steps">
+  <li><span><b>Open Bobber</b> on your Mac, and go to Settings, Subscription.</span></li>
+  <li><span><b>Add the key.</b> The button above fills it in for you; otherwise paste it. Then press Add.</span></li>
+  <li><span><b>That is all.</b> The key is kept with your Bobber account and follows you to a new Mac.</span></li>
+</ol>
+<p class="fine" id="keyWait">Your licence key is in the receipt Polar has e-mailed you: follow <b>Access purchase</b> there.</p>
+<p class="fine">Not downloaded Bobber yet? <a href="../download/">Download it for Mac.</a> To cancel or change how you pay, use the same link in your receipt. Questions go to <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>.</p>
+</div></main>
+<footer><div class="wrap"><span class="name"><img src="../images/bobber-icon-64.png" alt="" width="26" height="26">Bobber</span><a href="/">Made in Sweden by David Hjalmar Lindberg</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><a href="../terms/">Licence agreement</a><a href="../privacy/">Privacy</a><span>© 2026 David HJ Lindberg AB</span></div></footer>
+<script>
+/* Back from Polar's checkout: ?bought=<checkout id>&customer_session_token=<a one-time session for this buyer>. The
+   session can read this buyer's own keys and nothing else; it stays in this page's memory, and both are taken out of
+   the address at once (a reload or a shared link then shows nothing). Polar grants the key a moment after the payment,
+   so it is asked a few times. Bobber's keys belong to the benefit "Bobber licence key" and begin with BOBBER-. */
+(function () {
+  var BOBBER = '42869cc4-cb12-4151-aa61-c95112a3fa01';
+  var q, session = '';
+  try { q = new URLSearchParams(location.search); session = q.get('customer_session_token') || ''; } catch (e) { return; }
+  try { var u = new URL(location.href); u.searchParams.delete('bought'); u.searchParams.delete('customer_session_token'); history.replaceState(null, '', u.pathname + u.search); } catch (e) { /* fine */ }
+  var box = document.getElementById('key'), text = document.getElementById('keyText'), wait = document.getElementById('keyWait'), copy = document.getElementById('keyCopy'), open = document.getElementById('keyOpen');
+  if (!/^polar_cst_[A-Za-z0-9_-]{10,}$/.test(session) || !window.fetch) return;
+  // the buyer's address is filed as a purchase (/download-gate.js, buyer)
+  window.DownloadGateBuyer = { product: 'Bobber', session: session };
+  var g = document.createElement('script'); g.src = '/download-gate.js'; document.head.appendChild(g);
+  var tries = 0;
+  (function ask() {
+    tries++;
+    fetch('https://api.polar.sh/v1/customer-portal/license-keys/?limit=20', { headers: { Authorization: 'Bearer ' + session, Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var keys = ((j && j.items) || []).filter(function (k) { return k.status === 'granted' && /^[A-Za-z0-9][A-Za-z0-9-]{7,79}$/.test(k.key || '') && (k.benefit_id === BOBBER || /^BOBBER-/i.test(k.key)); });
+        keys.sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
+        if (!keys.length) { if (tries < 8) setTimeout(ask, 1500 * tries); return; }
+        text.textContent = keys[0].key; open.href = 'bobber://licence?key=' + encodeURIComponent(keys[0].key); box.hidden = false;
+        wait.innerHTML = 'Polar also e-mails you a link to the key: <b>Access purchase</b> in your receipt.';
+      })
+      .catch(function () { if (tries < 8) setTimeout(ask, 1500 * tries); });
+  })();
+  copy.addEventListener('click', function () {
+    var label = copy.textContent;
+    function shown() { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = label; }, 1800); }
+    function select() { var r = document.createRange(); r.selectNodeContents(text); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text.textContent).then(shown, select); else select();
+  });
+})();
+</script>
+<script>
+/* the fisherman, drawn by ../mascot.js as everywhere else; now and then he blinks */
+(function () {
+  var who = document.getElementById("fisher"); if (!who || typeof window.bobberMascot !== "function") return;
+  who.innerHTML = window.bobberMascot({ id: "pg", decor: true });
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  (function blink() { who.classList.add("blink"); setTimeout(function () { who.classList.remove("blink"); }, 130); setTimeout(blink, 2600 + Math.random() * 4200); })();
+})();
+</script>
+</body>
+</html>
