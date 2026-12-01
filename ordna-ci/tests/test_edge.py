@@ -55,6 +55,39 @@ class Card(th.Case):
         self.assertIsNone(self.edge.card())                               # your own answer is not news
         self.assertTrue(self.reda.undo_redo_state()["undo"])              # and it can be undone like any other move
 
+    def test_an_answer_moves_the_files_the_card_was_about_and_no_others(self):
+        self.land("Nordlys Film subtitles.srt")
+        card = self.edge.card()
+        self.assertIn("subtitle files", card["text"])
+        self.land("Nordlys Film captions two.srt", "Nordlys Film captions three.srt")      # they join the same group after the card was drawn
+        said = self.edge.answer(card["id"], card["buttons"][0]["do"])
+        self.assertEqual(said["said"], "Moved 1 file to Nordlys Film.")
+        self.assertEqual(sorted(os.listdir(os.path.join(self.nordlys, "04_Subtitles"))), ["Nordlys Film subtitles.srt"])
+        self.assertTrue(os.path.exists(os.path.join(self.downloads, "Nordlys Film captions two.srt")))
+        again = self.edge.card()                                          # the two that came later get a question of their own
+        self.assertNotEqual(again["id"], card["id"])
+        self.assertEqual(self.edge.answer(again["id"], "later"), {})
+
+    def test_two_kinds_of_file_are_asked_about_one_folder_at_a_time(self):
+        self.land("Nordlys Film subtitles.srt", "Nordlys Film fonts pack.zip")
+        for _ in range(2):
+            card = self.edge.card()
+            self.assertIn("has no folder for", card["text"])
+            self.assertEqual(self.edge.answer(card["id"], card["buttons"][0]["do"])["said"], "Moved 1 file to Nordlys Film.")
+        filed = [t for t in self.tree(self.nordlys) if t.endswith((".srt", ".zip"))]
+        self.assertEqual(len(filed), 2)
+        self.assertEqual(len({os.path.dirname(t) for t in filed}), 2)     # each in the folder made for its kind
+        self.assertIsNone(self.edge.card())
+
+    def test_a_folder_the_card_cannot_make_sends_you_to_the_window_and_moves_nothing(self):
+        self.land("Nordlys Film subtitles.srt")
+        card = self.edge.card()
+        self.edge.about[card["id"]]["kind"] = "file"                      # a group of several kinds has no one kind to make a folder for
+        self.assertEqual(self.edge.answer(card["id"], card["buttons"][0]["do"]), {"open": True})
+        self.assertEqual(self.app.goto["tab"], "now")
+        self.assertTrue(os.path.exists(os.path.join(self.downloads, "Nordlys Film subtitles.srt")))
+        self.assertIsNone(self.edge.card())                               # not asked again on the card; it waits in the window
+
     def test_not_now_is_not_asked_again_and_the_file_stays(self):
         self.land("Nordlys Film subtitles.srt")
         card = self.edge.card()
@@ -149,6 +182,10 @@ class NobodyChooses(th.Case):
         self.assertIsNone(again.active_project())                                      # nothing pointed at it for days: it no longer counts
         again.set_active(p["id"], why="you put new files there")                       # seen again
         self.assertEqual(again.active_project()["id"], p["id"])
+        again.set_active(None)
+        again.set_active(p["id"])                                                      # set without a reason, as an older door might
+        cfg.set("active_since", time.time() - (FOCUS_DAYS + 1) * 86400)
+        self.assertIsNone(again.active_project())                                      # it fades all the same
 
     def test_a_new_project_is_made_without_becoming_where_files_go(self):
         from reda.server import App
@@ -164,6 +201,11 @@ class NobodyChooses(th.Case):
             self.assertEqual(conn.getresponse().status, 200)
             self.assertIsNone(self.reda.cfg.get("active_project"))
             self.assertEqual([p["name"] for p in self.reda.db.projects()], ["First One"])
+            from reda import setup
+            setup.apply(app, {"project": "Second One"})                                # the setup's own way of making the first project
+            self.assertIsNone(self.reda.cfg.get("active_project"))
+            self.reda.set_active(self.reda.db.projects()[0]["id"])
+            self.assertTrue(app.state(0)["followed"])                                  # whatever Ordna takes you to be on is shown, so it can be waved away
         finally:
             app.stop()
 

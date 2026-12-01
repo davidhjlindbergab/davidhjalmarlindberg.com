@@ -131,7 +131,7 @@ class Server(base.Case):
         self.assertEqual((status, made["project"]["name"], made["moved"]), (200, "Nordlys", 3))
         self.call("POST", "/api/suggest/dismiss", {"key": "kiruna"}, good)
         state = self.get("/api/state")
-        self.assertEqual((state["suggest"], state["active"], state["counts"]["inbox"]), ([], made["project"]["id"], 3))
+        self.assertEqual((state["suggest"], state["active"], state["counts"]["inbox"]), ([], None, 3))      # 1.1: made, not switched to
         self.waiting(["Invoice 1.jpg", "Invoice 2.jpg", "Invoice 3.jpg"])     # an everyday word is no project
         self.reda.set_active(None)
         self.pump(w)
