@@ -31,12 +31,17 @@
    benefit ids, "Ordna licence key" (the subscriptions) and "Ordna licence key (pay once)".
    Both 1.0.0 downloads are served from /ordna/get/ on this site, as Andrum's are from /andrum/download/ (each is
    under GitHub's 100 MB a file); a GitHub release for them is optional. */
+/* 1.1.0 (1 Dec 2026): nobody chooses a project any more (every file decides, and what you are working on is a hint
+   Ordna picks up alone); on a Mac the octopus asks on a small card at the edge of the screen, with the answers as
+   buttons, and says there what it filed and what its round through the folders found; a group of waiting files says
+   where it lies and carries the whole name its files share; "Somewhere else" is a list that drops from the button;
+   clips that open on black are shown by a later frame; a new project's kind is guessed from its name. */
 window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
   once: { price: '€89', checkout: 'https://buy.polar.sh/polar_cl_3sRiotWFNAT4rKpQeKylYvUgmASGkmZK99PSl3lhZdG' },
-  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.0.0-mac.zip',
-  downloadWin: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.0.0-windows-setup.exe',
-  version: '1.0.0'
+  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.1.0-mac.zip',
+  downloadWin: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.1.0-windows-setup.exe',
+  version: '1.1.0'
 };
