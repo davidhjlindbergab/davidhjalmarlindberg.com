@@ -37,12 +37,13 @@
    where it lies and carries the whole name its files share; "Somewhere else" is a list that drops from the button;
    clips that open on black are shown by a later frame; a new project's kind is guessed from its name. */
 /* 1.1.1 (1 Dec 2026): a welcome card once, quiet (an hour, until tomorrow, until woken), the projects in the card. */
+/* 1.2.0 (1 Dec 2026): the octopus reads by itself first and asks the AI only what it cannot; the AI suggests where hard files belong, and with "Let the AI look" it sees small previews of pictures and clips. */
 window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
   once: { price: '€89', checkout: 'https://buy.polar.sh/polar_cl_3sRiotWFNAT4rKpQeKylYvUgmASGkmZK99PSl3lhZdG' },
-  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.1.1-mac.zip',
-  downloadWin: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.1.1-windows-setup.exe',
-  version: '1.1.1'
+  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.2.0-mac.zip',
+  downloadWin: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.2.0-windows-setup.exe',
+  version: '1.2.0'
 };
