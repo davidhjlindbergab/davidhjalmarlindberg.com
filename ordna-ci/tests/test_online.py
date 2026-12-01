@@ -168,15 +168,15 @@ class InTheApp(Online):
         st = app.state(-1)["smart"]
         self.assertEqual((st["enabled"], st["source"], st["online"]), (False, "online", {"can": True, "why": "trial"}))
         self.assertFalse(app.post("/api/smart", {"enabled": True})["enabled"])          # not chosen: a bare "on" does not reach for it
-        app.post("/api/ask", {"q": "anything waiting?"})
+        app.post("/api/ask", {"q": "anything waiting?", "ai": True})
         self.assertEqual(self.sent, [])
         on = app.post("/api/smart", {"enabled": True, "source": "online"})
         self.assertEqual((on["enabled"], on["source"]), (True, "online"))
-        got = app.post("/api/ask", {"q": "anything waiting?"})
+        got = app.post("/api/ask", {"q": "anything waiting?", "ai": True})
         self.assertEqual((got["via"], got["text"]), ("smart", "You have nothing waiting."))
         self.assertEqual((len(self.sent), self.sent[0][2]["messages"][-1]["content"]), (1, "anything waiting?"))
         self.assertFalse(app.post("/api/smart", {"enabled": False})["enabled"])
-        app.post("/api/ask", {"q": "anything waiting?"})
+        app.post("/api/ask", {"q": "anything waiting?", "ai": True})
         self.assertEqual(len(self.sent), 1)                                             # off: nothing leaves
 
     def test_a_no_from_the_service_is_said_once_and_the_octopus_answers_by_itself(self):
@@ -186,8 +186,8 @@ class InTheApp(Online):
         def full(url, headers, body, timeout):
             raise self.online.Refused("day", "That is today's limit. Ordna online is back tomorrow.")
         self.online._send = full
-        first = app.post("/api/ask", {"q": "anything waiting?"})
-        again = app.post("/api/ask", {"q": "anything waiting?"})
+        first = app.post("/api/ask", {"q": "anything waiting?", "ai": True})
+        again = app.post("/api/ask", {"q": "anything waiting?", "ai": True})
         self.assertTrue(first["text"].startswith("That is today's limit. Ordna online is back tomorrow. This is my own reading. "), first["text"])
         self.assertNotIn("today's limit", again["text"])
         self.assertNotEqual(first.get("via"), "smart")
@@ -202,7 +202,7 @@ class InTheApp(Online):
         self.assertEqual((own["enabled"], own["source"], own["has_key"]), (True, "own", True))
         gone = app.post("/api/smart", {"forget": True})
         self.assertEqual((gone["enabled"], gone["has_key"], gone["source"]), (False, False, "own"))
-        app.post("/api/ask", {"q": "anything waiting?"})
+        app.post("/api/ask", {"q": "anything waiting?", "ai": True})
         self.assertEqual(self.sent, [])
 
     def test_moving_from_your_own_key_to_ordna_online_switches_smart_mode_off_until_you_say_yes(self):
@@ -214,7 +214,7 @@ class InTheApp(Online):
         self.assertTrue(app.post("/api/smart", {"key": "sk-ant-test-1", "enabled": True, "check": True})["enabled"])
         moved = app.post("/api/smart", {"source": "online"})                             # the press on "Ordna online", nothing more
         self.assertEqual((moved["enabled"], moved["source"]), (False, "online"))
-        app.post("/api/ask", {"q": "anything waiting?"})
+        app.post("/api/ask", {"q": "anything waiting?", "ai": True})
         self.assertEqual(self.sent, [])                                                 # nothing went to the service unasked
         self.assertTrue(app.post("/api/smart", {"source": "online", "enabled": True})["enabled"])       # the yes in the dialog
         back = app.post("/api/smart", {"source": "own"})                                # back to the key you set up yourself: it stays on
@@ -232,8 +232,8 @@ class InTheApp(Online):
         app = self.app()
         app.post("/api/smart", {"enabled": True, "source": "online"})
         self.age(15)
-        first = app.post("/api/ask", {"q": "anything waiting?"})
-        again = app.post("/api/ask", {"q": "anything waiting?"})
+        first = app.post("/api/ask", {"q": "anything waiting?", "ai": True})
+        again = app.post("/api/ask", {"q": "anything waiting?", "ai": True})
         self.assertEqual(self.sent, [])
         self.assertIn("The trial has ended.", first["text"])
         self.assertNotIn("The trial has ended.", again["text"])

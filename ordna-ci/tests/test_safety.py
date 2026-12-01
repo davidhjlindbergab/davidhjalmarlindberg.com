@@ -852,7 +852,7 @@ class SmartMode(Case):
         real = smart._post
         smart._post = lambda key, body, timeout=45.0: (_ for _ in ()).throw(RuntimeError("the key was not accepted"))
         try:
-            fallback = app.post("/api/ask", {"q": "where is the mystery clip"})
+            fallback = app.post("/api/ask", {"q": "where is the mystery clip", "ai": True})
         finally:
             smart._post = real
         self.assertTrue(fallback["text"].startswith("The AI service did not answer: the key was not accepted.") and "mystery clip.mov" in fallback["text"])
