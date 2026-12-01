@@ -211,7 +211,7 @@ def summary():
     import base64
     import io
     from PIL import Image, ImageDraw
-    nums = call("GET", "/api/summary")
+    nums = call("POST", "/api/summary", {})
     assert isinstance(nums, dict) and "trial_days" in nums, nums
     img = Image.new("RGB", (640, 360), (18, 15, 32))
     d = ImageDraw.Draw(img)

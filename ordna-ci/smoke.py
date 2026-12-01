@@ -268,8 +268,12 @@ def _():
 
 @check("1.0: where Ordna online is (online.json over https, Windows certificates)")
 def _():
+    import urllib.error
     from reda import online
-    got = online._fetch(online.WHERE)
+    try:
+        got = online._fetch(online.WHERE)
+    except urllib.error.HTTPError as exc:        # the site answered over TLS; the file is not on it yet (before the site's 1.0 goes live)
+        got = "the site answered %d: online.json is not live yet" % exc.code
     w = online.where(config.Config())
     assert w["url"].startswith("https://") and online._ok(w["url"]), w
     return {"site": got, "where": w}

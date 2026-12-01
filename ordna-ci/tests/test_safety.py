@@ -980,6 +980,7 @@ class LicenceAndTrial(Case):
             self.assertEqual(licence.state(cfg, fresh=True)["mode"], "open")             # a test build: no store behind it
         real_store, real_post = dict(licence.STORE), licence._post
         licence.STORE["organization_id"] = "org-test"
+        licence.STORE["benefits"] = {}            # this test is about the trial; which keys are Ordna's own is test_licence.py's
         calls = []
 
         def post(what, body, timeout=20.0):
