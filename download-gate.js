@@ -1,8 +1,15 @@
-/* davidhjalmarlindberg.com: an e-mail address before a trial download.
+/* davidhjalmarlindberg.com: the download first, then an offer of tips by e-mail.
 
-   A link marked data-gate="<product>" (Andrum's Download for Mac, Download for Windows and, on a phone, Send the
-   link to my computer) first asks for the visitor's e-mail address in a small dialog. The download starts the
-   moment the address is in. /blick/download/ shows the same form in the page itself (DownloadGate.run with mount).
+   Since 1 Dec 2026 (David: "ladda ner först, e-post efteråt", for Andrum, Blick, Ordna and Bobber) a trial download
+   starts at once. Then the visitor is offered a few short e-mails with tips for the first days and a reminder before
+   the trial ends, and can leave an address or not. The e-mails themselves are sent by the trial system, Bobber (Napp),
+   which this hands the address to (window.BobberNapp, from the product's Napp script).
+     - A link marked data-gate="<product>" (Andrum's Download for Mac and Download for Windows) downloads as any link
+       does; a moment later a small dialog offers the tips.
+     - A link marked data-gate-mailto (Andrum's "Send the link to my computer", on a phone) still asks first: the address
+       is what the link is for, it becomes the e-mail's recipient.
+     - The download pages (/blick/download/, /ordna/download/, /bobber/download/) call DownloadGate.run with `after`,
+       an element in the "Your download is starting" part: the download starts and the offer appears there.
 
    The address goes to the site's collector, the same Google Apps Script web app as /stats.js. stats-collector.gs
    writes one row per download to the tab "E-post" in the Google Sheet "Statistik för davidhjalmarlindberg.com":
@@ -13,11 +20,11 @@
    below), written down as a purchase. Buyers are never asked: back from the checkout (?bought=),
    or with Andrum's thank-you panel showing, or a purchase remembered by Andrum's store.js.
 
-   If the dialog can't be shown (a browser without <dialog>), the download goes through as before. The files
-   themselves stay where they are, so a direct link to one still works: this asks, it doesn't lock.
+   If the dialog can't be shown (a browser without <dialog>), nothing is offered. The files themselves stay where they
+   are, so a direct link to one still works: this offers, it doesn't lock.
 
    Link attributes:
-     data-gate          the product: Andrum, Blick or Colobri
+     data-gate          the product: Andrum, Blick, Ordna or Bobber
      data-gate-title    the dialog's heading (default "Download <product>")
      data-gate-text     the line under it
      data-gate-file     what is written in the sheet's Fil column (default: the file's name, from href)
@@ -162,7 +169,14 @@
       h.id = id + '-title';
       f.appendChild(h);
     }
-    if (o.text !== '') f.appendChild(el('p', 'dg__text', o.text || 'Leave your e-mail address and the download starts straight away.'));
+    if (o.tips && inline) {
+      var ht = el('h2', 'dg__title', o.title || 'Get the most out of ' + o.product);
+      ht.id = id + '-title';
+      f.appendChild(ht);
+    }
+    if (o.text !== '') f.appendChild(el('p', 'dg__text', o.text || (o.tips
+      ? 'A few short e-mails with tips for your first days with ' + o.product + ', and a reminder before your trial ends. Leave your address if you would like them.'
+      : 'Leave your e-mail address and the download starts straight away.')));
 
     var label = el('label', 'dg__label', 'E-mail address');
     label.htmlFor = id + '-email';
@@ -180,10 +194,12 @@
     trap.type = 'text'; trap.name = 'website'; trap.tabIndex = -1; trap.autocomplete = 'off';
     hp.appendChild(trap);
 
-    var go = el('button', 'dg__go', o.button || 'Download');
+    var go = el('button', 'dg__go', o.button || (o.tips ? 'Send me the tips' : 'Download'));
     go.type = 'submit';
 
-    var fine = el('p', 'dg__fine', 'I use it to follow up on your trial and to send news about my tools now and then. Unsubscribe any time; I never share it. ');
+    var fine = el('p', 'dg__fine', o.tips
+      ? 'Only about your trial, and now and then news about my tools. Unsubscribe with one click; I never share your address. '
+      : 'I use it to follow up on your trial and to send news about my tools now and then. Unsubscribe any time; I never share it. ');
     var a = el('a', '', 'Privacy');
     a.href = '/privacy/#downloads';
     a.target = '_blank';
@@ -204,6 +220,13 @@
         return;
       }
       if (!trap.value) { remember(email); send(o.product, o.file, email); }
+      if (o.tips) {   // the download is already under way: say thanks where the form was
+        var thanks = el('p', 'dg__text', 'Thanks. The first e-mail is on its way to ' + email + '.');
+        thanks.setAttribute('role', 'status');
+        f.textContent = '';
+        if (!inline) { var hd = el('h2', 'dg__title', 'Tips are on their way'); hd.id = id + '-title'; f.appendChild(hd); }
+        f.appendChild(thanks);
+      }
       done(email);   // in the same click as the button, so a download, a share menu or a mail app may open
     });
     return { form: f, input: input, close: close };
@@ -217,6 +240,7 @@
     var finished = false;
     var parts = form(o, false, function (email) {
       finished = true;
+      if (o.tips) { setTimeout(function () { if (d.open) d.close(); }, 2200); done(email); return; }
       d.close();
       done(email);
     });
@@ -234,9 +258,15 @@
   /* Ask for the address, then call done(email). With o.mount the form goes into that element instead of a dialog.
      A buyer, a visitor whose address is known, or a browser without <dialog> goes straight on (done(known address or null)). */
   function run(o, done) {
+    if (o.href) lastHref = o.href;
     if (bought(o.product)) return done(null);
     var known = remembered();
     if (known) { send(o.product, o.file, known.e); return done(known.e); }
+    if (o.after) {   // the download first, then the offer of tips in the page
+      done(null);
+      offer(o, o.after);
+      return;
+    }
     if (o.mount) {
       style();
       var parts = form(o, true, done);
@@ -246,6 +276,22 @@
     }
     if (!supported()) return done(null);
     dialog(o, done);
+  }
+
+  /* The offer of tips by e-mail, once the download is under way: in `mount` if given, otherwise in a dialog. */
+  function offer(o, mount) {
+    var t = { product: o.product, file: o.file, tips: true, title: o.tipsTitle, text: o.tipsText };
+    if (mount) {
+      style();
+      var parts = form(t, true, function () {});
+      mount.textContent = '';
+      mount.appendChild(parts.form);
+      mount.hidden = false;
+      return;
+    }
+    if (!supported()) return;
+    t.title = o.tipsTitle || 'Your download is starting';
+    dialog(t, function () {});
   }
 
   // ------------------------------------------------------------------------------------------------ the links
@@ -279,6 +325,10 @@
     var known = remembered();
     if (known) { send(o.product, o.file, known.e); address(a, known.e); return; }
     if (!supported()) return;
+    if (!a.hasAttribute('data-gate-mailto')) {   // a download: it goes now, and the tips are offered a moment later
+      setTimeout(function () { offer(o, null); }, 700);
+      return;
+    }
     // held back before the page's own listeners (statistics, pixel, share menu) see it; they see the click that follows
     e.preventDefault();
     e.stopImmediatePropagation();
