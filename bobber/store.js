@@ -12,13 +12,23 @@
                 at checkout. Both products give the benefit "Bobber licence key"; the key is what the buyer adds
                 in Bobber under Settings, Subscription, and Bobber's server checks it with Polar.
      download   the signed and notarized app for the Mac (a release asset on GitHub: it is larger than GitHub Pages takes)
-     version    the version that link holds. Keep it as three numbers in quotes: the app reads this line.
-   A new version: build it, put the zip in a new release, and change `download` and `version` here. Bobber on
-   people's Macs reads this file once a day and tells them. */
+     downloadWin  the installer for Windows 10 and 11, 64-bit (the same release). /bobber/download/ offers the file
+                for the visitor's computer, with a link to the other one.
+     version    the version those links hold; both files are always the same version. Keep it as three numbers in
+                quotes: the app reads this line.
+   A new version: build it (Bobber's workflow makes both files), put the zip and the installer in a new release
+   bobber-<version>, and change `download`, `downloadWin` and `version` here. Bobber on people's computers reads this
+   file once a day and tells them.
+   1.0.0 (1 Dec 2026) is the first version on sale, for the Mac and for Windows. The price was looked at again for it,
+   with the AI's cost now known: at most 15 dollars of AI a subscriber a month, so even the heaviest user leaves about
+   20 euros of the 49 after VAT and Polar's fee, and a typical one far more. 49 is what people expect to pay to start
+   with an ad tool; the tools that do what Bobber does (several platforms, rules that act, real sales) ask 89 to 129
+   dollars. The year is ten months' price. */
 window.BOBBER_STORE = {
   live: true,
   monthly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_PU6L7exBxTtHqDNm6uu6qxb2Kbzcc10ABL8zE3ZroMX' },
   yearly: { price: '€490', checkout: 'https://buy.polar.sh/polar_cl_RuyawdgpJnHod8dhNGNbNKBTcKoERh85mjdFv499kyI' },
-  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-2.7.0/Bobber-2.7.0-mac.zip',
-  version: '2.7.0'
+  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.0.0/Bobber-1.0.0-mac.zip',
+  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.0.0/Bobber-1.0.0-windows-setup.exe',
+  version: '1.0.0'
 };
