@@ -67,7 +67,8 @@ footer a:hover { color: var(--ink); }
 <div id="wait" hidden><h1>Your download is starting…</h1><p class="lead" id="wait-how">Unzip it and move Blick to your Applications folder. It runs for 7 days with everything, exports included; after that, subscribe to keep exporting.</p>
 <div class="ctas"><a class="btn solid" href="../buy/" data-lk-buy id="buy">See the plans</a><a class="btn line" href="../">Back to Blick</a></div>
 <p class="fine" id="wait-for">For a Mac with Apple silicon, on macOS 13 or later. Signed and notarized by Apple.</p></div>
-<div id="soon"><h1>The download is not up yet.</h1>
+<noscript><h1>Download Blick</h1><p class="lead">The download starts from this page with JavaScript switched on: it asks for your e-mail address first. Blick runs for 7 days with everything, exports included.</p><p class="fine">For a Mac with Apple silicon, on macOS 13 or later, and for Windows 10 and 11, 64-bit.</p></noscript>
+<div id="soon" hidden><h1>The download is not up yet.</h1>
 <p class="lead">Blick is not out yet. Leave me a line and I'll write to you the day it is.</p>
 <div class="ctas"><a class="btn solid" href="mailto:me@davidhjalmarlindberg.com?subject=Blick%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Blick%20is%20on%20sale.">Tell me when it's on sale</a><a class="btn line" href="../">Back to Blick</a></div></div>
 </div></main>
@@ -100,7 +101,7 @@ footer a:hover { color: var(--ink); }
       document.getElementById('ask').hidden = false;
       gate.run({ product: 'Blick', file: file, text: '', button: win ? 'Download for Windows' : 'Download for Mac', mount: document.getElementById('ask-form') }, go);
     }
-  }
+  } else document.getElementById('soon').hidden = false;
 })();
 </script>
 </body>

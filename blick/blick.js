@@ -5,23 +5,29 @@
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function each(sel, fn) { [].forEach.call(document.querySelectorAll(sel), fn); }
 
-  // The store (store.js). The prices are shown from the start. Until the store is live the buttons ask to be told when
-  // Blick is on sale; once it is, each becomes the free trial, each plan gets a button to its own checkout, and the
-  // lines under them say what the trial is. The pages under the overview find the store's pages one folder up.
+  // The store (store.js). The pages are written as on sale, so they read right without this script: the free trial on
+  // every filled button, a button to each plan's checkout, the lines on the trial. While the store is not live the
+  // script takes that back. The pages under the overview find the store's pages one folder up.
   var store = window.BLICK_STORE || {}, plans = { monthly: store.monthly || {}, yearly: store.yearly || {} };
   var tag = document.querySelector('script[src$="store.js"]'), root = tag ? tag.getAttribute('src').replace(/store\.js$/, '') : '';
   each('[data-bk-price]', function (el) { var pl = plans[el.getAttribute('data-bk-price')]; if (pl && pl.price) el.textContent = pl.price; });
   if (store.live && store.download && plans.monthly.checkout && plans.yearly.checkout) {
-    each('a.btn.solid[href^="mailto:"]', function (a) {
-      a.href = root + 'download/'; a.textContent = 'Try it free for 7 days'; a.setAttribute('data-lk-download', '');
-    });
+    // on sale, as the pages are written: only the addresses are taken from the store, so a new checkout link is one change
+    each('a.btn.solid[data-bk-cta]', function (a) { a.href = root + 'download/'; });
     each('[data-bk-plan]', function (el) {
-      var k = el.getAttribute('data-bk-plan'), a = document.createElement('a');
-      a.className = 'btn line'; a.href = plans[k].checkout; a.setAttribute('data-lk-buy', ''); a.textContent = k === 'yearly' ? 'Subscribe by the year' : 'Subscribe by the month';
-      el.appendChild(a);
+      var k = el.getAttribute('data-bk-plan'), a = el.querySelector('a');
+      if (!a) { a = document.createElement('a'); a.className = 'btn line'; a.setAttribute('data-lk-buy', ''); a.textContent = k === 'yearly' ? 'Subscribe by the year' : 'Subscribe by the month'; el.appendChild(a); }
+      a.href = plans[k].checkout;
     });
-    each('[data-bk-live]', function (el) { el.innerHTML = el.getAttribute('data-bk-live'); });
-    each('[data-bk-only]', function (el) { el.hidden = false; });
+  } else {
+    // not on sale: every filled button asks to be told, the plans have no buttons, and the lines say so
+    each('a.btn.solid[data-bk-cta]', function (a) {
+      a.href = 'mailto:me@davidhjalmarlindberg.com?subject=Blick%3A%20tell%20me%20when%20it%27s%20on%20sale&body=Tell%20me%20when%20Blick%20is%20on%20sale.';
+      a.textContent = "Tell me when it's on sale"; a.removeAttribute('data-lk-download');
+    });
+    each('[data-bk-plan]', function (el) { el.textContent = ''; });
+    each('[data-bk-soon]', function (el) { el.innerHTML = el.getAttribute('data-bk-soon'); });
+    each('[data-bk-only]', function (el) { el.hidden = true; });
   }
 
   // Which version the download is (store.js: version for the Mac, versionWin for Windows where it differs). A part of
