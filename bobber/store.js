@@ -19,8 +19,10 @@
    A new version: build it (Bobber's workflow makes both files), put the zip and the installer in a new release
    bobber-<version>, and change `download`, `downloadWin` and `version` here. Bobber on people's computers reads this
    file once a day and tells them.
-   1.2.1 (1 Dec 2026) is the first version on sale, for the Mac and for Windows; it connects Google Ads with one click
-   (1.0.0, 1.1.0 and 1.2.0 were built the same day and never released). The price was looked at again for it,
+   1.1.0 (1 Dec 2026) was the first version on sale, for the Mac and for Windows (1.0.0, 1.2.0 and 1.2.1 were built
+   the same day and never released). 1.3.0 followed it the same day: shops and products with their own numbers, an AI
+   whose every proposal is a card tried at the platform before it is shown, and everything can be made from the chat.
+   The price was looked at again for 1.1.0,
    with the AI's cost now known: at most 15 dollars of AI a subscriber a month, so even the heaviest user leaves about
    20 euros of the 49 after VAT and Polar's fee, and a typical one far more. 49 is what people expect to pay to start
    with an ad tool; the tools that do what Bobber does (several platforms, rules that act, real sales) ask 89 to 129
@@ -29,7 +31,7 @@ window.BOBBER_STORE = {
   live: true,
   monthly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_PU6L7exBxTtHqDNm6uu6qxb2Kbzcc10ABL8zE3ZroMX' },
   yearly: { price: '€490', checkout: 'https://buy.polar.sh/polar_cl_RuyawdgpJnHod8dhNGNbNKBTcKoERh85mjdFv499kyI' },
-  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.2.1/Bobber-1.2.1-mac.zip',
-  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.2.1/Bobber-1.2.1-windows-setup.exe',
-  version: '1.2.1'
+  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.3.0/Bobber-1.3.0-mac.zip',
+  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.3.0/Bobber-1.3.0-windows-setup.exe',
+  version: '1.3.0'
 };
