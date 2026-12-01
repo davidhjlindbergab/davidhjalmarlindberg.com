@@ -30,6 +30,7 @@ class Card(th.Case):
         self.project = self.reda.adopt(self.nordlys)
         homes.learn(self.reda, self.project["id"])
         self.reda.cfg.set("onboarded", True)
+        self.reda.cfg.set("edge_welcomed", True)          # the welcome has its own test
         self.app = App(self.reda, watch=False)
         self.edge = self.app.edge
 
@@ -87,6 +88,59 @@ class Card(th.Case):
         self.assertEqual(self.app.goto["tab"], "now")
         self.assertTrue(os.path.exists(os.path.join(self.downloads, "Nordlys Film subtitles.srt")))
         self.assertIsNone(self.edge.card())                               # not asked again on the card; it waits in the window
+
+    def test_the_first_card_is_a_welcome_and_then_it_is_calm_for_a_while(self):
+        from reda import edge
+        self.reda.cfg.set("edge_welcomed", False)
+        self.land("Nordlys Film subtitles.srt")
+        card = self.edge.card()
+        self.assertEqual((card["id"], card["kind"], card["title"]), ("welcome", "welcome", "Hi, I’m Ordna."))
+        self.assertEqual(self.edge.answer("welcome", "welcomed"), {})
+        self.assertIsNone(self.edge.card())                               # settling in: no questions yet
+        self.assertGreater(self.reda.cfg.get("edge_calm_until"), time.time() + edge.CALM - 5)
+        self.reda.cfg.set("edge_calm_until", 0)
+        self.assertIn("subtitle files", self.edge.card()["text"])          # then the question comes
+        self.assertNotEqual(self.edge.card()["id"], "welcome")             # and the welcome never again
+
+    def test_quiet_stops_cards_and_notifications_and_filing_goes_on(self):
+        from reda import edge
+        self.land("Nordlys Film subtitles.srt")
+        card = self.edge.card()
+        said = self.edge.answer(card["id"], "quiet:3600")
+        self.assertTrue(said["said"].startswith("Quiet until ") and "keeps filing" in said["said"])
+        self.assertIsNone(self.edge.card())
+        self.assertTrue(self.edge.quiet())
+        self.land("Nordlys Film budget notes.docx")
+        self.assertEqual(len(self.files(status="filed")), 1)                # filing goes on
+        self.assertIsNone(self.edge.card())                                 # and is not told
+        self.edge.set_quiet("forever")
+        self.assertEqual(self.reda.cfg.get("quiet_until"), edge.FOREVER)
+        self.assertIsNone(self.edge.card())
+        self.edge.set_quiet("wake")
+        card = self.edge.card()
+        self.assertEqual(card["kind"], "ask")                                # awake: the waiting question, not the news from while asleep
+
+    def test_another_drops_the_projects_in_the_card_and_one_press_files(self):
+        for n in ("DINOS", "Tuvstar"):
+            self.reda.create_project(n)
+        different(os.path.join(self.incoming, "IMG_9931.jpg"), "a picture")
+        self.come("IMG_9931.jpg")
+        card = self.edge.card()
+        self.assertIn({"label": "Choose a project", "do": "list", "main": True}, card["buttons"])
+        self.assertEqual([p["name"] for p in card["projects"]], ["DINOS", "Nordlys Film", "Tuvstar"])
+        dinos = next(p for p in card["projects"] if p["name"] == "DINOS")
+        self.assertEqual(self.edge.answer(card["id"], "project:%d" % dinos["id"])["said"], "Moved 1 file to DINOS.")
+
+    def test_news_comes_at_most_every_few_minutes_and_is_told_together(self):
+        self.land("Nordlys Film budget notes.docx")
+        first = self.edge.card()
+        self.assertEqual(first["text"], "A new file went to Nordlys Film.")
+        self.edge.answer(first["id"], "seen")
+        self.land("Nordlys Film schedule notes.docx", "Nordlys Film call sheet.docx")
+        self.assertIsNone(self.edge.card())                                 # too soon after the last
+        self.edge.news_at -= 11 * 60
+        self.edge.sig = None
+        self.assertEqual(self.edge.card()["text"], "2 new files went to Nordlys Film.")
 
     def test_not_now_is_not_asked_again_and_the_file_stays(self):
         self.land("Nordlys Film subtitles.srt")
