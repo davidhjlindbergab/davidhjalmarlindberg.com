@@ -1,10 +1,14 @@
 /* Ordna's store, in one place. The product page (/ordna/), /ordna/buy/ and /ordna/download/ read it.
-   The prices are shown on the page as they stand here: 7 euros a month, or 49 a year (set 30 Nov 2026; change them here).
-   There is no pay-once plan: the 89-euro one was taken off sale the same day.
+   The prices are shown on the page as they stand here: 7 euros a month, 49 a year, or 89 once (change them here).
+   The pay-once plan was taken off sale on 30 Nov 2026 and put back on 1 Dec 2026, at David's request: most file tools
+   are sold once (Hazel, Zush, NameQuick, Cosmos), and a buyer who wants no subscription now has a way to buy.
+   `once` is optional: without it the page and /ordna/buy/ show the two subscriptions only.
    Nothing is for sale until `live` is true and the three addresses are filled in. Until then every filled button is
    "Tell me when it's on sale" and the prices are headed "On sale soon". Live, the buttons become "Try it free for
-   7 days", each plan gets a button to its checkout, and /ordna/buy/ offers the two plans.
-     monthly.checkout, yearly.checkout   each plan's checkout link at the store (Polar)
+   7 days", each plan gets a button to its checkout, and /ordna/buy/ offers the plans.
+     monthly.checkout, yearly.checkout, once.checkout   each plan's checkout link at the store (Polar). The pay-once
+                product at Polar gives its own licence key benefit ("Ordna licence key (pay once)"), so that a
+                key bought once can be told from a subscriber's.
      download   the signed and notarized app for the Mac (a release asset on GitHub: it is larger than GitHub Pages takes)
      downloadWin  the installer for Windows 10 and 11, 64-bit (the same release; /ordna/download/ offers it to a visitor
                   on Windows, and to anyone who asks for it there). Empty: Windows is not offered.
@@ -25,6 +29,7 @@ window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
+  once: { price: '€89', checkout: 'https://buy.polar.sh/polar_cl_3sRiotWFNAT4rKpQeKylYvUgmASGkmZK99PSl3lhZdG' },
   download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-0.12.0/Ordna-0.12.0-mac.zip',
   downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-0.12.0/Ordna-0.12.0-windows-setup.exe',
   version: '0.12.0'
