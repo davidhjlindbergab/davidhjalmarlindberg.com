@@ -97,7 +97,7 @@ class OnlyWhenUnderstood(Case):
         fixtures.origin(later, ["https://higgsfield.ai/"])
         done = self.come(later)                                # hours later, a frame it has never seen
         self.assertEqual((done[0].project_name, done[0].reason, done[0].guess),
-                         ("Harbor Film", "you are on Harbor Film, and what you make with Higgsfield goes there", False))
+                         ("Harbor Film", "you seem to be working on Harbor Film, and what you make with Higgsfield goes there", False))
         # a tool it has not seen for this project is still asked about
         done = self.come(base.MADE["music"])
         self.assertEqual((done[0].action, [h["name"] for h in done[0].hints]), ("leave", ["Harbor Film"]))

@@ -58,6 +58,7 @@ class Case(unittest.TestCase):
         cfg.data["default_template"] = "film"      # most tests are about film projects
         cfg.data["follow_files"] = False           # switched on by the tests that are about it
         cfg.data["context_filing"] = "always"      # the plain rule; test_evidence.py covers the default
+        cfg.data["focus_only"] = True              # 1.1 no longer offers that rule; the engine still knows it, and these tests file by it
         cfg.data["undecided"] = "inbox"
         cfg.data["autonomy"] = "guess"             # older tests: fair guesses are filed too
         cfg.data["onboarded"] = True               # the setup has been gone through
