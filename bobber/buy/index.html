@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subscribe · Bobber</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050a1c">
+<!--
+  A fixed address for the checkout: Bobber's own Subscribe button and links in e-mails and posts point here, so the
+  checkout can change without a new Bobber. It reads ../store.js: with the store live it offers the two plans; until
+  then it sends the visitor back to the product page, where the button asks to be told when Bobber is on sale.
+-->
+<link rel="canonical" href="https://davidhjalmarlindberg.com/bobber/">
+<link rel="icon" href="../images/bobber-icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="../images/bobber-touch-180.png">
+<link rel="stylesheet" href="../bobber.css?v=1.1.0">
+<link rel="stylesheet" href="../pages.css?v=1.1.0">
+<script src="../store.js?v=1.1.0"></script>
+<script src="../mascot.js?v=1.1.0"></script>
+<script src="/stats.js" defer></script>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a><a class="back" href="../">Back to Bobber</a></div></header>
+<main class="doc"><div class="wrap">
+<div class="top"><div><h1>Subscribe to Bobber</h1><p class="lead" id="say">Opening…</p></div><div class="fisher" id="fisher" aria-hidden="true"></div></div>
+<noscript><p class="lead">This page needs scripts to show the plans. <a href="../#get">See the prices on Bobber's page.</a></p></noscript>
+<div class="choose" id="plans" hidden>
+  <a id="yearly" data-lk-buy href="../"><b></b><span>a year. Two months free against paying by the month.</span><i>Choose the year</i></a>
+  <a id="monthly" data-lk-buy href="../"><b></b><span>a month. Cancel whenever you like.</span><i>Choose the month</i></a>
+</div>
+<p class="fine" id="small" hidden>VAT included. Polar takes the payment and sends your licence key with the receipt. You add the key in Bobber under Settings, Subscription. Not tried Bobber yet? <a href="../download/">It is free for 14 days.</a> <a href="../terms/">Licence agreement</a></p>
+</div></main>
+<footer><div class="wrap"><span class="name"><img src="../images/bobber-icon-64.png" alt="" width="26" height="26">Bobber</span><a href="/">Made in Sweden by David Hjalmar Lindberg</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><a href="../terms/">Licence agreement</a><a href="../privacy/">Privacy</a><span>© 2026 David HJ Lindberg AB</span></div></footer>
+<script>
+(function () {
+  var s = window.BOBBER_STORE || {}, say = document.getElementById('say');
+  if (!(s.live && s.monthly && s.monthly.checkout && s.yearly && s.yearly.checkout)) { window.location.replace('../#get'); return; }
+  var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'], extra = '';
+  try {
+    var q = new URLSearchParams(window.location.search);
+    for (var i = 0; i < keep.length; i++) { var v = q.get(keep[i]); if (v) extra += '&' + keep[i] + '=' + encodeURIComponent(v.slice(0, 120)); }
+  } catch (e) { /* the plain links are fine */ }
+  ['monthly', 'yearly'].forEach(function (k) {
+    var a = document.getElementById(k);
+    a.href = s[k].checkout + '?theme=dark' + extra;
+    a.querySelector('b').textContent = s[k].price;
+  });
+  say.textContent = 'One price for the whole of Bobber: every platform, the AI, Catches and Autopilot.';
+  document.getElementById('plans').hidden = false; document.getElementById('small').hidden = false;
+})();
+</script>
+<script>
+/* the fisherman, drawn by ../mascot.js as everywhere else; now and then he blinks */
+(function () {
+  var who = document.getElementById("fisher"); if (!who || typeof window.bobberMascot !== "function") return;
+  who.innerHTML = window.bobberMascot({ id: "pg", decor: true });
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  (function blink() { who.classList.add("blink"); setTimeout(function () { who.classList.remove("blink"); }, 130); setTimeout(blink, 2600 + Math.random() * 4200); })();
+})();
+</script>
+</body>
+</html>

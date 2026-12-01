@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download · Bobber</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050a1c">
+<!--
+  The trial download. The product page's "Try it free for 14 days" comes here, and so does the line in Bobber that
+  says a newer version is out. It reads ../store.js. First the visitor's e-mail address (/download-gate.js, the same
+  form as Blick's, Andrum's and Ordna's), unless they gave it before.
+-->
+<link rel="canonical" href="https://davidhjalmarlindberg.com/bobber/">
+<link rel="icon" href="../images/bobber-icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="../images/bobber-touch-180.png">
+<link rel="stylesheet" href="../bobber.css?v=1.1.0">
+<link rel="stylesheet" href="../pages.css?v=1.1.0">
+<script src="../store.js?v=1.1.0"></script>
+<script src="../mascot.js?v=1.1.0"></script>
+<script src="/download-gate.js"></script>
+<script src="/stats.js" defer></script>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a><a class="back" href="../">Back to Bobber</a></div></header>
+<main class="doc"><div class="wrap">
+<div id="ask" hidden>
+  <div class="top"><div><h1>Download Bobber for Mac</h1><p class="lead">Leave your e-mail address and the download starts straight away. Bobber works in full for 14 days, with no card.</p></div><div class="fisher" id="fisher" aria-hidden="true"></div></div>
+  <div id="ask-form"></div>
+</div>
+<div id="wait" hidden>
+  <h1>Your download is starting…</h1>
+  <ol class="steps">
+    <li><span><b>Open the zip</b> in your Downloads folder, and move <b>Bobber</b> to Applications.</span></li>
+    <li><span><b>Open Bobber.</b> It is signed and notarized by Apple, so it opens like any app.</span></li>
+    <li><span><b>Follow the setup.</b> Make a Bobber account, connect where you advertise, and Bobber reads your account. It changes nothing until you have said yes.</span></li>
+  </ol>
+  <div class="ctas"><a class="btn solid" data-lk-buy href="../buy/">See the two ways to pay</a><a class="btn" href="../">Back to Bobber</a></div>
+  <p class="fine">Bobber <span id="ver"></span> for Macs with Apple silicon or Intel, macOS 12 or later. If the download did not start, <a id="again" href="#">start it again</a>.</p>
+</div>
+<div id="soon">
+  <h1>The download is not up yet.</h1>
+  <p class="lead">Bobber is not on sale yet. Leave me a line and I'll write to you the day it is.</p>
+  <div class="ctas"><a class="btn solid" href="mailto:me@davidhjalmarlindberg.com?subject=Bobber%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Bobber%20is%20on%20sale.">Tell me when it's on sale</a><a class="btn" href="../">Back to Bobber</a></div>
+</div>
+</div></main>
+<footer><div class="wrap"><span class="name"><img src="../images/bobber-icon-64.png" alt="" width="26" height="26">Bobber</span><a href="/">Made in Sweden by David Hjalmar Lindberg</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><a href="../terms/">Licence agreement</a><a href="../privacy/">Privacy</a><span>© 2026 David HJ Lindberg AB</span></div></footer>
+<script>
+(function () {
+  var s = window.BOBBER_STORE || {}, to = s.download;
+  function go() {
+    document.getElementById('ask').hidden = true;
+    document.getElementById('wait').hidden = false;
+    location.href = to;
+  }
+  document.getElementById('again').addEventListener('click', function (e) { e.preventDefault(); if (to) location.href = to; });
+  if (!(to && s.live)) return;
+  document.getElementById('soon').hidden = true;
+  document.getElementById('ver').textContent = s.version || '';
+  // first the visitor's e-mail address (/download-gate.js), unless they gave it before
+  var gate = window.DownloadGate, file = decodeURIComponent(to.split('/').pop());
+  if (!gate) go();
+  else {
+    document.getElementById('ask').hidden = false;
+    gate.run({ product: 'Bobber', file: file, text: '', button: 'Download for Mac', mount: document.getElementById('ask-form') }, go);
+  }
+})();
+</script>
+<script>
+/* the fisherman, drawn by ../mascot.js as everywhere else; now and then he blinks */
+(function () {
+  var who = document.getElementById("fisher"); if (!who || typeof window.bobberMascot !== "function") return;
+  who.innerHTML = window.bobberMascot({ id: "pg", decor: true });
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  (function blink() { who.classList.add("blink"); setTimeout(function () { who.classList.remove("blink"); }, 130); setTimeout(blink, 2600 + Math.random() * 4200); })();
+})();
+</script>
+</body>
+</html>
