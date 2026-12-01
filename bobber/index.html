@@ -16,12 +16,12 @@
 <meta property="og:image" content="https://davidhjalmarlindberg.com/bobber/images/bobber-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bobber's fisherman, a small figure under a wide blue hat with two bright eyes, holding a rod with a glowing float, beside the words He knows where they bite.">
+<meta property="og:image:alt" content="Bobber's fisher, a small iridescent figure in a bell-shaped hat, fishing on a mirror floor.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/bobber-icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="images/bobber-touch-180.png">
 <script>document.documentElement.className = 'js';</script>
-<link rel="stylesheet" href="bobber.css?v=1.3.2">
+<link rel="stylesheet" href="bobber.css?v=1.4.0">
 <script src="store.js?v=1.4.0"></script>
 <script src="/stats.js" defer></script>
 <!-- Napp (Bobber): who tries Bobber, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
@@ -57,77 +57,25 @@
 </header>
 
 <main id="top">
-  <!-- The opening. With scripts it plays one shot (bobber.js): grey words and a still float, then the fisherman.
-       The full stop of the headline is the float, so the headline itself carries none. -->
-  <div class="hero" id="hero">
-    <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="water" aria-hidden="true"></div>
+  <!-- The opening: the fisher, live (fisher.js), drawn in the browser. The light comes up, he looks at you and casts;
+       after that he gets bites and, every third time, lands a catch. Where he cannot be drawn, a still picture shows. -->
+  <div class="open" id="opening">
+    <canvas id="fisher-stage" role="img" data-start="arrive" data-seen="0.3" data-self="mix" aria-label="Bobber's fisher: a small iridescent figure in a bell-shaped hat, fishing on a mirror floor. He casts his line, looks towards the pointer, and now and then lands a catch."></canvas>
+    <img class="still" src="images/fisher-poster.jpg" alt="" width="1600" height="1000">
     <div class="wrap">
-      <div class="stage" id="stage">
-        <h1 id="h1"><span class="takes"><span class="cold-line" aria-hidden="true">Nothing’s biting<i class="stop"></i></span><span class="warm-line">He knows where they bite<i class="stop"></i><span class="dot vh">.</span></span></span></h1>
-        <div class="who" id="who"><noscript><img src="images/bobber-fisherman.webp" alt="Bobber's fisherman: a small figure under a wide blue hat with two bright eyes" width="680" height="764"></noscript></div>
-        <div class="mirror-who" id="who-mirror" aria-hidden="true"></div>
-      </div>
-      <div class="under">
+      <div class="copy">
+        <p class="kicker">AI for your ads · Mac and Windows</p>
+        <h1>He knows where they bite.</h1>
         <p class="lead">Bobber is the AI that runs your ads with you. It reads Meta, TikTok, Google and YouTube at once, counts the money that really reached you, and tells you each morning exactly what to do. One click does it.</p>
         <div class="ctas">
           <a class="btn solid" data-bo-try href="download/">Try it free for 14 days</a>
           <a class="btn" href="#why">See what the ads managers miss</a>
         </div>
-        <p class="fine">Free for 14 days. Then <span data-bo-price="monthly">€49</span> a month, or <span data-bo-price="yearly">€490</span> a year. For Mac and Windows.</p>
+        <p class="fine">Free for 14 days, no card. Then <span data-bo-price="monthly">€49</span> a month, or <span data-bo-price="yearly">€490</span> a year.</p>
       </div>
     </div>
-    <svg class="rig" id="rig" aria-hidden="true">
-      <defs>
-        <linearGradient id="rg-rod" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd9b3"/><stop offset=".45" stop-color="#a98bff"/><stop offset="1" stop-color="#4f6dff"/></linearGradient>
-      </defs>
-      <!-- the dead day: a fisherman and a float, as plain as they come -->
-      <g class="dullman" fill="none" stroke="#7b8191" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <g id="dullfig">
-          <path d="M92 200 l9 -44 M148 200 l-9 -44 M86 156 h68"/>
-          <path d="M101 156 C96 120 104 96 122 96 C140 96 147 120 142 156"/>
-          <circle cx="121" cy="76" r="17"/>
-          <path d="M101 71 Q121 47 141 71 M92 72 h36"/>
-          <path d="M112 122 L88 130 M104 156 L82 160 L78 198 h-15"/>
-        </g>
-        <path id="dullrod"/><path id="dullline" stroke-width="1.2"/>
-      </g>
-      <g class="dull" id="dull">
-        <g clip-path="url(#rg-below)" opacity=".3"><circle cy="-6" r="20" fill="url(#rg-dull)"/></g>
-        <g clip-path="url(#rg-above)"><rect x="-3" y="-38" width="6" height="12" rx="2.4" fill="#8e94a3"/><circle cy="-6" r="20" fill="url(#rg-dull)"/></g>
-        <ellipse rx="25" ry="3.2" fill="none" stroke="#9aa0ae" stroke-opacity=".5" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-      </g>
-      <!-- his rod, his line, and the float -->
-      <path class="rod" id="rod" fill="none" stroke="url(#rg-rod)" stroke-width="3.2" stroke-linecap="round"/>
-      <path class="fline" id="fline" fill="none" stroke="#d5deff" stroke-opacity=".7" stroke-width="1.2"/>
-      <g class="lit" id="lit">
-        <rect class="streak" x="-15" y="4" width="30" height="150" rx="15" fill="url(#rg-streak)" filter="url(#rg-b2)"/>
-        <circle class="glow" r="92" fill="url(#rg-glow)" opacity=".6"/>
-        <g id="rings" fill="none" stroke="#ffd7c2" stroke-width="1.3"></g>
-        <g clip-path="url(#rg-below)" opacity=".5" filter="url(#rg-b2)"><g class="ball"><circle cy="-6" r="20" fill="url(#rg-float)"/></g></g>
-        <g clip-path="url(#rg-above)"><g class="ball">
-          <circle cy="-43" r="3.6" fill="none" stroke="#eef2ff" stroke-width="1.4"/>
-          <rect x="-3" y="-39" width="6" height="12" rx="2.4" fill="#fff3e4"/>
-          <circle cy="-6" r="30" fill="url(#rg-float)" filter="url(#rg-b)" opacity=".6"/>
-          <circle cy="-6" r="20" fill="url(#rg-float)"/>
-          <path d="M-19.8 -7.6 A20 5 0 0 0 19.8 -7.6" fill="none" stroke="#fff6ee" stroke-width="1.6" opacity=".8"/>
-          <circle cy="-6" r="20" fill="url(#rg-shade)"/>
-        </g></g>
-        <ellipse rx="25" ry="3.2" fill="none" stroke="#ffe3d3" stroke-opacity=".7" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-        <circle class="hit" id="hit" r="34" fill="transparent"/>
-      </g>
-    </svg>
-    <div class="hud out" id="hud" aria-hidden="true"></div>
-    <button class="again" id="again" type="button">Watch the dead day again</button>
+    <p class="fisher-note" aria-hidden="true"><span class="fine-ptr">Move the pointer and he looks. Press him for a bite.</span><span class="touch-ptr">Tap him for a bite.</span></p>
   </div>
-
-  <!-- The fisher, alive (fisher.js): drawn live in the browser. He arrives when he is scrolled into view: the light
-       comes up, he looks at you, and he casts. Where he cannot be drawn, a still picture shows. -->
-  <section class="alive" id="fisher" aria-label="Bobber's fisher">
-    <canvas id="fisher-stage" role="img" data-start="arrive" data-seen="0.45" data-self="mix" aria-label="A small iridescent figure in a bell-shaped hat, fishing on a mirror floor. He casts his line, looks towards the pointer, and now and then he lands a catch."></canvas>
-    <img class="still" src="images/fisher-poster.jpg" alt="" width="1600" height="1000" loading="lazy">
-    <p class="fisher-note"><span class="fine-ptr">Move the pointer and he looks. Press him, or wait, for a bite.</span><span class="touch-ptr">Tap him, or wait, for a bite.</span></p>
-  </section>
 
   <!-- Bobber beside the platforms' own ads managers. Every line is something the app does today; keep it that way. -->
   <section id="why">
@@ -298,7 +246,7 @@
           <li><span><b>When a platform says no, he says why.</b> If only part of a change goes through, you see what was done, what was not, and what to do next.</span></li>
         </ul>
       </div>
-      <div class="shore focus" data-fisher="watching"><div class="fisher"><noscript><img src="images/bobber-fisherman.webp" alt="Bobber's fisherman, watching" width="680" height="764" loading="lazy"></noscript></div></div>
+      <div class="shore pic focus"><img src="images/fisher-watch.jpg" alt="Bobber's fisher, watching his line" width="800" height="1000" loading="lazy"></div>
     </div>
   </section>
 
@@ -400,7 +348,7 @@
         <div class="ctas"><a class="btn solid" data-bo-try href="download/">Try it free for 14 days</a></div>
         <p class="fine">For Mac and Windows. I made it for my own ads first.</p>
       </div>
-      <div class="shore lantern focus" data-fisher="lantern"><div class="fisher"><noscript><img src="images/bobber-fisherman.webp" alt="Bobber's fisherman" width="680" height="764" loading="lazy"></noscript></div></div>
+      <div class="shore pic focus"><img src="images/fisher-cheer.jpg" alt="Bobber's fisher, cheering a catch" width="800" height="1000" loading="lazy"></div>
     </div>
   </section>
 </main>
