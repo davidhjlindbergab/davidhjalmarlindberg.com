@@ -49,6 +49,14 @@
       var v = q.get(CAMPAIGN[i]);
       if (v) url += "&" + CAMPAIGN[i] + "=" + encodeURIComponent(v.slice(0, 120));
     }
+    // The address given for the trial is filled in at the checkout, and Napp's id for the trial goes with the order
+    // (Polar keeps reference_id with it), so a purchase is tied to the trial even under another address.
+    try {
+      var me = window.DownloadGate && window.DownloadGate.remembered();
+      if (me && me.e) url += "&customer_email=" + encodeURIComponent(me.e);
+      var id = window.BobberNapp && window.BobberNapp.id();
+      if (id) url += "&reference_id=" + encodeURIComponent(id);
+    } catch (e) { /* the checkout opens anyway */ }
     return url;
   }
 

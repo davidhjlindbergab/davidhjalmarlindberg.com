@@ -21,16 +21,26 @@
 <script>
   (function () {
     var url = "https://buy.polar.sh/polar_cl_GzJkmjeg0Qgc7hVDs9MoLwPK0VM4AX0NuDO241KhMyZ";
-    var keep = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"], extra = "";
+    var keep = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "customer_email", "reference_id", "discount_code"], extra = "", got = {};
     try {
       var q = new URLSearchParams(window.location.search);
       for (var i = 0; i < keep.length; i++) {
         var v = q.get(keep[i]);
-        if (v) extra += "&" + keep[i] + "=" + encodeURIComponent(v.slice(0, 120));
+        if (v) { got[keep[i]] = 1; extra += "&" + keep[i] + "=" + encodeURIComponent(v.slice(0, 120)); }
       }
     } catch (e) { /* the plain link is fine */ }
+    // Napp (Bobber): someone who gave their address for the trial gets it filled in at the checkout, and the visit counts
+    // towards their trial. Napp's own e-mails bring both in the address instead. Nothing is sent for anyone else.
+    try {
+      var me = JSON.parse(localStorage.getItem("davidhjalmarlindberg.email") || "null"),
+          napp = JSON.parse(localStorage.getItem("bobber_nk_82cc4ae2f8be3f388c3b35") || "{}");
+      if (!got.customer_email && me && me.e) extra += "&customer_email=" + encodeURIComponent(String(me.e).slice(0, 120));
+      if (!got.reference_id && napp.lead) extra += "&reference_id=" + encodeURIComponent(String(napp.lead).slice(0, 60));
+      if (napp.lead && navigator.sendBeacon)
+        navigator.sendBeacon("https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=ev", new Blob([JSON.stringify({ k: "nk_82cc4ae2f8be3f388c3b35", kind: "page", lead: napp.lead })], { type: "text/plain" }));
+    } catch (e) { /* the checkout opens anyway */ }
     // the running offer, as in ../assets/js/store.js: change both together
-    if (Date.now() < Date.parse("2026-12-01T08:00:00Z")) extra += "&discount_code=BLACKFRIDAY";
+    if (!got.discount_code && Date.now() < Date.parse("2026-12-01T08:00:00Z")) extra += "&discount_code=BLACKFRIDAY";
     window.location.replace(url + "?theme=dark" + extra);
   })();
 </script>
