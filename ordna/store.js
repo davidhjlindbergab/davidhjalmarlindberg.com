@@ -14,18 +14,18 @@
                   on Windows, and to anyone who asks for it there). Empty: Windows is not offered.
      version    the version those links hold
    What had to be so before `live` was set to true, all of it done by 30 Nov 2026:
-     1. Ordna checks a licence and counts a trial (7 days then, 14 from 0.13.0).
+     1. Ordna checks a licence and counts a trial (7 days then, 14 from 1.0.0).
      2. The download is signed with a Developer ID and notarized (macos/release.sh in Ordna's source).
      3. Ordna has its own terms and privacy pages, linked from the footer here.
    The page itself went public on 29 Nov 2026. On sale from 30 Nov 2026, for Mac and Windows: 0.11.0, the Mac app signed
    and notarized, both with the licence check and the trial on (Polar organisation ced769d5-…), terms at /ordna/terms/.
-   The product page's "Try it free for 14 days" (7 until 0.13.0) goes to /ordna/download/, which picks the file for the visitor's computer. */
+   The product page's "Try it free for 14 days" (7 until 1.0.0) goes to /ordna/download/, which picks the file for the visitor's computer. */
 /* 30 Nov 2026, evening: the Mac zip in the GitHub release carried a hidden ._ file beside every file, and macOS called
    the unzipped app damaged. The zip in /ordna/get/ is the same signed and notarized app without them, so `download`
    points there. A zip for the Mac must be made with: ditto -c -k --norsrc --noextattr --keepParent */
 /* 0.12.0 (the quieter look, the octopus that understands sets of files and orders): both downloads are assets of the
    release ordna-0.12.0 again. Its Mac zip is made by macos/release.sh, which now packs without the ._ files. */
-/* 0.13.0: the trial is 14 days and ends with what Ordna did in them; Ordna online (the octopus's smart mode with nothing
+/* 1.0.0 (1 Dec 2026; prepared as 0.13.0, which was never released on its own): the trial is 14 days and ends with what Ordna did in them; Ordna online (the octopus's smart mode with nothing
    to set up, part of the trial and of the two subscriptions; /ordna/online.json says where its service is); a generated
    picture or clip is known by what the file says about itself. A key now has to be Ordna's own: the app carries the two
    benefit ids, "Ordna licence key" (the subscriptions) and "Ordna licence key (pay once)". */
@@ -34,7 +34,7 @@ window.ORDNA_STORE = {
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
   once: { price: '€89', checkout: 'https://buy.polar.sh/polar_cl_3sRiotWFNAT4rKpQeKylYvUgmASGkmZK99PSl3lhZdG' },
-  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-0.13.0/Ordna-0.13.0-mac.zip',
-  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-0.13.0/Ordna-0.13.0-windows-setup.exe',
-  version: '0.13.0'
+  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-1.0.0/Ordna-1.0.0-mac.zip',
+  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/ordna-1.0.0/Ordna-1.0.0-windows-setup.exe',
+  version: '1.0.0'
 };
