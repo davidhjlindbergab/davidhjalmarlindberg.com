@@ -31,7 +31,7 @@ window.BOBBER_STORE = {
   live: true,
   monthly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_PU6L7exBxTtHqDNm6uu6qxb2Kbzcc10ABL8zE3ZroMX' },
   yearly: { price: '€490', checkout: 'https://buy.polar.sh/polar_cl_RuyawdgpJnHod8dhNGNbNKBTcKoERh85mjdFv499kyI' },
-  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.3.1/Bobber-1.3.1-mac.zip',
-  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.3.1/Bobber-1.3.1-windows-setup.exe',
-  version: '1.3.1'
+  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.4.0/Bobber-1.4.0-mac.zip',
+  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.4.0/Bobber-1.4.0-windows-setup.exe',
+  version: '1.4.0'
 };
