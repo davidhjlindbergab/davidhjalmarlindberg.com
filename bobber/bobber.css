@@ -9,8 +9,8 @@
 @font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("/fonts/inter-var-latin.woff") format("woff"); }
 :root {
   color-scheme: dark;
-  --night: #050a1c; --ink: #f1f5ff; --body: #aab4d4; --mute: #7985ab; --dead: #858b9b; --line: rgba(150, 170, 255, .17);
-  --blue: #2f6bff; --violet: #7a3dff; --pink: #e0409f; --coral: #ff8a47;
+  --night: #03050b; --ink: #f1f5ff; --body: #aab4d4; --mute: #7985ab; --dead: #858b9b; --line: rgba(150, 170, 255, .17);
+  --blue: #16b4f2; --violet: #5567dc; --pink: #d64fb0; --coral: #ff6a2b;
   --f: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
   --g: max(22px, 4.5vw); --bar: 52px;
   /* the dialog that asks for an e-mail address before a trial download (/download-gate.js), should the page get one */
