@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try it · Blick</title>
+<meta name="description" content="Drop a still or a clip and Blick's color engine reads it and creates a grade for it, in your own browser. See your picture before and after. Nothing is uploaded.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://davidhjalmarlindberg.com/blick/try/">
+<!-- This page says that the picture is not uploaded. The browser holds it to that: nothing here may be asked of, or sent to, any host but the site itself. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Blick">
+<meta property="og:title" content="Try it · Blick">
+<meta property="og:description" content="Drop a still or a clip and Blick's color engine reads it and creates a grade for it, in your own browser. See your picture before and after. Nothing is uploaded.">
+<meta property="og:url" content="https://davidhjalmarlindberg.com/blick/try/">
+<meta property="og:image" content="https://davidhjalmarlindberg.com/blick/images/blick-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Blick mark, an eye drawn in one line and lit in sky blue on black, with the name Blick under it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/blick-mark.svg" type="image/svg+xml">
+<link rel="icon" href="../images/blick-icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="../images/blick-touch-180.png">
+<link rel="stylesheet" href="../blick.css?v=3.8">
+<link rel="stylesheet" href="try.css?v=1">
+<script>document.documentElement.classList.add('js');</script>
+<script src="../store.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <!-- the mark: an eye in one line, 16 stroke widths wide and 8 high, lids and iris as one shape; and the name -->
+  <path id="blick-eye" fill-rule="evenodd" d="M-8 0A10 10 0 0 1 8 0A10 10 0 0 1 -8 0ZM6.7082 0A9 9 0 0 0 3.1874 -2.4167A4 4 0 0 1 3.1874 2.4167A9 9 0 0 0 6.7082 0ZM-6.7082 0A9 9 0 0 1 -3.1874 -2.4167A4 4 0 0 0 -3.1874 2.4167A9 9 0 0 1 -6.7082 0ZM-3 0A3 3 0 0 1 3 0A3 3 0 0 1 -3 0Z"/>
+  <path id="blick-word" d="M318 10Q263 10 220 -13.5Q177 -37 152.5 -78Q128 -119 128 -171L128 -309Q128 -361 153 -402Q178 -443 221 -466.5Q264 -490 318 -490Q383 -490 435.5 -456.5Q488 -423 518.5 -366.5Q549 -310 549 -239Q549 -169 518.5 -112.5Q488 -56 435.5 -23Q383 10 318 10ZM61 0L61 -720L171 -720L171 -362L152 -246L171 -129L171 0L61 0ZM300 -94Q340 -94 370.5 -112.5Q401 -131 418.5 -164Q436 -197 436 -240Q436 -283 418.5 -316Q401 -349 370.5 -367.5Q340 -386 300 -386Q260 -386 229 -367.5Q198 -349 181 -316Q164 -283 164 -240Q164 -197 181 -164Q198 -131 229 -112.5Q260 -94 300 -94ZM641 0L641 -720L751 -720L751 0L641 0ZM874 0L874 -480L984 -480L984 0L874 0ZM1328 10Q1257 10 1199.5 -23Q1142 -56 1109 -113Q1076 -170 1076 -240Q1076 -311 1109 -367.5Q1142 -424 1199.5 -457Q1257 -490 1328 -490Q1384 -490 1432.5 -468.5Q1481 -447 1515 -407L1443 -334Q1422 -359 1392.5 -371.5Q1363 -384 1328 -384Q1287 -384 1255.5 -365.5Q1224 -347 1206.5 -315Q1189 -283 1189 -240Q1189 -198 1206.5 -165.5Q1224 -133 1255.5 -114.5Q1287 -96 1328 -96Q1363 -96 1392.5 -108.5Q1422 -121 1443 -146L1515 -73Q1481 -33 1432.5 -11.5Q1384 10 1328 10ZM1899 0L1696 -245L1898 -480L2029 -480L1797 -216L1802 -279L2039 0L1899 0ZM1594 0L1594 -720L1704 -720L1704 0L1594 0ZM863.5 -634a65.5 65.5 0 1 0 131 0a65.5 65.5 0 1 0 -131 0Z"/>
+  <!-- the light the eye has where the graphics card cannot draw it -->
+  <radialGradient id="eye-plain-light" gradientUnits="userSpaceOnUse" cx="-3.2" cy="-2.4" r="11"><stop offset="0" stop-color="#bfefff"/><stop offset=".14" stop-color="#79dcf7"/><stop offset=".5" stop-color="#3f7fd0"/><stop offset=".82" stop-color="#0a1e6e"/><stop offset="1" stop-color="#05070a"/></radialGradient>
+</defs></svg>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="home" href="../" aria-label="Blick, the overview"><svg class="logo" viewBox="0 -720 3778 730" width="104" height="20" aria-hidden="true"><use href="#blick-eye" fill="#78c7ff" transform="translate(720 -360) scale(90)"/><use href="#blick-word" fill="currentColor" transform="translate(1739 0)"/></svg></a>
+    <nav class="tabs" aria-label="Blick's pages">
+      <a href="../">Overview</a>
+      <a href="../grade/">Grade</a>
+      <a href="../prepare/">Prepare</a>
+      <a href="../workflow/">Workflow</a>
+      <a href="../specs/">Tech specs</a>
+      <a href="./" aria-current="page">Try it</a>
+    </nav>
+    <a class="btn line small" href="../#get">Get Blick</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro try-intro" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow rise">Try it</p>
+      <h1 id="page-title" class="rise soft">Your picture.<br> Blick's grade.</h1>
+      <p class="lead rise">Drop a still or a clip. The engine reads it and creates a grade for it, here in your browser.</p>
+    </div>
+  </section>
+
+  <section class="sec try" id="try" aria-labelledby="try-title">
+    <div class="wrap">
+      <h2 class="sr" id="try-title">Grade a picture of your own</h2>
+
+      <!-- where a picture goes in: dropped, chosen, or the clip the engine carries -->
+      <div class="drop rise" id="drop">
+        <svg class="drop-eye" viewBox="-8.8 -4.8 17.6 9.6" width="88" height="48" aria-hidden="true"><use href="#blick-eye" fill="url(#eye-plain-light)"/></svg>
+        <p class="drop-say" id="dropSay"><span class="by-mouse">Drop a still or a clip here</span><span class="by-finger">Choose a still or a clip</span></p>
+        <div class="ctas">
+          <button class="btn line" type="button" id="choose">Choose a file</button>
+          <button class="more" type="button" id="sample">Use the sample</button>
+        </div>
+        <p class="fine">It is graded in your own browser and is not uploaded.</p>
+        <p class="drop-no" id="dropNo" role="alert" hidden></p>
+        <input class="sr" type="file" id="pick" accept="image/*,video/*" tabindex="-1" aria-label="A still or a clip to grade">
+      </div>
+
+      <!-- what shows where the engine cannot run -->
+      <div class="try-plain" id="plain" hidden>
+        <p class="drop-say" id="plainSay">This browser cannot run the engine.</p>
+        <p class="fine"><span id="plainWhy">It draws with WebGL 2, which is missing or switched off here.</span> Blick itself is an app for the Mac and for Windows: its engine analyzes a clip and creates a grade for it.</p>
+      </div>
+      <noscript>
+        <div class="try-plain">
+          <p class="drop-say">Grading a picture here needs JavaScript.</p>
+          <p class="fine">It is switched off in this browser. Blick itself is an app for the Mac and for Windows: its engine analyzes a clip and creates a grade for it.</p>
+        </div>
+      </noscript>
+
+      <!-- the picture: while the engine works, and then before and after -->
+      <figure class="compare" id="compare" hidden>
+        <div class="stage" id="stage" role="group" aria-label="Your picture before and after Blick's grade">
+          <canvas class="before" id="before" width="16" height="9" aria-hidden="true"></canvas>
+          <canvas class="after" id="after" width="16" height="9" aria-hidden="true"></canvas>
+          <div class="hold" id="hold" aria-hidden="true"></div>
+          <span class="tag" id="tagBefore" aria-hidden="true">Before</span>
+          <span class="tag end" id="tagAfter" aria-hidden="true">After</span>
+          <span class="knob" id="knob" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Where the picture splits between Before and After" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50"><i><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M12.6 10.8 8.8 15l3.8 4.2M17.4 10.8l3.8 4.2-3.8 4.2" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+          <div class="work" id="work"><span id="say" role="status" aria-live="polite"></span><i class="meter"><i id="meter"></i></i></div>
+        </div>
+        <div class="try-tools" id="tools">
+          <button class="btn line" type="button" id="again" title="Create another look for this picture">Generate</button>
+          <div class="amount"><label for="amount">Amount</label><input type="range" id="amount" min="0" max="200" value="100" step="1"><output id="amountOut" for="amount">100</output></div>
+          <button class="btn line" type="button" id="save">Save the before and after</button>
+        </div>
+        <p class="drop-no" id="tryNo" role="alert" hidden></p>
+        <figcaption><span id="said" aria-live="polite"></span> <span id="saidClip" hidden>It is one frame of your clip.</span> Generate creates another look for the same picture.</figcaption>
+        <p class="cap try-more"><button class="more" type="button" id="another">Try another picture</button><button class="more" type="button" id="sampleToo">Use the sample</button></p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="app" aria-labelledby="app-title">
+    <div class="wrap">
+      <div class="head rise">
+        <p class="eyebrow">The app</p>
+        <h2 id="app-title">One frame here.<br> A whole film in the app.</h2>
+        <p class="lead">Blick is an app for the Mac and for Windows. It matches the clips of a film to each other and checks them for faults. Then it grades them and writes the files for your edit.</p>
+        <div class="ctas"><a class="btn solid" href="../download/" data-lk-download data-bk-cta>Try it free for 7 days</a></div>
+        <p class="fine" data-bk-soon="Blick isn't on sale yet. The button opens your mail app, and I'll write to you the day it is.">Everything works in the 7 days, exports included.<br> For Macs with Apple silicon and for Windows 10 and 11.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="onward-title">
+    <div class="wrap">
+      <h2 class="sr" id="onward-title">More about Blick</h2>
+      <div class="onward rise">
+        <a href="../grade/"><p class="eyebrow">Grade</p><h3>How the engine creates a grade</h3><p>What it analyzes, the library, the film lab with its 46 presets, and the scopes.</p></a>
+        <a href="../prepare/"><p class="eyebrow">Prepare</p><h3>How a set becomes one film</h3><p>The matching engine, scenes, the finish, cuts, and what Check looks for.</p></a>
+        <a href="../workflow/"><p class="eyebrow">Workflow</p><h3>From the generator to the edit</h3><p>Projects, the four editors, the formats, and the hand's own shortcuts.</p></a>
+        <a href="../specs/"><p class="eyebrow">Tech specs</p><h3>Everything, listed</h3><p>What it runs on, what it opens and writes, and what each version brought.</p></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <svg class="logo" viewBox="0 -720 3778 730" width="104" height="20" role="img" aria-label="Blick"><use href="#blick-eye" fill="#78c7ff" transform="translate(720 -360) scale(90)"/><use href="#blick-word" fill="currentColor" transform="translate(1739 0)"/></svg>
+      <p>Blick is Swedish for gaze. On this page the picture is yours: it is read and graded in your browser, and it is not sent anywhere.</p>
+    </div>
+    <ul>
+      <li><a href="../terms/">Licence agreement</a></li>
+      <li><a href="../privacy/">Privacy</a></li>
+      <li><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a></li>
+    </ul>
+    <div class="legal">
+      <span>© 2026 David HJ Lindberg AB</span>
+      <a href="../../">David Hjalmar Lindberg</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../blick.js?v=3.8.1"></script>
+<script src="try.js?v=1"></script>
+</body>
+</html>
