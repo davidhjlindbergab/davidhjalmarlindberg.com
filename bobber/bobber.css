@@ -256,3 +256,9 @@ footer .name img { width: 26px; height: 26px; border-radius: 6px; }
   .js .focus { opacity: 1; filter: none; }
 }
 @media print { body { background: #fff; color: #000; } body::after, .sky, .water, .rig, .mirror, .mirror-who, .again, .hud, .glass { display: none !important; } .lead, .say, p, li, dd { color: #222 !important; } }
+
+/* Pictures of the app itself, taken with the sample shop it comes with. A quiet frame, like a window seen through
+   the water. */
+.shot { margin: clamp(40px, 5vw, 76px) 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.4vw, 18px); background: #070d24; box-shadow: 0 0 0 1px var(--line), 0 40px 120px -40px rgba(47, 107, 255, .35), 0 30px 80px -30px rgba(0, 0, 0, .8); }
+.shot figcaption { margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--mute); }
