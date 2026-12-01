@@ -256,6 +256,49 @@ def _():
     return "ok"
 
 
+
+@check("1.0: the version and the store")
+def _():
+    import reda
+    from reda import licence
+    assert reda.__version__ == "1.0.0", reda.__version__
+    assert licence.TRIAL_DAYS == 14 and len(licence.STORE["benefits"]) == 2 and licence.STORE["organization_id"], licence.STORE
+    return {"version": reda.__version__, "trial": licence.TRIAL_DAYS, "benefits": sorted(licence.STORE["benefits"])}
+
+
+@check("1.0: where Ordna online is (online.json over https, Windows certificates)")
+def _():
+    from reda import online
+    got = online._fetch(online.WHERE)
+    w = online.where(config.Config())
+    assert w["url"].startswith("https://") and online._ok(w["url"]), w
+    return {"site": got, "where": w}
+
+
+@check("1.0: the store's deactivate reached over https")
+def _():
+    from reda import licence
+    try:
+        licence._post("deactivate", {"key": "ORDNA-TEST-NOT-A-KEY", "organization_id": licence.STORE["organization_id"],
+                                     "activation_id": "00000000-0000-0000-0000-000000000000"}, timeout=20)
+        return "answered"
+    except ValueError as exc:                    # the store said no to a made-up key: the secure connection worked
+        return "the store refused a made-up key, as it should: %s" % exc
+
+
+@check("1.0: a generated picture says how it was made")
+def _():
+    import io
+    from PIL import Image, PngImagePlugin
+    from reda import made
+    info = PngImagePlugin.PngInfo()
+    info.add_text("Description", "a purple octopus filing papers --v 7 Job ID: 0f6c1a2b-3c4d-4e5f-8a9b-0c1d2e3f4a5b")
+    p = os.path.join(WORK, "octo.png")
+    Image.new("RGB", (64, 64), (90, 70, 160)).save(p, pnginfo=info)
+    got = made.read(p, "png") or made.read(p, ".png")
+    assert "0f6c1a2b-3c4d-4e5f-8a9b-0c1d2e3f4a5b" in json.dumps(got), got
+    return got
+
 with open(os.path.join(OUT, "smoke.json"), "w") as fh:
     json.dump(results, fh, indent=1, default=str)
 bad = [r["name"] for r in results if not r["ok"]]

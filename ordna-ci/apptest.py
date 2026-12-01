@@ -206,6 +206,32 @@ def trash_and_undo():
     return {"trash": r, "undo": back}
 
 
+def summary():
+    """1.0: what Ordna has done, and its picture saved to the Desktop (O_BINARY, O_EXCL) and shown in File Explorer."""
+    import base64
+    import io
+    from PIL import Image, ImageDraw
+    nums = call("GET", "/api/summary")
+    assert isinstance(nums, dict) and "trial_days" in nums, nums
+    img = Image.new("RGB", (640, 360), (18, 15, 32))
+    d = ImageDraw.Draw(img)
+    for i in range(0, 640, 7):
+        d.line([(i, 0), (639 - i, 359)], fill=(168, 146, 255 - (i % 120)))
+    buf = io.BytesIO(); img.save(buf, "PNG"); raw = buf.getvalue()
+    r = call("POST", "/api/summary/picture", {"png": "data:image/png;base64," + base64.b64encode(raw).decode()})
+    from reda import winplat
+    desk = winplat.known_folder("Desktop")
+    saved = [f for f in os.listdir(desk) if f.startswith("My files, filed by Ordna")]
+    assert saved, os.listdir(desk)
+    got = open(os.path.join(desk, saved[0]), "rb").read()
+    assert got == raw, (len(got), len(raw))
+    time.sleep(3)
+    shot("summary-saved.png")
+    still = os.path.exists(os.path.join(desk, saved[0]))     # Ordna must not file its own picture away
+    os.remove(os.path.join(desk, saved[0]))
+    return {"numbers": nums, "saved": r, "bytes": len(got), "left_on_desktop": still}
+
+
 def quit_():
     subprocess.run([EXE, "--quit"], timeout=60)
     wait_for(lambda: not processes(), 30, "Ordna to stop")
@@ -234,6 +260,7 @@ step("the octopus's menu", menu)
 step("the menu asks the window for a page", goto)
 step("a file dropped on the icon", drop)
 step("delete and undo", trash_and_undo)
+step("1.0: what Ordna did, and its picture", summary)
 step("quit", quit_)
 step("start again after quitting", start)
 step("quit again", quit_)

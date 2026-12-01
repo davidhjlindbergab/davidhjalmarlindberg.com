@@ -845,7 +845,8 @@ class SmartMode(Case):
             smart.apply(app, a["proposal"]["token"])                          # a yes counts once
         self.assertEqual(self.reda.undo_last()["restored"], 2)                # and it is undone like any other move
         # the switch: off without a key, the key never comes back to the window, and a failing service falls back to the octopus's own reading
-        self.assertEqual(app.post("/api/smart", {"enabled": True}), {"enabled": False, "has_key": False, "model": "claude-haiku-5-5"})
+        off = app.post("/api/smart", {"enabled": True})                       # no key, and Ordna online was not chosen: it stays off
+        self.assertEqual((off["enabled"], off["has_key"], off["model"]), (False, False, "claude-haiku-5-5"))
         self.assertEqual(app.post("/api/smart", {"key": "sk-test-123", "enabled": True})["enabled"], True)
         self.assertNotIn("sk-test-123", json.dumps(app.state(-1)) + open(self.reda.cfg.path).read())
         real = smart._post
@@ -991,10 +992,10 @@ class LicenceAndTrial(Case):
         def restore():
             licence.STORE.clear(); licence.STORE.update(real_store); licence._post = real_post; licence._cache["at"] = 0.0
         self.addCleanup(restore)
-        self.assertEqual((licence.state(cfg, fresh=True)["mode"], licence.state(cfg)["days_left"]), ("trial", 7))
+        self.assertEqual((licence.state(cfg, fresh=True)["mode"], licence.state(cfg)["days_left"]), ("trial", 14))
         self.come(self.doc("Harbor Film budget.pdf", "Budget. Harbor Film."))
         self.assertEqual(self.in_downloads(), [])                                         # in the trial it files as usual
-        data = licence._load(cfg); data["since"] = time.time() - 8 * 86400; licence._save(cfg, data)
+        data = licence._load(cfg); data["since"] = time.time() - 15 * 86400; licence._save(cfg, data)
         self.assertEqual(licence.state(cfg, fresh=True)["mode"], "ended")
         self.come(self.doc("Harbor Film call sheet.pdf", "Call sheet. Harbor Film."))
         self.assertEqual(self.in_downloads(), ["Harbor Film call sheet.pdf"])             # ended: nothing is filed by itself

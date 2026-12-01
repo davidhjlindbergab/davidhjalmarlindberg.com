@@ -1,0 +1,61 @@
+Ordna licence agreement
+
+Last updated 1 December 2026
+
+The short version: try Ordna free for 14 days. Then pay 7 euros a month, 49 euros a year, or 89 euros once, and it keeps working on your computers, Mac or Windows. Cancel a subscription whenever you like. Your files are always yours, and Ordna never holds them back.
+
+Who we are
+
+Ordna is made by David HJ Lindberg AB, a company in Sweden ("we"). You can reach us at me@davidhjalmarlindberg.com. Polar (Polar Software, Inc.) sells Ordna for us as the merchant of record: it takes the payments, charges the VAT or sales tax where you live, and sends your receipt and your licence key.
+
+The trial
+
+Ordna works in full for 14 days from the first time you open it on a computer. It asks for no card and no account. When the trial ends, Ordna stops filing new files by itself until you add a licence key. Nothing is held back: every file stays where it is, and the Library, Activity, Show in Finder (on Windows, Show in File Explorer) and Undo keep working.
+
+The three ways to pay
+
+By the month: 7 euros a month, tax included, paid in advance. It renews by itself each month until you cancel. Cancel at any time in Polar's customer portal, which your receipt links to; Ordna then keeps working until the end of the month you have paid for, and you are not charged again. If the price changes, we tell you by e-mail before your next month begins, so that you can cancel first. For as long as you subscribe you get every update.
+
+By the year: 49 euros a year, tax included, paid in advance. It renews by itself each year until you cancel. Cancel at any time in Polar's customer portal, which your receipt links to; Ordna then keeps working until the end of the year you have paid for, and you are not charged again. If the price changes, we tell you by e-mail before your next year begins, so that you can cancel first. For as long as you subscribe you get every update.
+
+Once: 89 euros, tax included, paid one time. Your key works for good, with every update to Ordna up to and including 1.x. A later major version may be offered as a paid upgrade; the version you have keeps working.
+
+Ordna online is the octopus's smart mode run through our own service, with nothing for you to set up. It is part of the trial and of the monthly and the yearly plan, for as long as you subscribe, within fair daily limits that the app tells you about if you reach them. It is not part of a licence bought once, because each question costs us something to answer: with that licence, smart mode works with a key of your own at Anthropic, as it does on every plan. We may rest or change Ordna online; everything else in Ordna works without it.
+
+What a licence gives you
+
+One licence is for one person. You may use Ordna on up to two computers of your own at a time, Mac or Windows, for your own work and for work you do for others, commercial work included. A company takes one licence for each person who uses Ordna.
+
+Your licence key
+
+You add the key once on each computer (Settings, Licence). Ordna checks it with Polar over the internet then, and about once a day afterwards. In between it works offline, for up to 30 days at a time. To move Ordna to another computer, remove the key on the old one (Settings, Licence, Remove from this Mac, or Remove from this PC on Windows) and add it on the new one. When a subscription ends or a payment is refunded, its key stops working, and Ordna goes back to how it is after the trial.
+
+What you may not do
+
+You may not copy, sell, rent or share Ordna or your key, or get around the trial or the licence check, or decompile or modify Ordna, except where the law allows you to.
+
+Your files
+
+Ordna reads and moves files on your own computer. Every move is written down and can be put back, and Ordna never deletes a file on its own: a file goes to the Trash (on Windows, the Recycle Bin) only when you press Delete. Your files are never uploaded to us or to anyone else.
+
+What Ordna sends over the internet: your licence key to Polar, to check it. And, only if you switch on smart mode, your questions to the octopus and the names, folders, sizes and dates of the files it looks up go to an AI model at Anthropic: with a key of your own, straight to Anthropic under your own account with it; with Ordna online, through our service, together with your licence key or, in a trial, a made-up name for your installation. The contents of your files never do. Smart mode is off until you switch it on. The privacy page says what our service keeps: counts, not questions.
+
+Refunds
+
+If Ordna is not for you, write to me@davidhjalmarlindberg.com within 14 days of your payment and you get it back in full. After that, cancelling a subscription stops the next payment; a month or a year that has begun is not paid back, and neither is a purchase made once.
+
+Other software in Ordna
+
+Ordna carries its own copy of Python, under the Python Software Foundation License. Reading the text in pictures uses Apple's Vision framework on your Mac. On Windows, Ordna also carries Pillow, under its own open licence (MIT-CMU), and shows its window in Microsoft Edge, which comes with Windows.
+
+Warranty and liability
+
+We make Ordna with care and fix the faults we learn about, but we cannot promise it is free of errors or right for every folder. Ordna keeps a record of every move so that it can be undone, but keep a backup of files that matter, as you would with any software. To the extent the law allows, our liability is limited to what you paid for Ordna in the last twelve months.
+
+Other names
+
+Mac, macOS and Finder are trademarks of Apple. Windows, File Explorer, Microsoft Edge and OneDrive are trademarks of Microsoft. Dropbox, Google Drive and iCloud are trademarks of their owners. Ordna is not made, endorsed or supported by any of them.
+
+Changes and law
+
+We may update this agreement; if a change matters to you as a subscriber, we tell you by e-mail before your next year begins. Swedish law applies; if you are a consumer living elsewhere, you also keep the protection the law of your own country gives you.
