@@ -4,7 +4,8 @@
    Events: PageView on every Ordna page that carries this file; ViewContent on the product page; StartTrial when the
    trial download starts on /ordna/download/ (content_category: Mac or Windows; the page calls window.ordnaPixel);
    InitiateCheckout when a visitor opens a plan's checkout at Polar (content_category: monthly, yearly or once, with
-   the plan's price). Ordna's checkouts end on Polar's own page, so a paid order is not counted here. */
+   the plan's price); Purchase on /ordna/thanks/, where Polar's checkout sends a buyer back (the checkout's id as the
+   event id, so an order is counted once). */
 (function () {
   'use strict';
   var PIXEL_ID = '4475247569405091';   // the dataset named davidhjalmarlindberg.com in the David HJ Lindberg AB business portfolio. Empty: no banner, no pixel.
@@ -23,18 +24,21 @@
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
-    for (var i = 0; i < queue.length; i++) send(queue[i][0], queue[i][1]);
+    for (var i = 0; i < queue.length; i++) send(queue[i][0], queue[i][1], queue[i][2]);
     queue = [];
   }
-  function send(name, params) { window.fbq('track', name, params || {}); }
-  /** count an event: at once if the visitor accepted, held until they choose if they have not, never if they declined */
-  function track(name, params) {
+  function send(name, params, options) {
+    if (options) window.fbq('track', name, params || {}, options); else window.fbq('track', name, params || {});
+  }
+  /** count an event: at once if the visitor accepted, held until they choose if they have not, never if they declined.
+      options: Meta's fourth argument, e.g. { eventID: the checkout's id } so an order is counted once */
+  function track(name, params, options) {
     if (!PIXEL_ID) return;
     var c = get(KEY);
-    if (c === 'yes') { load(); send(name, params); }
-    else if (c == null) queue.push([name, params || {}]);
+    if (c === 'yes') { load(); send(name, params, options); }
+    else if (c == null) queue.push([name, params || {}, options]);
   }
-  window.ordnaPixel = track;   // (the download page: StartTrial)
+  window.ordnaPixel = track;   // (the download page: StartTrial; the thank-you page: Purchase)
 
   // ------------------------------------------------------------------------------------------------ the banner, in Ordna's look
   var css = '.orc{position:fixed;z-index:2147483000;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:470px;padding:20px 22px;border-radius:16px;background:#1b172e;border:1px solid #2d2849;box-shadow:0 24px 60px rgba(0,0,0,.6);color:#aaa3c6;font:400 14px/1.5 "Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}'
