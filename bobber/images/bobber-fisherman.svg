@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-77 30 540 480" width="1080" height="960" class="bm" role="img" aria-label="Bobber's fisherman: a small figure under a wide blue hat with two bright eyes, holding a rod with a glowing float">
+<defs>
+<linearGradient id="mfhat" x1=".88" y1=".12" x2=".12" y2="1"><stop offset="0" stop-color="#77e4ff"/><stop offset=".2" stop-color="#3fa2ff"/><stop offset=".55" stop-color="#2a4cf2"/><stop offset="1" stop-color="#24178f"/></linearGradient>
+<linearGradient id="mftip" x1=".15" y1="1" x2=".85" y2="0"><stop offset="0" stop-color="#e0409f"/><stop offset=".55" stop-color="#ff6f58"/><stop offset="1" stop-color="#ffb870"/></linearGradient>
+<linearGradient id="mfrim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc083"/><stop offset=".2" stop-color="#ff6f61"/><stop offset=".42" stop-color="#e0409f"/><stop offset=".62" stop-color="#7a3dff"/><stop offset=".82" stop-color="#2f7bff"/><stop offset="1" stop-color="#63e6ff"/></linearGradient>
+<radialGradient id="mfuw" cx=".14" cy=".55" r=".62"><stop offset="0" stop-color="#ffa064" stop-opacity=".98"/><stop offset=".4" stop-color="#e0409f" stop-opacity=".62"/><stop offset="1" stop-color="#7a3dff" stop-opacity="0"/></radialGradient>
+<radialGradient id="mfuc" cx=".96" cy=".5" r=".4"><stop offset="0" stop-color="#5fe3ff" stop-opacity=".8"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+<radialGradient id="mfhead" cx=".62" cy=".4" r=".75"><stop offset="0" stop-color="#141d5c"/><stop offset=".7" stop-color="#090e30"/><stop offset="1" stop-color="#050820"/></radialGradient>
+<linearGradient id="mfrobe" x1=".85" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#4189ff"/><stop offset=".35" stop-color="#2a48ee"/><stop offset=".72" stop-color="#2a1fa6"/><stop offset="1" stop-color="#3d1774"/></linearGradient>
+<linearGradient id="mfrw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a47" stop-opacity=".95"/><stop offset=".5" stop-color="#e0409f" stop-opacity=".5"/><stop offset="1" stop-color="#e0409f" stop-opacity="0"/></linearGradient>
+<linearGradient id="mfrc" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#7fe9ff" stop-opacity=".95"/><stop offset=".6" stop-color="#3fa0ff" stop-opacity=".35"/><stop offset="1" stop-color="#3fa0ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="mfrod" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4f6dff"/><stop offset=".6" stop-color="#a98bff"/><stop offset="1" stop-color="#ffd9b3"/></linearGradient>
+<linearGradient id="mffloat" x1=".35" y1="0" x2=".65" y2="1"><stop offset="0" stop-color="#ffa55c"/><stop offset=".3" stop-color="#ff5f6d"/><stop offset=".5" stop-color="#e0409f"/><stop offset=".72" stop-color="#7a3dff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient>
+<radialGradient id="mfglow"><stop offset="0" stop-color="#ff9a5a" stop-opacity=".8"/><stop offset=".35" stop-color="#e0409f" stop-opacity=".36"/><stop offset="1" stop-color="#7a3dff" stop-opacity="0"/></radialGradient>
+<radialGradient id="mfshade" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0a0f3a" stop-opacity=".38"/></radialGradient>
+<radialGradient id="mfhandL" cx=".3" cy=".35" r=".8"><stop offset="0" stop-color="#ffc39a"/><stop offset=".45" stop-color="#6a63ff"/><stop offset="1" stop-color="#2327a6"/></radialGradient>
+<radialGradient id="mfhand" cx=".7" cy=".3" r=".8"><stop offset="0" stop-color="#8fe2ff"/><stop offset=".5" stop-color="#3566ff"/><stop offset="1" stop-color="#1b2aa8"/></radialGradient>
+<filter id="mfb3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="mfb6" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="mfb12" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="mfgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .9 0 0 0 -.38"/></filter>
+<clipPath id="mfcRobe"><path d="M218 300 C186 322 152 388 152 438 Q152 456 172 458 C222 466 302 466 352 458 Q372 456 372 438 C372 388 338 322 306 300 Z"/></clipPath>
+<clipPath id="mfcHat"><path d="M120 248 Q184 182 258 132 Q268 122 279 133 Q346 183 404 248 A142 27 0 0 0 120 248 Z"/></clipPath>
+<clipPath id="mfcUnder"><ellipse cx="262" cy="248" rx="142" ry="27"/></clipPath>
+<clipPath id="mfcHead"><circle cx="256" cy="280" r="52"/></clipPath>
+<clipPath id="mfcEyeL"><ellipse cx="224.85" cy="291.6" rx="7.2" ry="9.4"/></clipPath>
+<clipPath id="mfcEyeR"><ellipse cx="260.85" cy="291.6" rx="7.2" ry="9.4"/></clipPath>
+</defs>
+
+<circle class="bm-air" cx="96" cy="318" r="130" fill="url(#mfglow)" opacity="0.55"/>
+<g class="bm-body">
+<ellipse cx="224" cy="465" rx="30" ry="13" fill="#141c66"/><ellipse cx="302" cy="465" rx="30" ry="13" fill="#182478"/><path d="M196 462 A30 13 0 0 1 240 454" fill="none" stroke="#ff9a6a" stroke-width="1.8" opacity="0.6" stroke-linecap="round"/><path d="M288 454 A30 13 0 0 1 331 462" fill="none" stroke="#7fe6ff" stroke-width="1.8" opacity=".65" stroke-linecap="round"/>
+<path d="M218 300 C186 322 152 388 152 438 Q152 456 172 458 C222 466 302 466 352 458 Q372 456 372 438 C372 388 338 322 306 300 Z" fill="url(#mfrobe)"/>
+<g clip-path="url(#mfcRobe)">
+<rect x="140" y="290" width="74" height="190" fill="url(#mfrw)" filter="url(#mfb12)" opacity="0.9"/>
+<rect x="326" y="290" width="56" height="190" fill="url(#mfrc)" filter="url(#mfb12)" opacity=".8"/>
+<path d="M218 300 C186 322 152 388 152 438" fill="none" stroke="#ffb07a" stroke-width="3.4" opacity="0.95"/>
+<path d="M372 438 C372 388 338 322 306 300" fill="none" stroke="#a4f1ff" stroke-width="2.8" opacity=".9"/>
+<ellipse cx="262" cy="304" rx="74" ry="36" fill="#070b28" opacity=".72" filter="url(#mfb12)"/>
+<path d="M262 336 C258 372 262 420 268 466" fill="none" stroke="#1a1470" stroke-width="2" opacity=".4"/>
+<circle cx="358" cy="401" r="17" fill="#0b0a3a" opacity=".6" filter="url(#mfb6)"/>
+<rect x="140" y="290" width="244" height="180" filter="url(#mfgrain)" opacity=".12"/>
+</g>
+</g>
+<path class="bm-rod" d="M364 432 C396 272 346 100 240 70 C162 48 104 96 96 178" fill="none" stroke="url(#mfrod)" stroke-width="3.4" stroke-linecap="round"/>
+<g class="bm-hat" transform="rotate(-4 258 262)">
+<ellipse cx="262" cy="248" rx="142" ry="27" fill="#0a0f3c"/>
+<g clip-path="url(#mfcUnder)"><rect x="110" y="215" width="304" height="70" fill="url(#mfuw)" opacity="1"/><rect x="110" y="215" width="304" height="70" fill="url(#mfuc)"/></g>
+<path d="M120 248 A142 27 0 0 0 404 248" fill="none" stroke="url(#mfrim)" stroke-width="7" filter="url(#mfb6)" opacity=".9"/>
+<path d="M120 248 A142 27 0 0 0 404 248" fill="none" stroke="url(#mfrim)" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M146 249 A116 19 0 0 0 378 249" fill="none" stroke="url(#mfrim)" stroke-width="1.2" opacity=".32"/>
+</g>
+<g class="bm-head">
+<circle cx="256" cy="280" r="52" fill="url(#mfhead)"/>
+<g clip-path="url(#mfcHead)">
+<circle cx="256" cy="280" r="51" fill="none" stroke="#ff8f5e" stroke-width="5" opacity="0.55" filter="url(#mfb3)" stroke-dasharray="74 400" stroke-dashoffset="-122"/>
+<circle cx="256" cy="280" r="51" fill="none" stroke="#7fe9ff" stroke-width="4" opacity=".45" filter="url(#mfb3)" stroke-dasharray="54 400" stroke-dashoffset="18"/>
+</g>
+<g class="bm-eyes">
+<ellipse cx="224.85" cy="291.6" rx="13" ry="15" fill="#6fe6ff" opacity=".5" filter="url(#mfb6)"/>
+<ellipse cx="260.85" cy="291.6" rx="13" ry="15" fill="#6fe6ff" opacity=".5" filter="url(#mfb6)"/>
+<g clip-path="url(#mfcEyeL)"><rect class="bm-eye" x="214.85" y="281.6" width="20" height="20" fill="#f2ffff"/></g>
+<g clip-path="url(#mfcEyeR)"><rect class="bm-eye" x="250.85000000000002" y="281.6" width="20" height="20" fill="#f2ffff"/></g>
+</g>
+</g>
+<g class="bm-hat" transform="rotate(-4 258 262)">
+<path d="M120 248 Q184 182 258 132 Q268 122 279 133 Q346 183 404 248 A142 27 0 0 0 120 248 Z" fill="url(#mfhat)"/>
+<g clip-path="url(#mfcHat)">
+<path d="M120 248 Q184 182 258 132" fill="none" stroke="#150f66" stroke-width="60" opacity=".34" filter="url(#mfb12)"/>
+<ellipse cx="150" cy="246" rx="62" ry="22" fill="#ff7f66" opacity="0.4" filter="url(#mfb12)"/>
+<path d="M300 150 Q356 196 400 244" fill="none" stroke="#c4f6ff" stroke-width="10" opacity=".5" filter="url(#mfb6)"/>
+<rect x="200" y="110" width="140" height="52" fill="url(#mftip)"/>
+
+<rect x="110" y="110" width="304" height="140" filter="url(#mfgrain)" opacity=".16"/>
+</g>
+</g>
+<circle class="bm-hand" cx="366" cy="398" r="12" fill="url(#mfhand)"/>
+<g class="bm-float">
+<path class="bm-line" d="M96 178 L96 284" stroke="#d5deff" stroke-width="1.4" opacity=".75"/>
+<circle cx="96" cy="287" r="4.6" fill="none" stroke="#eef2ff" stroke-width="1.6"/>
+<rect x="92.4" y="290.5" width="7.2" height="10" rx="2.4" fill="#fff3e4"/>
+<rect x="93" y="347" width="6" height="9" rx="2.4" fill="#2a4cf2"/>
+<circle cx="96" cy="324" r="40" fill="url(#mffloat)" filter="url(#mfb12)" opacity="0.72"/>
+<circle cx="96" cy="324" r="26" fill="url(#mffloat)"/>
+<path d="M70.2 322 A26 6.5 0 0 0 121.8 322" fill="none" stroke="#fff6ee" stroke-width="2" opacity=".8"/>
+<circle cx="96" cy="324" r="26" fill="url(#mfshade)"/>
+</g>
+</svg>
