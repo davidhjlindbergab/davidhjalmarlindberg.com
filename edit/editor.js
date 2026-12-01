@@ -117,7 +117,7 @@ function rgbToHex(c) {
   return '#' + [m[1], m[2], m[3]].map((v) => Math.round(+v).toString(16).padStart(2, '0')).join('');
 }
 const firstFamily = (ff) => (ff || '').split(',')[0].trim().replace(/^["']|["']$/g, '');
-const NAMES = { nakaya: 'Nakãya', dinos: 'DINOS', dj: 'DJ', aware: 'Aware App', buy: 'Buy', thanks: 'Thank you' };
+const NAMES = { nakaya: 'Nakãya', dinos: 'DINOS', testament: 'TESTAMENT', dj: 'DJ', aware: 'Aware App', buy: 'Buy', thanks: 'Thank you' };
 const pageName = (path) => {
   if (path === 'index.html') return 'Front page';
   if (path === '404.html') return 'Page not found (404)';
