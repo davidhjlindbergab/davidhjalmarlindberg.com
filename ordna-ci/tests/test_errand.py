@@ -716,6 +716,7 @@ class Errands(th.Case):
         self.addCleanup(lambda: setattr(self.errand, "_other_disk", real))
         r = self.look()
         self.assertEqual((r["duplicates"]["groups"], r["files"]), ([], 4))           # not gone into: its copy is not found, and nothing is deleted
+        self.assertEqual((r["elsewhere"], self.errand.look(self.reda, os.path.join(self.stuff, "2023"))["elsewhere"]), (1, 0))   # and the report says so
 
     def test_on_windows_only_a_link_or_a_junction_leads_away_not_every_onedrive_folder(self):
         from types import SimpleNamespace
@@ -731,6 +732,7 @@ class Errands(th.Case):
             self.assertFalse(away(entry(0x420, 0x9000001A)))
             self.assertTrue(away(entry(0x410, 0xA0000003)))                          # a junction or a mounted folder
             self.assertTrue(away(entry(0x410, 0xA000000C)))                          # a symbolic link
+            self.assertTrue(away(entry(0x400, 0xA000001D)))                          # a link made by Linux on Windows
         finally:
             self.errand.os = os
         self.assertEqual(name, os.name)
@@ -789,6 +791,123 @@ class Errands(th.Case):
         app.post("/api/errand/start", {"path": self.stuff})                          # so the next one is not called back before it has set off
         state = self.settle(app)
         self.assertEqual((state["state"], state["report"]["stopped"], state["report"]["files"]), ("done", False, 6))
+
+    # ---------------------------------------------------------------- what the third review found
+    def other_disk(self, src):
+        """From here on, moving this file is a move to another disk: copied, checked, and only then taken away."""
+        import errno
+        from reda import mover
+        rename = mover._rename_new
+
+        def cannot(a, b):
+            if a == src:
+                raise OSError(errno.EXDEV, "another disk")
+            return rename(a, b)
+        mover._rename_new = cannot
+        self.addCleanup(lambda: setattr(mover, "_rename_new", rename))
+
+    def test_a_disk_that_took_the_original_away_and_then_said_it_failed_never_costs_the_file(self):
+        from reda import mover
+        src, dst = self.old, os.path.join(self.root, "elsewhere", "old render.mov")
+        with open(src, "rb") as fh:
+            whole = fh.read()
+        self.other_disk(src)
+        remove = os.remove
+
+        def late(path, *a, **kw):                                                    # a network disk: gone, and then an error
+            remove(path, *a, **kw)
+            if path == src:
+                raise OSError(5, "the answer was lost on the way", src)
+        mover.os.remove = late
+        self.addCleanup(lambda: setattr(os, "remove", remove))
+        mover.move(src, dst)                                                         # the move happened, and says so
+        os.remove = remove
+        self.assertFalse(os.path.exists(src))
+        with open(dst, "rb") as fh:
+            self.assertEqual(fh.read(), whole)                                       # the one copy there is, is whole
+
+    def test_undo_waits_until_the_octopus_has_finished_moving(self):
+        from reda import mover
+        r = self.look()
+        real, said = mover.move, []
+
+        def move(src, dst):
+            if not said:                                                             # Undo is pressed while the first file is on its way
+                try:
+                    self.reda.undo_last()
+                    said.append("undone")
+                except ValueError as exc:
+                    said.append(str(exc))
+            return real(src, dst)
+        mover.move = move
+        self.addCleanup(lambda: setattr(mover, "move", real))
+        out = self.errand.set_aside(self.reda, r, [self.b, self.old])
+        self.assertEqual(out["moved"], 2)
+        self.assertIn("still moving", said[0])
+        self.assertEqual([m["undone"] for m in self.journal()], [0, 0])              # nothing was marked as put back that was not
+        self.assertEqual(self.reda.busy_batches, set())
+        self.assertEqual(self.reda.undo_batch(out["batch"]), {"restored": 2, "missing": 0})      # and afterwards Undo puts every one back
+        self.assertTrue(os.path.isfile(self.b) and os.path.isfile(self.old))
+        r = self.look()
+        mover.move = real
+        out = self.errand.to_trash(self.reda, r, [self.b])                           # the same for a delete
+        self.assertEqual((out["moved"], self.reda.busy_batches), (1, set()))
+        self.assertEqual(self.reda.undo_last()["restored"], 1)
+
+    def test_whatever_stops_a_move_a_file_that_stayed_leaves_no_line_and_no_batch(self):
+        from reda import mover
+        r = self.look()
+        self.errand.set_aside(self.reda, r, [self.old])
+        self.reda.undo_last()                                                        # so there is something to redo
+        r = self.look()
+        batches = self.reda.db.one("SELECT COUNT(*) AS n FROM batches")["n"]
+        real = mover.move
+
+        def move(src, dst):
+            raise RuntimeError("something nobody expected")
+        mover.move = move
+        self.addCleanup(lambda: setattr(mover, "move", real))
+        with self.assertRaises(RuntimeError):
+            self.errand.set_aside(self.reda, r, [self.b])
+        self.assertTrue(os.path.isfile(self.b))
+        self.assertEqual(len(self.journal()), 1)                                     # only the earlier one
+        self.assertEqual(self.reda.db.one("SELECT COUNT(*) AS n FROM batches")["n"], batches)
+        self.assertEqual((self.reda.undo_redo_state()["redo"]["count"], self.reda.busy_batches), (1, set()))
+        mover.move = real
+        made = os.makedirs
+
+        def full(path, *a, **kw):                                                    # and when the Set aside folder cannot even be made
+            if "Set aside" in path and not os.path.isdir(path):
+                raise OSError(28, "No space left on device", path)
+            return made(path, *a, **kw)
+        import shutil
+        shutil.rmtree(os.path.join(self.reda.cfg.library, "Set aside"))
+        self.errand.os.makedirs = full
+        self.addCleanup(lambda: setattr(os, "makedirs", made))
+        with self.assertRaises(ValueError) as said:
+            self.errand.set_aside(self.reda, r, [self.b])
+        os.makedirs = made
+        self.assertIn("could not be made", str(said.exception))
+        self.assertEqual(self.reda.db.one("SELECT COUNT(*) AS n FROM batches")["n"], batches)
+        self.assertEqual(self.reda.undo_redo_state()["redo"]["count"], 1)
+
+    def test_the_history_says_how_many_moved_not_how_many_were_asked_for(self):
+        from reda import mover
+        r = self.look()
+        real = mover.move
+
+        def move(src, dst):
+            if src == self.old:
+                raise PermissionError(13, "in use", src)
+            return real(src, dst)
+        mover.move = move
+        self.addCleanup(lambda: setattr(mover, "move", real))
+        out = self.errand.set_aside(self.reda, r, [self.b, self.old, self.dmg])
+        self.assertEqual((out["moved"], out["left"]), (2, 1))
+        batch = self.reda.db.one("SELECT label, count FROM batches WHERE id=?", (out["batch"],))
+        self.assertEqual((batch["label"], batch["count"]), ("Set aside 2 files", 2))
+        self.assertEqual(self.reda.undo_redo_state()["undo"]["label"], "Set aside 2 files")
+        self.assertEqual([i["name"] for i in r["forgotten"]["items"]], ["old render.mov"])       # the one that stayed is still on the list
 
 
 if __name__ == "__main__":
