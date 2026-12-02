@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/ordna-icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="images/ordna-touch-180.png">
-<link rel="stylesheet" href="page.css?v=2.0.1">
+<link rel="stylesheet" href="page.css?v=2.1.0">
 <script>document.documentElement.className = 'js';</script>
 <script src="store.js"></script>
 <script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&k=nk_bfd13a9eb7b3f036e5a5e0" defer></script>
@@ -45,12 +45,17 @@
       <div>
         <span class="chip"><i></i>The AI file organiser for Mac and Windows</span>
         <h1>Your digital world. <span class="hue">Intelligently clean.</span></h1>
-        <p class="lead">Ordna is the smart assistant that reads every new file, understands where it belongs and puts it there. No rules. No dragging. No mess. You stop tidying and start finding.</p>
+        <p class="lead">Ordna is the intelligent assistant that reads every new file, understands where it belongs and puts it there. No rules. No dragging. No mess. You get your hours back, and your computer finally stays clean.</p>
         <div class="ctas">
           <a class="btn solid" data-or-try href="mailto:me@davidhjalmarlindberg.com?subject=Ordna%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Ordna%20is%20on%20sale.">Tell me when it's on sale</a>
-          <a class="btn" href="#how">See how smart it is</a>
+          <a class="btn" href="#why">See what the mess costs you</a>
         </div>
         <p class="fine" data-or-live="Free for 14 days. Then €7 a month, €49 a year, or €89 once. For Mac (macOS 12 or later) and Windows 10 and 11.">€7 a month, €49 a year, or €89 once. On sale soon. For Mac (macOS 12 or later) and Windows 10 and 11.</p>
+        <ul class="trust">
+          <li>No rules to write</li>
+          <li>Every move undone in one press</li>
+          <li>Private by design</li>
+        </ul>
       </div>
       <div class="desk" id="desk" aria-label="The octopus sorts loose files into three projects">
         <span class="tag">Downloads</span>
@@ -75,12 +80,29 @@
       <div class="head rv">
         <span class="kick">Why it matters</span>
         <h2>Mess is the most expensive thing on your computer.</h2>
-        <p class="lead">The file you can't find. The download you saved twice. The desktop you stopped looking at. It costs you time every single day, and Ordna ends it.</p>
+        <p class="lead">The file you can't find. The download you saved twice. The desktop you stopped looking at. It costs you time, and time is money. Ordna stops the leak.</p>
       </div>
-      <div class="nums">
-        <div class="num rv"><b>11+<small>hours</small></b><p><strong>Lost every week.</strong> That is how long the average employee spends looking for files, in Dropbox's survey of more than 2,000 workers. <a href="https://aimagazine.com/news/is-digital-clutter-costing-your-business" rel="noopener">Source</a></p></div>
-        <div class="num rv" style="--d:.1s"><b>0<small>rules</small></b><p><strong>Nothing to set up.</strong> Ordna works out where things go from the folders you already have. You write no rules and drag no files.</p></div>
-        <div class="num rv" style="--d:.2s"><b>1<small>press</small></b><p><strong>To take anything back.</strong> Every move comes with its reason and an Undo, so you stay in charge.</p></div>
+      <div class="grid">
+        <div class="num rv">
+          <b>11+<small>hours</small></b>
+          <p><strong>Lost every week, by the average employee, just looking for files.</strong> That is what Dropbox found when it asked more than 2,000 workers. <a href="https://aimagazine.com/news/is-digital-clutter-costing-your-business" rel="noopener">Source</a></p>
+          <p class="turn">Hours you could bill, build with, or spend at home.</p>
+        </div>
+        <form class="calc rv" id="calc" style="--d:.1s" onsubmit="return false">
+          <h3>What does the mess cost you?</h3>
+          <label for="c-people">Who is counting<b data-c="people">Just me</b></label>
+          <input id="c-people" name="people" type="range" min="1" max="50" step="1" value="1">
+          <label for="c-hours">Hours lost to files each week<b data-c="hours">3 h a week</b></label>
+          <input id="c-hours" name="hours" type="range" min="0.5" max="15" step="0.5" value="3">
+          <label for="c-rate">What an hour of work is worth<b data-c="rate">€60</b></label>
+          <input id="c-rate" name="rate" type="range" min="10" max="300" step="5" value="60">
+          <div class="sum" aria-live="polite">
+            <p class="big"><span class="hue" data-c="money">€8,280</span><small>a year</small></p>
+            <p class="then"><strong data-c="time">138 hours</strong> a year. That is <strong data-c="weeks">3.5 working weeks</strong>, gone.</p>
+            <p class="pay" data-c="pay">Ordna costs €49 a year. It has paid for itself when it saves you <strong>49 minutes</strong>. In a whole year.</p>
+          </div>
+          <p class="fine">Your own numbers, counted over 46 working weeks. How much Ordna gives back depends on how you work.</p>
+        </form>
       </div>
     </div>
   </section>
@@ -90,20 +112,20 @@
       <div class="head rv">
         <span class="kick">How it works</span>
         <h2>Intelligence in <span class="hue">every move.</span></h2>
-        <p class="lead">Ordna thinks about each file the way you would, only faster, and all day long.</p>
+        <p class="lead">Ordna thinks about each file the way you would. Only faster, all day long, and without ever getting bored.</p>
       </div>
       <div class="feats">
         <div class="feat t1 rv">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h9l4 4v10H4z"/><path d="M13 5v4h4"/><path d="M8 13h6M8 16h4"/></svg></span>
           <h3>It understands your files.</h3>
-          <p>The name, what is inside, where it came from: Ordna reads the evidence and knows which project a file belongs to.</p>
+          <p>The name, what is inside, where it came from, what you are working on. Ordna weighs the evidence and knows which project a file belongs to.</p>
           <div class="gap"></div>
           <figure><img src="images/home-800.webp" srcset="images/home-800.webp 800w, images/home-1600.webp 1600w" sizes="(max-width: 980px) 92vw, 760px" width="800" height="500" loading="lazy" alt="Ordna's Home: it knows where 12 loose files belong, and shows today's count of files filed."></figure>
         </div>
         <div class="feat t2 rv" style="--d:.08s">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v9H4z"/><path d="M9 14l2 2 4-4"/></svg></span>
           <h3>It learns how you work.</h3>
-          <p>Show it a project folder you already have. Ordna learns your structure and follows it.</p>
+          <p>Show it a folder you already have. Ordna learns your structure, follows it, and gets smarter with every answer you give.</p>
         </div>
         <div class="feat t3 rv" style="--d:.16s">
           <span class="tag-ai">AI</span>
@@ -114,7 +136,7 @@
         <div class="feat t4 rv">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14v9H10l-5 4z"/><path d="M9 10h6"/></svg></span>
           <h3>Just ask.</h3>
-          <p>“Where is the contract from March?” Ask the octopus in plain words and it finds it.</p>
+          <p>“Where is the contract from March?” Ask in plain words. The octopus finds it.</p>
           <div class="gap"></div>
           <figure><img src="images/talk-800.webp" srcset="images/talk-800.webp 800w, images/talk-1600.webp 1600w" sizes="(max-width: 680px) 92vw, 560px" width="800" height="500" loading="lazy" alt="Asking the octopus a question in Ordna, with its answer and the files it found."></figure>
         </div>
@@ -139,6 +161,25 @@
     </div>
   </section>
 
+  <section id="shared" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="kick">For one, or for everyone</span>
+        <h2>Smart alone. <span class="hue">Smarter together.</span></h2>
+      </div>
+      <div class="duo">
+        <div class="feat rv">
+          <h3>For you.</h3>
+          <p>Freelancer, founder, student, family. Downloads and Desktop empty themselves into the right projects while you do the work that pays.</p>
+        </div>
+        <div class="feat rv" style="--d:.1s">
+          <h3>For your team.</h3>
+          <p>Everyone's files land in the same structure, so nobody has to ask where things are. In shared folders Ordna asks before it files, and never renames or rearranges what your colleagues rely on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="safe" id="safe">
     <div class="wrap">
       <div class="head rv">
@@ -156,7 +197,7 @@
 
   <section id="get">
     <div class="wrap">
-      <div class="head mid rv"><span class="kick">The price</span><h2 data-or-live="Fourteen days free. Then pick your plan.">On sale soon.</h2><p class="lead">Each plan is the whole of Ordna, on two computers of your own.</p></div>
+      <div class="head mid rv"><span class="kick">The price</span><h2 data-or-live="Fourteen days free. Then pick your plan.">On sale soon.</h2><p class="lead">Each plan is the whole of Ordna, on two computers of your own. At €50 an hour, one saved hour pays for the year.</p></div>
       <div class="plans">
         <div class="plan rv">
           <p class="what">By the month</p>
@@ -192,7 +233,7 @@
         <details><summary>Is my data sent anywhere?</summary><p>Not unless you switch the AI on. Then your question goes, with the names, folders, sizes and dates of the files it looks up. If you also let the AI look, small previews of pictures and clips go too. What is inside your documents is never sent. <a href="/privacy/">Privacy, in full</a>.</p></details>
         <details><summary>What if it gets one wrong?</summary><p>Press Undo, or “Put back” on the file. A move you take back teaches Ordna not to do it again.</p></details>
         <details><summary>Will it rearrange my project folders?</summary><p>No. In folders of your own, Ordna only adds new files where files like them already are. It never renames or moves what is there.</p></details>
-        <details id="shared"><summary>Does it work with Dropbox, Google Drive and iCloud?</summary><p>Yes, and with OneDrive, Box, network drives and external drives. Ordna asks before a file goes into a folder other people can see.</p></details>
+        <details><summary>Does it work with Dropbox, Google Drive and iCloud?</summary><p>Yes, and with OneDrive, Box, network drives and external drives. Ordna asks before a file goes into a folder other people can see.</p></details>
         <details><summary>Mac or Windows: is it the same Ordna?</summary><p>Yes, and one licence covers both. It needs macOS 12 or later, or Windows 10 or 11, 64-bit. Two things are on the Mac only for now: the octopus's card at the edge of the screen (Windows shows notifications) and reading the text in pictures. The Windows version is new and not yet signed with a Windows certificate, so the first time, Windows asks before it starts the installer: choose More info, then Run anyway.</p></details>
         <details><summary>How is it different from Hazel, Sparkle or an AI assistant?</summary><p>Hazel files by rules you write. Sparkle reads your files with AI models online. An assistant sorts a folder when you ask. Ordna needs no rules, reads on your own computer, and files each thing as it arrives. <a href="compare/">Side by side</a>.</p></details>
         <details data-or-only hidden><summary>Can I try it first?</summary><p>Yes. Every part of Ordna works for 14 days. After that it stops filing until you buy; nothing it filed is touched.</p></details>
@@ -204,7 +245,7 @@
     <div class="wrap">
       <div class="card rv">
         <h2>Get your computer <span class="hue">back.</span></h2>
-        <p class="lead" data-or-live="Fourteen days free. Everything works. Your files stay where you can find them.">On sale soon. Your files stay where you can find them.</p>
+        <p class="lead" data-or-live="Fourteen days free. Everything works. Your hours are waiting.">On sale soon. Your hours are waiting.</p>
         <div class="ctas"><a class="btn solid" data-or-try href="mailto:me@davidhjalmarlindberg.com?subject=Ordna%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Ordna%20is%20on%20sale.">Tell me when it's on sale</a></div>
       </div>
     </div>
@@ -225,7 +266,37 @@
 </footer>
 <script src="octo.js?v=0.9.9"></script>
 <script src="ordna.js?v=1.0.0"></script>
-<script src="pixel.js?v=1.0.0" defer></script>
+<script src="pixel.js?v=1.0.1" defer></script>
+<script>
+/* What the mess costs: the visitor's own numbers. People x hours a week x 46 working weeks x what an hour is worth,
+   beside what Ordna costs for the same people for a year (the yearly price from store.js). */
+(function () {
+  var c = document.getElementById('calc'); if (!c) return;
+  var P = c.elements.people, H = c.elements.hours, R = c.elements.rate, price = 49;
+  try { var m = String(window.ORDNA_STORE.yearly.price).replace(',', '.').match(/[0-9.]+/); if (m && parseFloat(m[0]) > 0) price = parseFloat(m[0]); } catch (e) {}
+  function num(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function one(n) { return (Math.round(n * 10) / 10).toString(); }
+  function put(k, t) { var el = c.querySelector('[data-c="' + k + '"]'); if (el) el.textContent = t; }
+  function fill(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
+  function run() {
+    var p = +P.value, h = +H.value, r = +R.value, hours = p * h * 46, mins = Math.ceil(price / r * 60);
+    put('people', p === 1 ? 'Just me' : 'A team of ' + p);
+    put('hours', one(h) + ' h a week' + (p > 1 ? ', each' : ''));
+    put('rate', '\u20ac' + r);
+    put('money', '\u20ac' + num(hours * r));
+    put('time', num(hours) + ' hours');
+    put('weeks', hours < 40 ? one(hours / 8) + ' working days' : (hours / 40 < 10 ? one(hours / 40) : num(hours / 40)) + ' working weeks');
+    var back = mins >= 120 ? one(mins / 60) + ' hours' : mins + ' minutes', el = c.querySelector('[data-c="pay"]');
+    el.textContent = '';
+    el.appendChild(document.createTextNode(p === 1 ? 'Ordna costs \u20ac' + num(price) + ' a year. It has paid for itself when it saves you ' : 'Ordna for ' + p + ' people costs \u20ac' + num(price * p) + ' a year. It has paid for itself when each of you gets back '));
+    var b = document.createElement('strong'); b.textContent = back; el.appendChild(b);
+    el.appendChild(document.createTextNode('. In a whole year.'));
+    fill(P); fill(H); fill(R);
+  }
+  [P, H, R].forEach(function (el) { el.addEventListener('input', run); });
+  run();
+})();
+</script>
 <script>
 (function () {
   var all = document.querySelectorAll('.rv');

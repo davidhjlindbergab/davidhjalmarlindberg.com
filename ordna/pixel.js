@@ -41,13 +41,14 @@
   window.ordnaPixel = track;   // (the download page: StartTrial; the thank-you page: Purchase)
 
   // ------------------------------------------------------------------------------------------------ the banner, in Ordna's look
-  var css = '.orc{position:fixed;z-index:2147483000;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:470px;padding:20px 22px;border-radius:16px;background:#1b172e;border:1px solid #2d2849;box-shadow:0 24px 60px rgba(0,0,0,.6);color:#aaa3c6;font:400 14px/1.5 "Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}'
-    + '.orc p{margin:0;text-wrap:pretty}.orc strong{color:#f2effb;font-weight:700}.orc a{color:#f2effb;text-underline-offset:3px}'
+  var css = '.orc{position:fixed;z-index:2147483000;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:470px;padding:20px 22px;border-radius:16px;background:#110d20;border:1px solid #2a2342;box-shadow:0 24px 60px rgba(0,0,0,.6);color:#bbb3da;font:400 14px/1.5 "Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}'
+    + '.orc p{margin:0;text-wrap:pretty}.orc strong{color:#f8f5ff;font-weight:700}.orc a{color:#f8f5ff;text-underline-offset:3px}'
+    + '@media (min-width:900px){.orc{left:auto;width:470px}}'
     + '.orc__btns{display:flex;gap:10px;margin-top:16px}'
-    + '.orc button{flex:1 1 0;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #2d2849;background:transparent;color:#f2effb;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:filter .2s ease,border-color .2s ease}'
+    + '.orc button{flex:1 1 0;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #2a2342;background:transparent;color:#f8f5ff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:filter .2s ease,border-color .2s ease}'
     + '.orc button[data-v="yes"]{background:#a892ff;border-color:#a892ff;color:#140e2c}'
     + '.orc button:hover{border-color:#a892ff;filter:brightness(1.08)}.orc button:focus-visible,.orc a:focus-visible{outline:2.5px solid #a892ff;outline-offset:3px}'
-    + '[data-or-cookies]{background:none;border:0;padding:0;margin:0;color:#aaa3c6;font:inherit;cursor:pointer}[data-or-cookies]:hover{color:#f2effb}'
+    + '[data-or-cookies]{background:none;border:0;padding:0;margin:0;color:#bbb3da;font:inherit;cursor:pointer}[data-or-cookies]:hover{color:#f8f5ff}'
     + '@media (prefers-reduced-motion:reduce){.orc button{transition:none}}';
   function style() {
     if (document.getElementById('orc-css')) return;

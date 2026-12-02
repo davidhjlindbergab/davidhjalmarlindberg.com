@@ -18,7 +18,7 @@
   --press: linear-gradient(100deg, #c3b3ff 0%, #ff9ed6 100%);
   --f: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --g: max(22px, 4.5vw);
-  --dg-ink: var(--ink); --dg-on-ink: var(--violet-ink); --dg-hover: var(--violet); --dg-mist: var(--soft); --dg-dim: var(--faint); --dg-line: #2d2849; --dg-focus: var(--violet);
+  --dg-ink: var(--ink); --dg-on-ink: var(--violet-ink); --dg-hover: var(--violet); --dg-mist: var(--soft); --dg-dim: var(--faint); --dg-line: #2a2342; --dg-focus: var(--violet);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -132,16 +132,45 @@ h2 { font-size: clamp(36px, 4.9vw, 68px); font-weight: 800; letter-spacing: -.04
 .head .lead { margin-top: 20px; }
 .head.mid { margin-left: auto; margin-right: auto; text-align: center; } .head.mid .lead { margin-left: auto; margin-right: auto; }
 
-/* what mess costs */
+/* what mess costs: the survey's number, and a calculator of the visitor's own */
 .cost { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(168, 146, 255, .07), transparent 60%); }
-.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
-.num b { display: block; font-size: clamp(60px, 8.6vw, 128px); font-weight: 800; letter-spacing: -.06em; line-height: .9; background: var(--aurora); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
-.num b small { font-size: .34em; letter-spacing: -.02em; margin-left: .12em; }
-.num p { color: var(--soft); font-size: 17px; margin-top: 14px; max-width: 26em; }
+.cost .grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
+.num b { display: block; font-size: clamp(72px, 10vw, 150px); font-weight: 800; letter-spacing: -.06em; line-height: .9; background: var(--aurora); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; white-space: nowrap; }
+.num b small { font-size: .3em; letter-spacing: -.02em; margin-left: .12em; }
+.num p { color: var(--soft); font-size: 18px; margin-top: 16px; max-width: 24em; }
 .num p strong { color: var(--ink); font-weight: 700; }
-.num a { color: var(--faint); font-size: 14px; }
-.num a:hover { color: var(--ink); }
-@media (max-width: 820px) { .nums { grid-template-columns: 1fr; gap: 36px; } }
+.num a { color: var(--faint); font-size: 14px; } .num a:hover { color: var(--ink); }
+.num .turn { color: var(--ink); font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
+.calc { border-radius: 34px; padding: clamp(24px, 3vw, 40px); background: linear-gradient(180deg, #1d1538, #130d25) padding-box, var(--aurora) border-box; border: 1.5px solid transparent; box-shadow: 0 40px 120px -50px rgba(255, 134, 204, .65); }
+.calc h3 { font-size: clamp(22px, 2vw, 27px); font-weight: 800; letter-spacing: -.03em; margin-bottom: 6px; }
+.calc label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 20px; color: var(--soft); font-size: 15.5px; font-weight: 600; }
+.calc label b { color: var(--ink); font-weight: 800; font-size: 17px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.calc input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 28px; margin: 4px 0 0; background: none; cursor: pointer; }
+.calc input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #b9a6ff, #ff8fd0) 0 / var(--p, 20%) 100% no-repeat, rgba(255, 255, 255, .13); }
+.calc input[type="range"]::-moz-range-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #b9a6ff, #ff8fd0) 0 / var(--p, 20%) 100% no-repeat, rgba(255, 255, 255, .13); }
+.calc input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .5), 0 0 0 5px rgba(255, 143, 208, .22); }
+.calc input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .5), 0 0 0 5px rgba(255, 143, 208, .22); }
+.calc input[type="range"]:focus-visible { outline: none; }
+.calc input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--violet); }
+.calc input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--violet); }
+.calc .sum { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+.calc .big { font-size: clamp(46px, 5.6vw, 80px); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.calc .big small { font-size: 17px; font-weight: 600; letter-spacing: 0; color: var(--faint); margin-left: 10px; }
+.calc .then { color: var(--soft); font-size: 17px; margin-top: 12px; } .calc .then strong { color: var(--ink); font-weight: 700; }
+.calc .pay { margin-top: 18px; padding: 16px 18px; border-radius: 18px; background: rgba(61, 220, 156, .1); border: 1px solid rgba(61, 220, 156, .32); color: #c4f1dd; font-size: 16px; }
+.calc .pay strong { color: #fff; font-weight: 800; }
+.calc .fine { margin-top: 14px; font-size: 13px; max-width: none; }
+@media (max-width: 900px) { .cost .grid { grid-template-columns: 1fr; } }
+
+/* three small promises under the first buttons */
+.trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; color: var(--soft); font-size: 15px; font-weight: 600; }
+.trust li { position: relative; padding-left: 24px; }
+.trust li::before { content: ""; position: absolute; left: 2px; top: .4em; width: 12px; height: 6px; border-left: 2.5px solid var(--mint); border-bottom: 2.5px solid var(--mint); transform: rotate(-45deg); }
+
+/* for one, or for everyone */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.duo .feat h3 { margin-top: 0; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
 
 /* what it does: five tiles */
 .feats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
