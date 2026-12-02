@@ -261,7 +261,7 @@ def _():
 def _():
     import reda
     from reda import licence
-    assert reda.__version__ == "1.2.0", reda.__version__
+    assert reda.__version__ == "1.3.0", reda.__version__
     from reda import side
     assert side.path() == "", "the Mac helper is not for Windows"          # no card at the edge here yet: notifications say it
     assert licence.TRIAL_DAYS == 14 and len(licence.STORE["benefits"]) == 2 and licence.STORE["organization_id"], licence.STORE
