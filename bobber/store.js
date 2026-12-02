@@ -23,6 +23,8 @@
    A new version: build it (Bobber's workflow makes both files), put the zip and the installer in a new release
    bobber-<version>, and change `download`, `downloadWin` and `version` here. Bobber on people's computers reads this
    file once a day and tells them.
+   1.5.0 (2 Dec 2026): a new look and the fisher reshaped, purchases on click campaigns, names read into a title and
+   tags, Ask Bobber acts in the app, 7 days free (1.4.1 was never released).
    1.3.1 (1 Dec 2026) follows 1.1.0: shops and products with their own numbers, an AI whose every proposal is tried
    at the platform before it is shown, and the fisher as mascot, logo and icon (1.2.x and 1.3.0 were never released).
    1.1.0 (1 Dec 2026) is the first version on sale, for the Mac and for Windows (1.0.0 was built the same day and
@@ -35,7 +37,7 @@ window.BOBBER_STORE = {
   live: true,
   monthly: { price: '€99', checkout: 'https://buy.polar.sh/polar_cl_PU6L7exBxTtHqDNm6uu6qxb2Kbzcc10ABL8zE3ZroMX' },
   yearly: { price: '€990', checkout: 'https://buy.polar.sh/polar_cl_RuyawdgpJnHod8dhNGNbNKBTcKoERh85mjdFv499kyI' },
-  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.4.0/Bobber-1.4.0-mac.zip',
-  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.4.0/Bobber-1.4.0-windows-setup.exe',
-  version: '1.4.0'
+  download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.5.0/Bobber-1.5.0-mac.zip',
+  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.5.0/Bobber-1.5.0-windows-setup.exe',
+  version: '1.5.0'
 };
