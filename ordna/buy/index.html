@@ -44,10 +44,15 @@
   (function () {
     var s = window.ORDNA_STORE || {}, say = document.getElementById('say');
     if (!(s.live && s.monthly && s.monthly.checkout && s.yearly && s.yearly.checkout)) { window.location.replace('../#get'); return; }
-    var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'], extra = '';
+    /* A link from one of Ordna's e-mails carries who it is for (so the checkout is filled in and the purchase is matched to
+       the trial) and sometimes a code. They go on to the checkout, and are taken out of this page's own address at once,
+       before the visit is counted, so that no address reaches the statistics or a pixel. */
+    var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'customer_email', 'reference_id', 'discount_code'], extra = '';
     try {
-      var q = new URLSearchParams(window.location.search);
+      var q = new URLSearchParams(window.location.search), own = false;
       for (var i = 0; i < keep.length; i++) { var v = q.get(keep[i]); if (v) extra += '&' + keep[i] + '=' + encodeURIComponent(v.slice(0, 120)); }
+      ['customer_email', 'reference_id', 'discount_code'].forEach(function (k) { if (q.has(k)) { q.delete(k); own = true; } });
+      if (own && window.history && history.replaceState) { var rest = q.toString(); history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash); }
     } catch (e) { /* the plain links are fine */ }
     ['monthly', 'yearly', 'once'].forEach(function (k) {
       var a = document.getElementById(k);
@@ -61,6 +66,6 @@
   })();
 </script>
 <script src="/stats.js" defer></script>
-<script src="../pixel.js?v=1.0.0" defer></script>
+<script src="../pixel.js?v=1.0.1" defer></script>
 </body>
 </html>
