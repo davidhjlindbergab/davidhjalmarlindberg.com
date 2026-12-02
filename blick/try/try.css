@@ -1,0 +1,118 @@
+/* Blick, "Try it": a still or a clip goes in, and the page shows it before and after the engine's grade. The colors, the
+   type and the pills are blick.css's; this file adds only what this page has that the others do not: the place a
+   picture is dropped, the picture with its line between Before and After, the row under it, and the frame the engine
+   runs in. As everywhere on these pages: what is chosen or in hand is blue, never framed in white; a slider's ball has
+   no ring; and what moves is light. */
+
+.try-intro { padding-bottom: clamp(30px, 4vw, 48px); }
+
+/* where a picture goes in */
+.drop { position: relative; max-width: 980px; margin: 0 auto; padding: clamp(40px, 6.4vw, 76px) clamp(22px, 5vw, 52px) clamp(36px, 5.6vw, 64px); border-radius: 24px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); text-align: center; overflow: hidden; transition: box-shadow .25s; }
+.drop-eye { display: block; width: 88px; height: auto; margin: 0 auto 26px; }
+.drop-say { margin: 0; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; transition: color .25s; }
+.drop .ctas { margin-top: 26px; }
+.drop .fine { margin-top: 22px; text-wrap: balance; }
+.drop-no { max-width: 620px; margin: 18px auto 0; font-size: 15px; line-height: 1.43; color: var(--ink); text-wrap: balance; }
+/* a file held over the page: the words and a bar turn blue */
+.drop::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sky); opacity: 0; transition: opacity .25s; }
+.try.over .drop { box-shadow: inset 0 0 0 1px rgba(120, 199, 255, 0.4); }
+.try.over .drop::after { opacity: 1; }
+.try.over .drop-say { color: var(--sky); }
+html:not(.js) .drop { display: none; }
+.try.over .compare .stage { box-shadow: 0 0 0 1px rgba(120, 199, 255, 0.55); }
+
+/* a pill that is a button, and words that are pressed like a link */
+button.btn { -webkit-appearance: none; appearance: none; margin: 0; }
+button.btn.line { background: none; }
+button.more { appearance: none; margin: 0; padding: 0 0 1px; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: none; font: inherit; letter-spacing: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+.btn:disabled { opacity: .42; }
+.btn.line:disabled:hover { border-color: var(--line-2); }
+button.more:disabled { opacity: .42; }
+button.more:disabled:hover { border-bottom-color: var(--line-2); }
+
+/* where the engine cannot run, or the script is off: what Blick is, in plain words */
+.try-plain { max-width: 980px; margin: 0 auto; padding: clamp(36px, 5.6vw, 64px) clamp(22px, 5vw, 52px); border-radius: 24px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); text-align: center; }
+.try-plain .fine { max-width: 560px; margin: 16px auto 0; font-size: 16px; line-height: 1.47; color: var(--ink-2); text-wrap: pretty; }
+
+/* The picture. Two canvases lie on each other, both drawn by the engine from one frame: the frame as it arrived, and
+   over it the graded one, shown from the line to the right. The stage has the picture's own shape and is never taller
+   than the window. */
+.compare .stage { position: relative; width: min(100%, calc(max(280px, 76vh) * var(--ar, 1.7778))); aspect-ratio: var(--ar, 1.7778); margin: 0 auto; border-radius: clamp(8px, 1.1vw, 14px); overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y; cursor: ew-resize; }
+.compare canvas, .compare .hold, .compare .hold > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.compare .after { -webkit-clip-path: inset(0 0 0 var(--at, 50%)); clip-path: inset(0 0 0 var(--at, 50%)); }
+.compare .hold > * { object-fit: contain; }
+.compare .tag { z-index: 1; pointer-events: none; transition: opacity .2s; }
+.compare .tag.end { left: auto; right: 14px; }
+.compare .tag.off { opacity: 0; }
+/* the line between the two, with its grip: drag it, or move it with the arrow keys. The grip is a plain disc. */
+.compare .knob { position: absolute; z-index: 2; top: 0; bottom: 0; left: var(--at, 50%); width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; }
+.compare .knob::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; margin-left: -.5px; background: rgba(238, 243, 246, 0.92); transition: background .2s; }
+.compare .knob i { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--ink); transition: background .2s; }
+.compare .knob svg { display: block; width: 100%; height: 100%; }
+.compare .knob:focus-visible { outline: none; }
+.compare .knob:focus-visible::before, .compare .knob:focus-visible i { background: var(--sky); }
+
+/* While the engine works: the picture as the browser shows it, what the engine is doing, and a light that runs along the
+   top edge. The light is moved by the graphics card alone, so it keeps running while the engine has the page's hands full. */
+.compare .hold, .compare .work { opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), visibility 0s .35s; }
+.compare .work { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 14px; padding: 44px 16px 15px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.78)); font-size: 14px; line-height: 1.3; font-weight: 500; color: var(--ink); pointer-events: none; }
+.compare .work > span { flex: 0 1 auto; min-width: 0; }
+.compare .meter { flex: 1 1 60px; height: 2px; border-radius: 1px; background: rgba(238, 243, 246, 0.2); overflow: hidden; }
+.compare .meter i { display: block; width: 100%; height: 100%; background: var(--sky); transform-origin: 0 50%; transform: scaleX(var(--p, 0.02)); transition: transform .4s var(--ease); }
+.compare .stage::after { content: ""; position: absolute; z-index: 3; left: 0; top: 0; width: 34%; height: 2px; background: linear-gradient(90deg, transparent, var(--sky), transparent); opacity: 0; pointer-events: none; will-change: transform; }
+.compare[data-state="working"] .work { opacity: 1; visibility: visible; transition-delay: 0s; }
+.compare[data-state="working"] .stage::after { opacity: 1; animation: try-run 1.5s linear infinite; }
+/* until the engine has given its two frames there is no line to move and nothing under the picture */
+.compare:not(.has) .hold { opacity: 1; visibility: visible; transition-delay: 0s; }
+.compare:not(.has) .stage { cursor: default; }
+.compare:not(.has) .knob, .compare:not(.has) .tag, .compare:not(.has) canvas, .compare:not(.has) .try-tools, .compare:not(.has) figcaption, .compare:not(.has) .try-more { visibility: hidden; }
+@keyframes try-run { from { transform: translateX(-100%); } to { transform: translateX(295%); } }
+
+/* under the picture: Generate, how much of the look, and the picture to take along */
+.try-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; margin-top: 22px; }
+.amount { display: flex; align-items: center; gap: 12px; height: 44px; font-size: 15px; line-height: 1; color: var(--ink-2); }
+.amount label { color: var(--ink-2); }
+.amount output { min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+.amount input { -webkit-appearance: none; appearance: none; width: clamp(140px, 20vw, 220px); height: 30px; margin: 0; padding: 0; background: none; cursor: pointer; }
+.amount input::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: var(--line-2); }
+.amount input::-moz-range-track { height: 2px; border-radius: 1px; background: var(--line-2); }
+.amount input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin-top: -7px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: none; }
+.amount input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: none; }
+.amount input:focus-visible { outline: none; }
+.amount input:focus-visible::-webkit-slider-runnable-track { background: rgba(120, 199, 255, 0.55); }
+.amount input:focus-visible::-moz-range-track { background: rgba(120, 199, 255, 0.55); }
+.amount input:focus-visible::-webkit-slider-thumb { background: var(--sky); }
+.amount input:focus-visible::-moz-range-thumb { background: var(--sky); }
+.amount input:disabled { opacity: .42; cursor: default; }
+@media (pointer: coarse) { .amount input { height: 44px; } }
+.compare figcaption { margin-top: 20px; }
+.compare .drop-no { margin-top: 18px; }
+.try-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin-top: 18px; font-size: 15px; }
+.try-more button.more { color: var(--ink-2); }
+.try-more button.more:hover { color: var(--ink); }
+
+/* The engine. It runs in a frame that nobody sees or reaches: in a corner of the window, behind the page and under a
+   cover, inert and hidden from assistive technology. It is kept in view and displayed because a browser slows or stops
+   the clock of a frame that is not. */
+.try-engine { position: fixed; z-index: -1; left: 0; top: 0; width: 360px; height: 300px; overflow: hidden; pointer-events: none; contain: strict; }
+.try-engine iframe { display: block; width: 100%; height: 100%; border: 0; }
+.try-engine::after { content: ""; position: absolute; inset: 0; background: var(--bg); }
+
+/* the app, under the picture */
+#app .ctas { margin-top: clamp(26px, 3vw, 34px); }
+
+@media (max-width: 599px) {
+  .drop-eye { width: 72px; margin-bottom: 22px; }
+  .compare .tag.end { right: 9px; }
+  .compare .knob i { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+  .compare .work { padding: 36px 12px 12px; gap: 10px; font-size: 13px; }
+  .try-tools { gap: 12px 16px; }
+  .amount { width: 100%; justify-content: center; }
+  .amount input { width: min(56vw, 220px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .compare[data-state="working"] .stage::after { animation: none; width: 100%; }
+  .compare .hold, .compare .work, .compare .meter i, .compare .tag, .drop, .drop-say { transition: none; }
+}
+@media print { .drop, .try-tools, .try-more, .compare .knob, .compare .work, .try-engine { display: none !important; } }
