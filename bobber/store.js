@@ -12,9 +12,12 @@
    scripts, link previews and crawlers: when a price or a button's words change here, change them there too.
    Switched off, every filled button would be "Tell me when it's on sale" again and the plans' buttons would hide,
    but index.html would still say what it says: turn the store off by putting the earlier index.html back as well.
-     monthly.checkout, yearly.checkout   each plan's checkout link at Polar. Either link lets the buyer switch plan
-                at checkout. Both products give the benefit "Bobber licence key"; the key is what the buyer adds
-                in Bobber under Settings, Subscription, and Bobber's server checks it with Polar.
+     monthly.checkout, yearly.checkout   each plan's checkout link at Polar ("Bobber website, €99 by the month" and
+                "Bobber website, €990 by the year", made 2 Dec 2026), one product each, so the thank-you page knows
+                the plan (&plan=monthly or yearly) and the Meta pixel counts the right amount. Both products give the
+                benefit "Bobber licence key"; the key is what the buyer adds in Bobber under Settings, Subscription,
+                and Bobber's server checks it with Polar. The 49 and 490 euro products and their two links are the
+                earlier price: nobody subscribed to them, and they can be archived.
      download   the signed and notarized app for the Mac (a release asset on GitHub: it is larger than GitHub Pages takes)
      downloadWin  the installer for Windows 10 and 11, 64-bit (the same release). /bobber/download/ offers the file
                 for the visitor's computer, with a link to the other one.
@@ -35,8 +38,8 @@
    dollars. The year is ten months' price. */
 window.BOBBER_STORE = {
   live: true,
-  monthly: { price: '€99', checkout: 'https://buy.polar.sh/polar_cl_PU6L7exBxTtHqDNm6uu6qxb2Kbzcc10ABL8zE3ZroMX' },
-  yearly: { price: '€990', checkout: 'https://buy.polar.sh/polar_cl_RuyawdgpJnHod8dhNGNbNKBTcKoERh85mjdFv499kyI' },
+  monthly: { price: '€99', checkout: 'https://buy.polar.sh/polar_cl_KV86ppn9iaBUrsTOF6DbUn4Fqwmk5Fa20u9rn0QZnkL' },
+  yearly: { price: '€990', checkout: 'https://buy.polar.sh/polar_cl_bpTc5Fg6XT8ycQDFk7Dwk19sq19GTh07Ex6Qk1QOCH0' },
   download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.5.0/Bobber-1.5.0-mac.zip',
   downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.5.0/Bobber-1.5.0-windows-setup.exe',
   version: '1.5.0'
