@@ -1,9 +1,9 @@
 {
-  "version": "3.4.2",
-  "date": "2026-11-21",
+  "version": "3.14.0",
+  "date": "2026-11-30",
   "notes": [
-    "Blick is on sale: free for 7 days, then by the month or by the year.",
-    "A timeline comes in from DaVinci Resolve, Premiere Pro, Final Cut Pro or CapCut, and the finished clips go back.",
-    "Generate writes the grade for the clip in front of it; every further press gives a clearly different look."
+    "Chord: the colors of your clips become voices. Move a voice and that color moves, with its shading, in every clip.",
+    "Iris: press a color in the picture and pull. It goes where you pull, and its family with it.",
+    "Gaze leads the eye to the hero of a clip, and Film, Local, Arc, HDR out and the Blick node for Resolve are in."
   ]
 }
