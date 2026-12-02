@@ -21,7 +21,7 @@
 <link rel="icon" href="images/bobber-icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="images/bobber-touch-180.png">
 <script>document.documentElement.className = 'js';</script>
-<link rel="stylesheet" href="bobber.css?v=1.4.0">
+<link rel="stylesheet" href="bobber.css?v=1.4.2">
 <script src="store.js?v=1.4.0"></script>
 <script src="/stats.js" defer></script>
 <!-- Napp (Bobber): who tries Bobber, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
@@ -60,7 +60,7 @@
   <!-- The opening: the fisher, live (fisher.js), drawn in the browser. The light comes up, he looks at you and casts;
        after that he gets bites and, every third time, lands a catch. Where he cannot be drawn, a still picture shows. -->
   <div class="open" id="opening">
-    <canvas id="fisher-stage" role="img" data-start="arrive" data-seen="0.3" data-self="mix" aria-label="Bobber's fisher: a small iridescent figure in a bell-shaped hat, fishing on a mirror floor. He casts his line, looks towards the pointer, and now and then lands a catch."></canvas>
+    <canvas id="fisher-stage" role="img" data-start="arrive" data-seen="0.3" data-self="mix" aria-label="Bobber's fisher: a small iridescent figure in a bell-shaped hat, fishing on a mirror floor. He casts his line and now and then lands a catch."></canvas>
     <img class="still" src="images/fisher-poster.jpg" alt="" width="1600" height="1000">
     <div class="wrap">
       <div class="copy">
@@ -74,7 +74,6 @@
         <p class="fine">Free for 14 days, no card. Then <span data-bo-price="monthly">€49</span> a month, or <span data-bo-price="yearly">€490</span> a year.</p>
       </div>
     </div>
-    <p class="fisher-note" aria-hidden="true"><span class="fine-ptr">Move the pointer and he looks. Press him for a bite.</span><span class="touch-ptr">Tap him for a bite.</span></p>
   </div>
 
   <!-- Bobber beside the platforms' own ads managers. Every line is something the app does today; keep it that way. -->
