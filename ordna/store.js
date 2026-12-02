@@ -38,12 +38,15 @@
    clips that open on black are shown by a later frame; a new project's kind is guessed from its name. */
 /* 1.1.1 (1 Dec 2026): a welcome card once, quiet (an hour, until tomorrow, until woken), the projects in the card. */
 /* 1.2.0 (1 Dec 2026): the octopus reads by itself first and asks the AI only what it cannot; the AI suggests where hard files belong, and with "Let the AI look" it sees small previews of pictures and clips. */
+/* 1.3.0 (2 Dec 2026): send the octopus out. An errand through any folder (Documents, a drive, the whole home folder),
+   reading only, for extra copies and big forgotten files, with a folder it can keep an eye on; Rescue takes any folder;
+   the card's project list can be typed in. */
 window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
   once: { price: '€89', checkout: 'https://buy.polar.sh/polar_cl_3sRiotWFNAT4rKpQeKylYvUgmASGkmZK99PSl3lhZdG' },
-  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.2.0-mac.zip',
-  downloadWin: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.2.0-windows-setup.exe',
-  version: '1.2.0'
+  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.3.0-mac.zip',
+  downloadWin: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.3.0-windows-setup.exe',
+  version: '1.3.0'
 };

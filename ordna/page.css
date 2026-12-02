@@ -186,6 +186,10 @@ h2 { font-size: clamp(36px, 4.9vw, 68px); font-weight: 800; letter-spacing: -.04
 .t1 { grid-column: span 4; grid-row: span 2; }
 .t2, .t3 { grid-column: span 2; }
 .t4, .t5 { grid-column: span 3; }
+.t6 { grid-column: span 6; flex-direction: row; align-items: center; gap: clamp(20px, 3vw, 44px); padding-right: 0; padding-bottom: 0; }
+.t6 > div { flex: 1 1 0; min-width: 0; padding-bottom: clamp(24px, 2.6vw, 36px); }
+.t6 figure { flex: 1.25 1 0; min-width: 0; align-self: flex-end; margin: clamp(24px, 2.6vw, 36px) 0 0; }
+@media (max-width: 860px) { .t6 { flex-direction: column; align-items: stretch; } .t6 > div { padding: 0 clamp(24px, 2.6vw, 36px) 0 0; } .t6 figure { margin-top: 26px; } }
 .t3 { background: radial-gradient(120% 90% at 100% 0%, rgba(255, 134, 204, .26), transparent 60%), radial-gradient(100% 80% at 0% 100%, rgba(124, 92, 255, .4), transparent 65%), var(--panel-2); border-color: rgba(255, 134, 204, .4); }
 .t3 .ico { background: var(--press); color: var(--violet-ink); }
 .tag-ai { position: absolute; right: 22px; top: 24px; font-size: 12px; font-weight: 800; letter-spacing: .12em; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid var(--line-2); }
