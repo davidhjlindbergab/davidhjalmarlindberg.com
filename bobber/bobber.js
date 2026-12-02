@@ -18,7 +18,7 @@
   each('[data-bo-price]', function (el) { var p = store[el.getAttribute('data-bo-price')]; if (p && p.price) el.textContent = p.price; });
   if (store.live && store.download && store.monthly && store.monthly.checkout && store.yearly && store.yearly.checkout) {
     each('[data-bo-live]', function (el) { el.textContent = el.getAttribute('data-bo-live'); });
-    each('[data-bo-try]', function (a) { a.textContent = 'Try it free for 14 days'; a.href = 'download/'; });
+    each('[data-bo-try]', function (a) { a.textContent = 'Try it free for 7 days'; a.href = 'download/'; });
     each('[data-bo-buy]', function (a) { var p = store[a.getAttribute('data-bo-buy')]; a.href = p.checkout + '?theme=dark'; a.textContent = a.getAttribute('data-bo-label'); a.setAttribute('data-lk-buy', ''); a.hidden = false; });
     each('[data-bo-only]', function (el) { el.hidden = false; });
   }

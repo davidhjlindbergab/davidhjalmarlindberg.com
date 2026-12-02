@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bobber · The AI that knows which of your ads pay</title>
-<meta name="description" content="Bobber is an AI ad manager for Mac and Windows. One intelligence over Meta, TikTok, Google and YouTube: it counts your real sales, gives every ad a verdict, and tells you each morning what to do, with a button that does it. Free for 14 days.">
+<meta name="description" content="Bobber is an AI ad manager for Mac and Windows. One intelligence over Meta, TikTok, Google and YouTube: it counts your real sales, gives every ad a verdict, and tells you each morning what to do, with a button that does it. Free for 7 days.">
 <!-- Until Bobber is on sale: see store.js for what to change the day it is. -->
 <meta name="theme-color" content="#03050b">
 <link rel="canonical" href="https://davidhjalmarlindberg.com/bobber/">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Bobber">
 <meta property="og:title" content="Bobber · The AI that knows which of your ads pay">
-<meta property="og:description" content="One intelligence over Meta, TikTok, Google and YouTube. It counts your real sales, gives every ad a verdict, and tells you what to do, with a button that does it. Free for 14 days, for Mac and Windows.">
+<meta property="og:description" content="One intelligence over Meta, TikTok, Google and YouTube. It counts your real sales, gives every ad a verdict, and tells you what to do, with a button that does it. Free for 7 days, for Mac and Windows.">
 <meta property="og:url" content="https://davidhjalmarlindberg.com/bobber/">
 <meta property="og:image" content="https://davidhjalmarlindberg.com/bobber/images/bobber-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,21 +21,24 @@
 <link rel="icon" href="images/bobber-icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="images/bobber-touch-180.png">
 <script>document.documentElement.className = 'js';</script>
-<link rel="stylesheet" href="bobber.css?v=1.4.0">
-<script src="store.js?v=1.4.0"></script>
+<link rel="stylesheet" href="bobber.css?v=1.4.2">
+<script src="store.js?v=1.5.0"></script>
+<script src="pixel.js?v=1" defer></script>
 <script src="/stats.js" defer></script>
 <!-- Napp (Bobber): who tries Bobber, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
 <script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&amp;k=nk_11da85e8d38c7ba359cc21" defer></script>
 </head>
-<body>
+<body data-bb-product>
 <!-- the float's colours, drawn once and used by every float on the page -->
 <svg class="defs" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="rg-float" x1=".35" y1="0" x2=".65" y2="1"><stop offset="0" stop-color="#ffa55c"/><stop offset=".3" stop-color="#ff5f6d"/><stop offset=".5" stop-color="#d64fb0"/><stop offset=".72" stop-color="#5567dc"/><stop offset="1" stop-color="#16b4f2"/></linearGradient>
+    <linearGradient id="rg-float" x1=".35" y1="0" x2=".65" y2="1"><stop offset="0" stop-color="#ffd0ad"/><stop offset=".28" stop-color="#ff9fd0"/><stop offset=".52" stop-color="#b99cff"/><stop offset=".76" stop-color="#6fb4ff"/><stop offset="1" stop-color="#5eeeff"/></linearGradient>
     <radialGradient id="rg-shade" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0a0f3a" stop-opacity=".38"/></radialGradient>
-    <radialGradient id="rg-glow"><stop offset="0" stop-color="#ff9a5a" stop-opacity=".85"/><stop offset=".35" stop-color="#d64fb0" stop-opacity=".34"/><stop offset="1" stop-color="#5567dc" stop-opacity="0"/></radialGradient>
-    <linearGradient id="rg-streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a" stop-opacity=".9"/><stop offset=".3" stop-color="#d64fb0" stop-opacity=".5"/><stop offset="1" stop-color="#5567dc" stop-opacity="0"/></linearGradient>
+    <radialGradient id="rg-glow"><stop offset="0" stop-color="#ffc2dc" stop-opacity=".8"/><stop offset=".35" stop-color="#b99cff" stop-opacity=".34"/><stop offset="1" stop-color="#5eeeff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rg-streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc9e2" stop-opacity=".9"/><stop offset=".3" stop-color="#b99cff" stop-opacity=".5"/><stop offset="1" stop-color="#5eeeff" stop-opacity="0"/></linearGradient>
     <linearGradient id="rg-dull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a8b5"/><stop offset=".5" stop-color="#8a8f9d"/><stop offset=".5" stop-color="#666b79"/><stop offset="1" stop-color="#4b505d"/></linearGradient>
+    <linearGradient id="rg-iri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0ad"/><stop offset=".3" stop-color="#ff9fd0"/><stop offset=".55" stop-color="#b99cff"/><stop offset=".8" stop-color="#6fb4ff"/><stop offset="1" stop-color="#5eeeff"/></linearGradient>
+    <linearGradient id="rg-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eeeff" stop-opacity=".55"/><stop offset="1" stop-color="#3b4bd8" stop-opacity=".15"/></linearGradient>
     <filter id="rg-b" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
     <filter id="rg-b2" x="-80%" y="-30%" width="260%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
     <clipPath id="rg-above"><rect x="-200" y="-400" width="400" height="400"/></clipPath>
@@ -51,7 +54,7 @@
     <a class="hop" href="#today">What he does</a>
     <a class="hop" href="#catches">Catches</a>
     <a class="hop" href="#yes">Your yes</a>
-    <a class="hop" href="#get"><span data-bo-price="monthly">€49</span> a month</a>
+    <a class="hop" href="#get"><span data-bo-price="monthly">€99</span> a month</a>
     <a class="go" href="#get">Get Bobber</a>
   </div>
 </header>
@@ -60,7 +63,7 @@
   <!-- The opening: the fisher, live (fisher.js), drawn in the browser. The light comes up, he looks at you and casts;
        after that he gets bites and, every third time, lands a catch. Where he cannot be drawn, a still picture shows. -->
   <div class="open" id="opening">
-    <canvas id="fisher-stage" role="img" data-start="arrive" data-seen="0.3" data-self="mix" aria-label="Bobber's fisher: a small iridescent figure in a bell-shaped hat, fishing on a mirror floor. He casts his line, looks towards the pointer, and now and then lands a catch."></canvas>
+    <canvas id="fisher-stage" role="img" data-start="arrive" data-seen="0.3" data-self="mix" aria-label="Bobber's fisher: a small iridescent figure in a bell-shaped hat, fishing on a mirror floor. He casts his line and now and then lands a catch."></canvas>
     <img class="still" src="images/fisher-poster.jpg" alt="" width="1600" height="1000">
     <div class="wrap">
       <div class="copy">
@@ -68,13 +71,12 @@
         <h1>He knows where they bite.</h1>
         <p class="lead">Bobber is the AI that runs your ads with you. It reads Meta, TikTok, Google and YouTube at once, counts the money that really reached you, and tells you each morning exactly what to do. One click does it.</p>
         <div class="ctas">
-          <a class="btn solid" data-bo-try href="download/">Try it free for 14 days</a>
+          <a class="btn solid" data-bo-try href="download/">Try it free for 7 days</a>
           <a class="btn" href="#why">See what the ads managers miss</a>
         </div>
-        <p class="fine">Free for 14 days, no card. Then <span data-bo-price="monthly">€49</span> a month, or <span data-bo-price="yearly">€490</span> a year.</p>
+        <p class="fine">Free for 7 days, no card. Then <span data-bo-price="monthly">€99</span> a month, or <span data-bo-price="yearly">€990</span> a year.</p>
       </div>
     </div>
-    <p class="fisher-note" aria-hidden="true"><span class="fine-ptr">Move the pointer and he looks. Press him for a bite.</span><span class="touch-ptr">Tap him for a bite.</span></p>
   </div>
 
   <!-- Bobber beside the platforms' own ads managers. Every line is something the app does today; keep it that way. -->
@@ -96,7 +98,7 @@
         <div role="row"><b role="rowheader">Whose side</b><span role="cell">Free, and it earns more the more you spend</span><span role="cell">One price, whatever you spend. It has no reason to tell you to spend more</span></div>
         <div role="row"><b role="rowheader">Your numbers</b><span role="cell">Live with the platform</span><span role="cell">Stay on your own computer</span></div>
       </div>
-      <div class="ctas focus"><a class="btn solid" data-bo-try href="download/">Try it free for 14 days</a></div>
+      <div class="ctas focus"><a class="btn solid" data-bo-try href="download/">Try it free for 7 days</a></div>
     </div>
   </section>
 
@@ -113,7 +115,7 @@
         <li><span><b>Your best ad gets beaten, every week.</b> Three new texts on Meta, written by the AI against your current winner. Five days later you see which sold more.</span></li>
         <li><span><b>The buyers you were about to lose get one more word.</b> The one who stood at the checkout and left, the one whose trial just ran out: Bobber says who, and drafts the message.</span></li>
       </ul>
-      <p class="fine aside">How much more depends on your ads, so no number is promised here. The 14 free days are there so that you see it on your own figures before you pay anything.</p>
+      <p class="fine aside">How much more depends on your ads, so no number is promised here. The 7 free days are there so that you see it on your own figures before you pay anything.</p>
     </div>
   </section>
 
@@ -126,7 +128,7 @@
       <ul class="rows">
         <li class="focus">
           <div class="what">
-            <svg viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 30 L22 64 Q38 70 54 64 L60 30"/><ellipse cx="38" cy="30" rx="22" ry="6"/><path d="M16 30 Q38 2 60 30"/><circle cx="38" cy="28" r="4.5"/><path d="M38 23.5 V8"/></svg>
+            <svg class="sign" viewBox="0 0 76 76" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 30 L22 64 Q38 70 54 64 L60 30" fill="url(#rg-iri)" fill-opacity=".14" stroke="url(#rg-iri)" stroke-width="2.4"/><path d="M16 30 Q38 2 60 30" stroke="url(#rg-iri)" stroke-width="2.2" opacity=".7"/><ellipse cx="38" cy="31" rx="21" ry="5.4" fill="url(#rg-deep)" stroke="url(#rg-iri)" stroke-width="2"/><path d="M38 26 V9" stroke="#dfe8ff" stroke-width="1.2" opacity=".7"/><circle cx="38" cy="28.5" r="5" fill="url(#rg-float)"/><circle cx="36.4" cy="26.9" r="1.6" fill="#fff" opacity=".85"/></svg>
             <h3>The wrong water</h3>
           </div>
           <div>
@@ -136,7 +138,7 @@
         </li>
         <li class="focus">
           <div class="what">
-            <svg viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 6 V40 Q40 62 26 60 Q14 58 17 44 M17 44 l6 4"/><circle cx="40" cy="6" r="2.4"/></svg>
+            <svg class="sign" viewBox="0 0 76 76" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 9 V40 Q40 62 26 60 Q14 58 17 44 M17 44 l6 4" stroke="url(#rg-iri)" stroke-width="3.2"/><circle cx="40" cy="6" r="3.2" stroke="url(#rg-iri)" stroke-width="2.4"/><path d="M38.6 18 V34" stroke="#fff" stroke-width="1.1" opacity=".55"/></svg>
             <h3>The wrong bait</h3>
           </div>
           <div>
@@ -146,7 +148,7 @@
         </li>
         <li class="focus">
           <div class="what">
-            <svg viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 70 l3 -16 M46 70 l-3 -16 M19 54 h30"/><path d="M25 54 C23 40 27 30 34 30 C41 30 45 40 43 54"/><circle cx="34" cy="21" r="7"/><path d="M26 19 Q34 9 42 19 M22 19.5 h14"/><path d="M40 42 L68 26 M68 26 V58"/><path d="M50 8 h6 l-6 7 h6 M60 2 h4 l-4 5 h4" stroke-width="1.5"/></svg>
+            <img class="sign" src="images/fisher-asleep.webp" width="76" height="76" alt="">
             <h3>The wrong fisherman</h3>
           </div>
           <div>
@@ -171,8 +173,8 @@
             <rect x="-13" y="4" width="26" height="46" rx="13" fill="url(#rg-streak)" filter="url(#rg-b2)" opacity=".8"/>
             <circle r="52" fill="url(#rg-glow)" opacity=".55"/>
             <g clip-path="url(#rg-below)" opacity=".5" filter="url(#rg-b2)"><g class="rise"><circle cy="-8" r="20" fill="url(#rg-float)"/></g></g>
-            <g clip-path="url(#rg-above)"><g class="rise"><circle cy="-45" r="3.6" fill="none" stroke="#eef2ff" stroke-width="1.4"/><rect x="-3" y="-41" width="6" height="12" rx="2.4" fill="#fff3e4"/><circle cy="-8" r="20" fill="url(#rg-float)"/><path d="M-19.8 -9.6 A20 5 0 0 0 19.8 -9.6" fill="none" stroke="#fff6ee" stroke-width="1.6" opacity=".8"/><circle cy="-8" r="20" fill="url(#rg-shade)"/></g></g>
-            <ellipse rx="25" ry="3.2" fill="none" stroke="#ffe3d3" stroke-opacity=".7" stroke-width="1.2"/>
+            <g clip-path="url(#rg-above)"><g class="rise"><circle cy="-45" r="3.6" fill="none" stroke="#eef2ff" stroke-width="1.4"/><rect x="-3" y="-41" width="6" height="12" rx="2.4" fill="#f4f6ff"/><circle cy="-8" r="20" fill="url(#rg-float)"/><path d="M-19.8 -9.6 A20 5 0 0 0 19.8 -9.6" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".8"/><circle cy="-8" r="20" fill="url(#rg-shade)"/></g></g>
+            <ellipse rx="25" ry="3.2" fill="none" stroke="#d9e6ff" stroke-opacity=".75" stroke-width="1.2"/>
           </g></svg>
           <h3>Above the surface</h3>
           <p>It pays for itself. Leave it be, or give it more.</p>
@@ -188,14 +190,14 @@
         </li>
         <li>
           <span class="level" aria-hidden="true"></span>
-          <svg viewBox="0 0 320 180" aria-hidden="true"><g transform="translate(58 90) scale(1.7)" fill="none" stroke="#b9c4ee" stroke-opacity=".8" stroke-width="1">
+          <svg viewBox="0 0 320 180" aria-hidden="true"><g transform="translate(58 90) scale(1.7)" fill="none" stroke="url(#rg-iri)" stroke-opacity=".9" stroke-width="1.1">
             <path d="M0 -52 V-45.6"/><circle cy="-42" r="3.6"/><rect x="-3" y="-38" width="6" height="12" rx="2.4"/><circle cy="-5" r="20" stroke-dasharray="3.4 4.6"/>
           </g></svg>
           <h3>Too early to say</h3>
           <p>An ad that has cost little is not judged on luck. It gets its time.</p>
         </li>
       </ul>
-      <figure class="shot focus"><img src="images/app-today.webp" width="2208" height="1376" loading="lazy" decoding="async" alt="Bobber’s Today view: the headline The ads are making money, a result of plus 1,938 euros over 14 days, four figures, and a list headed Do this now with a button on each item."><figcaption>Today, with the sample shop that comes with Bobber. One sentence, then what to do about it.</figcaption></figure>
+      <figure class="shot focus"><img src="images/app-today.webp" width="2208" height="1376" loading="lazy" decoding="async" alt="Bobber’s Today view: the headline The ads are making money, a result of plus 1,938 euros over 7 days, four figures, and a list headed Do this now with a button on each item."><figcaption>Today, with the sample shop that comes with Bobber. One sentence, then what to do about it.</figcaption></figure>
       <ul class="four">
         <li class="focus"><h3>Ask him anything</h3><p>Ask Bobber is an AI that sees the whole account and answers with your own numbers. His suggestions come as cards with a button, he writes new ad texts, and he can look at the picture in an ad.</p></li>
         <li class="focus"><h3>Every ad in one list</h3><p>Campaigns, ad groups and ads from every platform in one place. Pause, start and change budgets there. On Meta also the audience, the words and the picture.</p></li>
@@ -303,20 +305,20 @@
       <div class="plans focus">
         <div class="plan">
           <p class="what">By the month</p>
-          <p class="price"><span data-bo-price="monthly">€49</span><small>a month</small></p>
-          <ul><li>Every update while you subscribe</li><li>The AI is included</li><li>For ad spend up to €10,000 a month</li><li>Cancel whenever you like</li><li data-bo-only>Free to try for 14 days</li></ul>
-          <a class="btn" data-bo-buy="monthly" data-bo-label="Choose the month" data-lk-buy href="https://buy.polar.sh/polar_cl_PU6L7exBxTtHqDNm6uu6qxb2Kbzcc10ABL8zE3ZroMX?theme=dark">Choose the month</a>
+          <p class="price"><span data-bo-price="monthly">€99</span><small>a month</small></p>
+          <ul><li>Every update while you subscribe</li><li>The AI is included</li><li>For ad spend up to €10,000 a month</li><li>Cancel whenever you like</li><li data-bo-only>Free to try for 7 days</li></ul>
+          <a class="btn" data-bo-buy="monthly" data-bo-label="Choose the month" data-lk-buy href="https://buy.polar.sh/polar_cl_KV86ppn9iaBUrsTOF6DbUn4Fqwmk5Fa20u9rn0QZnkL?theme=dark">Choose the month</a>
         </div>
         <div class="plan">
           <p class="what">By the year</p>
-          <p class="price"><span data-bo-price="yearly">€490</span><small>a year</small></p>
-          <ul><li>Two months free against monthly</li><li>Every update while you subscribe</li><li>The AI is included</li><li>For ad spend up to €10,000 a month</li><li data-bo-only>Free to try for 14 days</li></ul>
-          <a class="btn solid" data-bo-buy="yearly" data-bo-label="Choose the year" data-lk-buy href="https://buy.polar.sh/polar_cl_RuyawdgpJnHod8dhNGNbNKBTcKoERh85mjdFv499kyI?theme=dark">Choose the year</a>
+          <p class="price"><span data-bo-price="yearly">€990</span><small>a year</small></p>
+          <ul><li>Two months free against monthly</li><li>Every update while you subscribe</li><li>The AI is included</li><li>For ad spend up to €10,000 a month</li><li data-bo-only>Free to try for 7 days</li></ul>
+          <a class="btn solid" data-bo-buy="yearly" data-bo-label="Choose the year" data-lk-buy href="https://buy.polar.sh/polar_cl_bpTc5Fg6XT8ycQDFk7Dwk19sq19GTh07Ex6Qk1QOCH0?theme=dark">Choose the year</a>
         </div>
       </div>
       <div class="after focus">
-        <div class="ctas"><a class="btn solid" data-bo-try href="download/">Try it free for 14 days</a></div>
-        <p class="fine">Everything works in the 14 days, and no card is asked for. VAT included. For Mac and Windows.</p>
+        <div class="ctas"><a class="btn solid" data-bo-try href="download/">Try it free for 7 days</a></div>
+        <p class="fine">Everything works in the 7 days, and no card is asked for. VAT included. For Mac and Windows.</p>
       </div>
     </div>
   </section>
@@ -334,7 +336,7 @@
         <details><summary>Where is my data kept?</summary><p>On your computer. What Bobber fetches from the platforms stays there, and your customers' details are never written to disk. Bobber's server keeps the connections you make with one click, passes your questions on to the AI, and holds the addresses Catches collects, each deleted after six months without a purchase.</p></details>
         <details><summary>What does it need?</summary><p>A Mac with macOS 12 or later, or a PC with Windows 10 or 11 (64-bit), and a Bobber account, which is one sign-in. Meta and Polar connect with one click. Google Ads, YouTube and TikTok ask for developer keys of your own for now, and Stripe and Shopify for a key that can only read.</p></details>
         <details><summary>What if I spend more than €10,000 a month on ads?</summary><p>Write to me. Bobber does the same work, and I would rather agree a fair price with you than guess one here.</p></details>
-        <details data-bo-only><summary>Can I try it first?</summary><p>Yes. All of Bobber works for 14 days, and no card is asked for. After that it stops until you subscribe, and nothing in your ad accounts is touched.</p></details>
+        <details data-bo-only><summary>Can I try it first?</summary><p>Yes. All of Bobber works for 7 days, and no card is asked for. After that it stops until you subscribe, and nothing in your ad accounts is touched.</p></details>
         <details data-bo-only><summary>How do I cancel?</summary><p>In Polar's customer portal, which your receipt links to. Bobber keeps working until the end of the month or year you have paid for, and you are not charged again.</p></details>
       </div>
     </div>
@@ -344,8 +346,8 @@
     <div class="wrap split">
       <div class="head focus">
         <h2>Stop watching a still bobber.</h2>
-        <p class="lead">The whole of Bobber, AI and all, free for 14 days. No card. Connect your ads tonight and see what he says in the morning.</p>
-        <div class="ctas"><a class="btn solid" data-bo-try href="download/">Try it free for 14 days</a></div>
+        <p class="lead">The whole of Bobber, AI and all, free for 7 days. No card. Connect your ads tonight and see what he says in the morning.</p>
+        <div class="ctas"><a class="btn solid" data-bo-try href="download/">Try it free for 7 days</a></div>
         <p class="fine">For Mac and Windows. I made it for my own ads first.</p>
       </div>
       <div class="shore pic focus"><img src="images/fisher-cheer.jpg" alt="Bobber's fisher, cheering a catch" width="800" height="1000" loading="lazy"></div>
@@ -360,11 +362,12 @@
     <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>
     <a href="terms/">Licence agreement</a>
     <a href="privacy/">Privacy</a>
+    <button type="button" data-bb-cookies hidden>Cookie settings</button>
     <span>© 2026 David HJ Lindberg AB</span>
   </div>
 </footer>
 <script src="mascot.js?v=1.1.0"></script>
-<script src="fisher-gate.js?v=1" data-fisher="fisher.js?v=3" defer></script>
+<script src="fisher-gate.js?v=1" data-fisher="fisher.js?v=4" defer></script>
 <script src="bobber.js?v=1.1.0"></script>
 </body>
 </html>

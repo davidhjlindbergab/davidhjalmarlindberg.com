@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050a1c">
 <!--
-  The trial download. The product page's "Try it free for 14 days" comes here, and so does the line in Bobber that
+  The trial download. The product page's "Try it free for 7 days" comes here, and so does the line in Bobber that
   says a newer version is out. It reads ../store.js. Mac or Windows: what the visitor's computer says, or ?os=mac /
   ?os=windows (the links under it set it). The download starts at once; under it, tips by e-mail are offered
   (/download-gate.js, as on Blick's, Andrum's and Ordna's pages), unless the visitor gave an address before.
@@ -17,8 +17,8 @@
 <link rel="apple-touch-icon" href="../images/bobber-touch-180.png">
 <link rel="stylesheet" href="../bobber.css?v=1.1.0">
 <link rel="stylesheet" href="../pages.css?v=1.1.0">
-<script src="../store.js?v=1.4.0"></script>
-<script src="../mascot.js?v=1.1.0"></script>
+<script src="../store.js?v=1.5.0"></script>
+<script src="../pixel.js?v=1"></script>
 <script src="/download-gate.js"></script>
 <script src="/stats.js" defer></script>
 <!-- Napp (Bobber): who tries Bobber, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
@@ -28,7 +28,7 @@
 <header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a><a class="back" href="../">Back to Bobber</a></div></header>
 <main class="doc"><div class="wrap">
 <div id="ask" hidden>
-  <div class="top"><div><h1 id="ask-title">Download Bobber</h1><p class="lead">Bobber works in full for 14 days, with no card.</p></div><div class="fisher" id="fisher" aria-hidden="true"></div></div>
+  <div class="top"><div><h1 id="ask-title">Download Bobber</h1><p class="lead">Bobber works in full for 7 days, with no card.</p></div><div class="fisher" id="fisher" aria-hidden="true"><img src="../images/fisher-mark.webp" alt="" width="380" height="400"></div></div>
   <div id="ask-form"></div>
   <p class="fine" id="other" hidden><a id="other-link" href="?os=windows"></a></p>
 </div>
@@ -54,7 +54,7 @@
   <div class="ctas"><a class="btn solid" href="mailto:me@davidhjalmarlindberg.com?subject=Bobber%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Bobber%20is%20on%20sale.">Tell me when it's on sale</a><a class="btn" href="../">Back to Bobber</a></div>
 </div>
 </div></main>
-<footer><div class="wrap"><span class="name"><img src="../images/bobber-icon-64.png" alt="" width="26" height="26">Bobber</span><a href="/">Made in Sweden by David Hjalmar Lindberg</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><a href="../terms/">Licence agreement</a><a href="../privacy/">Privacy</a><span>© 2026 David HJ Lindberg AB</span></div></footer>
+<footer><div class="wrap"><span class="name"><img src="../images/bobber-icon-64.png" alt="" width="26" height="26">Bobber</span><a href="/">Made in Sweden by David Hjalmar Lindberg</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><a href="../terms/">Licence agreement</a><a href="../privacy/">Privacy</a><button type="button" data-bb-cookies hidden>Cookie settings</button><span>© 2026 David HJ Lindberg AB</span></div></footer>
 <script>
 (function () {
   /* Mac or Windows: what the visitor's computer says, or ?os=mac / ?os=windows. Windows is offered only when the
@@ -64,6 +64,7 @@
   var win = !!s.downloadWin && (q ? /^win/i.test(q) : /Windows/i.test(navigator.userAgent || ''));
   var to = win ? s.downloadWin : s.download;
   function go() {
+    if (window.bobberPixel) window.bobberPixel('StartTrial', { content_name: 'Bobber', content_category: win ? 'Windows' : 'Mac' });
     document.getElementById('ask').hidden = true;
     document.getElementById('wait').hidden = false;
     location.href = to;
@@ -95,15 +96,6 @@
   var gate = window.DownloadGate, file = decodeURIComponent(to.split('/').pop());
   if (!gate) go();
   else gate.run({ product: 'Bobber', file: file, href: to, after: document.getElementById('tips') }, go);
-})();
-</script>
-<script>
-/* the fisherman, drawn by ../mascot.js as everywhere else; now and then he blinks */
-(function () {
-  var who = document.getElementById("fisher"); if (!who || typeof window.bobberMascot !== "function") return;
-  who.innerHTML = window.bobberMascot({ id: "pg", decor: true });
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  (function blink() { who.classList.add("blink"); setTimeout(function () { who.classList.remove("blink"); }, 130); setTimeout(blink, 2600 + Math.random() * 4200); })();
 })();
 </script>
 </body>
