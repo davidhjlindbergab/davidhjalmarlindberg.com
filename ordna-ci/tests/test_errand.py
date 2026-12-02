@@ -592,6 +592,8 @@ class Errands(th.Case):
             mover.move(src, dst)
         self.assertTrue(os.path.isfile(src))
         self.assertEqual(os.listdir(os.path.dirname(dst)), [])                       # neither the copy nor a half-made one
+        import stat
+        self.assertTrue(os.stat(src).st_mode & stat.S_IWRITE)                        # and the original is as it was: not made read-only on the way
         os.remove = remove
         r = self.look()
         mover.os.remove = in_use
@@ -908,6 +910,45 @@ class Errands(th.Case):
         self.assertEqual((batch["label"], batch["count"]), ("Set aside 2 files", 2))
         self.assertEqual(self.reda.undo_redo_state()["undo"]["label"], "Set aside 2 files")
         self.assertEqual([i["name"] for i in r["forgotten"]["items"]], ["old render.mov"])       # the one that stayed is still on the list
+
+    # ---------------------------------------------------------------- what the run on real Windows found
+    def test_a_read_only_file_moves_to_another_disk_and_is_read_only_there(self):
+        import stat
+        from reda import mover
+        src, dst = self.old, os.path.join(self.root, "elsewhere", "old render.mov")
+        with open(src, "rb") as fh:
+            whole = fh.read()
+        os.chmod(src, stat.S_IREAD)
+        self.addCleanup(lambda: [os.chmod(p, stat.S_IWRITE | stat.S_IREAD) for p in (src, dst) if os.path.exists(p)])
+        self.other_disk(src)
+        mover.move(src, dst)
+        self.assertFalse(os.path.exists(src))
+        self.assertEqual(os.listdir(os.path.dirname(dst)), ["old render.mov"])       # no half-made copy beside it
+        self.assertFalse(os.stat(dst).st_mode & stat.S_IWRITE)                       # read-only there, as it was here
+        with open(dst, "rb") as fh:
+            self.assertEqual(fh.read(), whole)
+
+    def test_a_read_only_file_that_cannot_be_taken_away_stays_as_it_was(self):
+        import stat
+        from reda import mover
+        src, dst = self.old, os.path.join(self.root, "elsewhere", "old render.mov")
+        os.chmod(src, stat.S_IREAD)
+        self.addCleanup(lambda: os.path.exists(src) and os.chmod(src, stat.S_IWRITE | stat.S_IREAD))
+        self.other_disk(src)
+        remove = os.remove
+
+        def in_use(path, *a, **kw):
+            if path == src:
+                raise PermissionError(13, "open in another app", src)
+            return remove(path, *a, **kw)
+        mover.os.remove = in_use
+        self.addCleanup(lambda: setattr(os, "remove", remove))
+        with self.assertRaises(PermissionError):
+            mover.move(src, dst)
+        os.remove = remove
+        self.assertTrue(os.path.isfile(src))
+        self.assertFalse(os.stat(src).st_mode & stat.S_IWRITE)                       # still read-only
+        self.assertEqual(os.listdir(os.path.dirname(dst)), [])                       # and the copy that was made is taken back, read-only or not
 
 
 if __name__ == "__main__":
