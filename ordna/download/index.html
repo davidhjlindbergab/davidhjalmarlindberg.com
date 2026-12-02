@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Download · Ordna</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#120f20">
+<meta name="theme-color" content="#07050e">
 <!--
   The trial download. The product page's "Try it free for 14 days" comes here. It reads ../store.js and offers the file
   for the visitor's computer: Windows when the browser says Windows (or ?os=windows), otherwise the Mac. The other
@@ -19,7 +19,7 @@
 /* Ordna's store pages: the product page's indigo, one column of text */
 :root {
   color-scheme: dark;
-  --bg: #120f20; --card: #1b172e; --line: #2d2849; --ink: #f2effb; --soft: #aaa3c6; --faint: #7d769c;
+  --bg: #07050e; --card: #110d20; --line: #2a2342; --ink: #f8f5ff; --soft: #bbb3da; --faint: #8a83aa;
   --violet: #a892ff; --violet-ink: #140e2c; --marker: #ffcd2e; --marker-deep: #e9a70e;
   --f: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --g: max(22px, 4.5vw);
@@ -50,7 +50,7 @@ ol.steps b { color: var(--ink); }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 30px 0 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 999px; font: 700 17px/1 var(--f); text-decoration: none; white-space: nowrap; border: 1.5px solid var(--line); color: var(--ink); background: transparent; cursor: pointer; }
 .btn:hover { border-color: var(--violet); }
-.btn.solid { background: var(--violet); border-color: var(--violet); color: var(--violet-ink); }
+.btn.solid { background: linear-gradient(100deg, #c3b3ff 0%, #ff9ed6 100%) border-box; border-color: transparent; color: var(--violet-ink); }
 .btn.solid:hover { filter: brightness(1.08); }
 .fine { margin-top: 22px; font-size: 14px; color: var(--faint); }
 .fine a { color: var(--ink); }
@@ -82,7 +82,7 @@ footer a:hover { color: var(--ink); }
   <li><span><b>Follow the setup</b> in the window that opens. While Ordna files, its octopus sits by the clock in the taskbar.</span></li>
 </ol>
 <div id="tips" hidden></div>
-<div class="ctas"><a class="btn solid" data-lk-buy href="../buy/">See the two ways to pay</a><a class="btn" href="../">Back to Ordna</a></div>
+<div class="ctas"><a class="btn solid" data-lk-buy href="../buy/">See the three ways to pay</a><a class="btn" href="../">Back to Ordna</a></div>
 <p class="fine" id="wait-for">For Macs with Apple silicon or Intel, macOS 12 or later. If the download did not start, <a id="again" href="#">start it again</a>.</p><p class="fine" id="other-wait" hidden><a id="other-link-wait" href="?os=windows"></a></p></div>
 <div id="soon"><h1>The download is not up yet.</h1>
 <p class="lead">Ordna is not on sale yet. Leave me a line and I'll write to you the day it is.</p>
