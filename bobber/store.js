@@ -1,9 +1,13 @@
 /* Bobber's store, in one place, after Ordna's. The product page (/bobber/), /bobber/buy/ and /bobber/download/ read
    it, and so does Bobber itself: once a day the app reads the version here, and when the store is on sale and the
    version is newer than its own it says so and points at /bobber/download/.
-   The prices are shown on the page as they stand here: 49 euros a month, or 490 a year, VAT included (set 1 Dec 2026
-   against what comparable ad tools charge; they are David's to change, here and at Polar).
-   The switch below is on: Bobber is on sale. The buttons are "Try it free for 14 days" (to /bobber/download/) and
+   The prices are shown on the page as they stand here: 99 euros a month, or 990 a year, VAT included, after a free
+   week (set 2 Dec 2026; they are David's to change, here and at Polar). Why 99: the tools that do part of what Bobber
+   does ask that or more (Bïrch Pro 99 dollars up to 10,000 of spend, Madgicx 45 to 329 by spend, Ryze 89, Triple
+   Whale from 219), and none of them counts real sales, runs every platform and writes the trial e-mails in one app.
+   The AI costs at most 15 dollars a subscriber a month. The year is ten months' price. Ad spend over 10,000 euros a
+   month is a price agreed by e-mail.
+   The switch below is on: Bobber is on sale. The buttons are "Try it free for 7 days" (to /bobber/download/) and
    each plan has a button to its checkout. The same words are written in index.html itself, for readers without
    scripts, link previews and crawlers: when a price or a button's words change here, change them there too.
    Switched off, every filled button would be "Tell me when it's on sale" again and the plans' buttons would hide,
@@ -29,8 +33,8 @@
    dollars. The year is ten months' price. */
 window.BOBBER_STORE = {
   live: true,
-  monthly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_PU6L7exBxTtHqDNm6uu6qxb2Kbzcc10ABL8zE3ZroMX' },
-  yearly: { price: '€490', checkout: 'https://buy.polar.sh/polar_cl_RuyawdgpJnHod8dhNGNbNKBTcKoERh85mjdFv499kyI' },
+  monthly: { price: '€99', checkout: 'https://buy.polar.sh/polar_cl_PU6L7exBxTtHqDNm6uu6qxb2Kbzcc10ABL8zE3ZroMX' },
+  yearly: { price: '€990', checkout: 'https://buy.polar.sh/polar_cl_RuyawdgpJnHod8dhNGNbNKBTcKoERh85mjdFv499kyI' },
   download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.4.0/Bobber-1.4.0-mac.zip',
   downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/bobber-1.4.0/Bobber-1.4.0-windows-setup.exe',
   version: '1.4.0'

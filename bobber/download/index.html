@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050a1c">
 <!--
-  The trial download. The product page's "Try it free for 14 days" comes here, and so does the line in Bobber that
+  The trial download. The product page's "Try it free for 7 days" comes here, and so does the line in Bobber that
   says a newer version is out. It reads ../store.js. Mac or Windows: what the visitor's computer says, or ?os=mac /
   ?os=windows (the links under it set it). The download starts at once; under it, tips by e-mail are offered
   (/download-gate.js, as on Blick's, Andrum's and Ordna's pages), unless the visitor gave an address before.
@@ -18,7 +18,6 @@
 <link rel="stylesheet" href="../bobber.css?v=1.1.0">
 <link rel="stylesheet" href="../pages.css?v=1.1.0">
 <script src="../store.js?v=1.4.0"></script>
-<script src="../mascot.js?v=1.1.0"></script>
 <script src="/download-gate.js"></script>
 <script src="/stats.js" defer></script>
 <!-- Napp (Bobber): who tries Bobber, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
@@ -28,7 +27,7 @@
 <header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a><a class="back" href="../">Back to Bobber</a></div></header>
 <main class="doc"><div class="wrap">
 <div id="ask" hidden>
-  <div class="top"><div><h1 id="ask-title">Download Bobber</h1><p class="lead">Bobber works in full for 14 days, with no card.</p></div><div class="fisher" id="fisher" aria-hidden="true"></div></div>
+  <div class="top"><div><h1 id="ask-title">Download Bobber</h1><p class="lead">Bobber works in full for 7 days, with no card.</p></div><div class="fisher" id="fisher" aria-hidden="true"><img src="../images/fisher-mark.webp" alt="" width="380" height="400"></div></div>
   <div id="ask-form"></div>
   <p class="fine" id="other" hidden><a id="other-link" href="?os=windows"></a></p>
 </div>
@@ -95,15 +94,6 @@
   var gate = window.DownloadGate, file = decodeURIComponent(to.split('/').pop());
   if (!gate) go();
   else gate.run({ product: 'Bobber', file: file, href: to, after: document.getElementById('tips') }, go);
-})();
-</script>
-<script>
-/* the fisherman, drawn by ../mascot.js as everywhere else; now and then he blinks */
-(function () {
-  var who = document.getElementById("fisher"); if (!who || typeof window.bobberMascot !== "function") return;
-  who.innerHTML = window.bobberMascot({ id: "pg", decor: true });
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  (function blink() { who.classList.add("blink"); setTimeout(function () { who.classList.remove("blink"); }, 130); setTimeout(blink, 2600 + Math.random() * 4200); })();
 })();
 </script>
 </body>

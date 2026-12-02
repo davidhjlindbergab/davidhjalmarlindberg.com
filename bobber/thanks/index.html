@@ -11,13 +11,12 @@
 <link rel="apple-touch-icon" href="../images/bobber-touch-180.png">
 <link rel="stylesheet" href="../bobber.css?v=1.1.0">
 <link rel="stylesheet" href="../pages.css?v=1.1.0">
-<script src="../mascot.js?v=1.1.0"></script>
 <script src="/stats.js" defer></script>
 </head>
 <body>
 <header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a><a class="back" href="../">Back to Bobber</a></div></header>
 <main class="doc"><div class="wrap">
-<div class="top"><div><h1>Thank you.</h1><p class="lead">Bobber is yours for as long as you subscribe. One thing is left: adding your licence key.</p></div><div class="fisher" id="fisher" aria-hidden="true"></div></div>
+<div class="top"><div><h1>Thank you.</h1><p class="lead">Bobber is yours for as long as you subscribe. One thing is left: adding your licence key.</p></div><div class="fisher" id="fisher" aria-hidden="true"><img src="../images/fisher-mark.webp" alt="" width="380" height="400"></div></div>
 <div class="key" id="key" hidden>
   <span class="label">Your licence key</span>
   <code id="keyText"></code>
@@ -67,15 +66,6 @@
     function select() { var r = document.createRange(); r.selectNodeContents(text); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text.textContent).then(shown, select); else select();
   });
-})();
-</script>
-<script>
-/* the fisherman, drawn by ../mascot.js as everywhere else; now and then he blinks */
-(function () {
-  var who = document.getElementById("fisher"); if (!who || typeof window.bobberMascot !== "function") return;
-  who.innerHTML = window.bobberMascot({ id: "pg", decor: true });
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  (function blink() { who.classList.add("blink"); setTimeout(function () { who.classList.remove("blink"); }, 130); setTimeout(blink, 2600 + Math.random() * 4200); })();
 })();
 </script>
 </body>

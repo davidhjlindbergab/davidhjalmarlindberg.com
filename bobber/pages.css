@@ -23,7 +23,7 @@ main.doc { padding: clamp(52px, 7.5vw, 104px) 0 clamp(70px, 9vw, 130px); }
 /* the fisherman beside the heading of a store page */
 .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
 .top .fisher { width: clamp(120px, 20vw, 190px); margin: 0 -8px -6px 0; }
-.top .fisher svg { width: 100%; height: auto; overflow: visible; }
+.top .fisher svg, .top .fisher img { width: 100%; height: auto; overflow: visible; display: block; }
 .bm-eye { transform: translateY(calc(var(--lid, 0) * 18px)); transition: transform .45s cubic-bezier(.3, .7, .2, 1); }
 .blink .bm-eye { transform: translateY(20px); transition-duration: .08s; }
 @media (max-width: 560px) { .top { grid-template-columns: minmax(0, 1fr); } .top .fisher { width: 120px; order: -1; margin: 0 0 6px -14px; } }

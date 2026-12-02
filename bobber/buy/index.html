@@ -17,7 +17,6 @@
 <link rel="stylesheet" href="../bobber.css?v=1.1.0">
 <link rel="stylesheet" href="../pages.css?v=1.1.0">
 <script src="../store.js?v=1.4.0"></script>
-<script src="../mascot.js?v=1.1.0"></script>
 <script src="/stats.js" defer></script>
 <!-- Napp (Bobber): who tries Bobber, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
 <script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&amp;k=nk_11da85e8d38c7ba359cc21" defer></script>
@@ -25,13 +24,13 @@
 <body>
 <header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a><a class="back" href="../">Back to Bobber</a></div></header>
 <main class="doc"><div class="wrap">
-<div class="top"><div><h1>Subscribe to Bobber</h1><p class="lead" id="say">Opening…</p></div><div class="fisher" id="fisher" aria-hidden="true"></div></div>
+<div class="top"><div><h1>Subscribe to Bobber</h1><p class="lead" id="say">Opening…</p></div><div class="fisher" id="fisher" aria-hidden="true"><img src="../images/fisher-mark.webp" alt="" width="380" height="400"></div></div>
 <noscript><p class="lead">This page needs scripts to show the plans. <a href="../#get">See the prices on Bobber's page.</a></p></noscript>
 <div class="choose" id="plans" hidden>
   <a id="yearly" data-lk-buy href="../"><b></b><span>a year. Two months free against paying by the month.</span><i>Choose the year</i></a>
   <a id="monthly" data-lk-buy href="../"><b></b><span>a month. Cancel whenever you like.</span><i>Choose the month</i></a>
 </div>
-<p class="fine" id="small" hidden>VAT included. Polar takes the payment and sends your licence key with the receipt. You add the key in Bobber under Settings, Subscription. Not tried Bobber yet? <a href="../download/">It is free for 14 days.</a> <a href="../terms/">Licence agreement</a></p>
+<p class="fine" id="small" hidden>VAT included. Polar takes the payment and sends your licence key with the receipt. You add the key in Bobber under Settings, Subscription. Not tried Bobber yet? <a href="../download/">It is free for 7 days.</a> <a href="../terms/">Licence agreement</a></p>
 </div></main>
 <footer><div class="wrap"><span class="name"><img src="../images/bobber-icon-64.png" alt="" width="26" height="26">Bobber</span><a href="/">Made in Sweden by David Hjalmar Lindberg</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><a href="../terms/">Licence agreement</a><a href="../privacy/">Privacy</a><span>© 2026 David HJ Lindberg AB</span></div></footer>
 <script>
@@ -50,15 +49,6 @@
   });
   say.textContent = 'One price for the whole of Bobber: every platform, the AI, Catches and Autopilot.';
   document.getElementById('plans').hidden = false; document.getElementById('small').hidden = false;
-})();
-</script>
-<script>
-/* the fisherman, drawn by ../mascot.js as everywhere else; now and then he blinks */
-(function () {
-  var who = document.getElementById("fisher"); if (!who || typeof window.bobberMascot !== "function") return;
-  who.innerHTML = window.bobberMascot({ id: "pg", decor: true });
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  (function blink() { who.classList.add("blink"); setTimeout(function () { who.classList.remove("blink"); }, 130); setTimeout(blink, 2600 + Math.random() * 4200); })();
 })();
 </script>
 </body>
