@@ -40,6 +40,11 @@ class Errands(th.Case):
             errand._system = lambda: (real()[0], [p for p in real()[1] if p not in ("/var", "/private")])
             self.addCleanup(lambda: setattr(errand, "_system", real))
         self.root = os.path.realpath(self.root)              # the octopus says where things really are
+        self.someone = os.path.join(self.root, "someone")    # a made-up home folder: the Trash and "~" are never the real ones
+        os.makedirs(self.someone)
+        before = os.environ.get("REDA_USER_HOME")
+        os.environ["REDA_USER_HOME"] = self.someone
+        self.addCleanup(lambda: os.environ.pop("REDA_USER_HOME", None) if before is None else os.environ.__setitem__("REDA_USER_HOME", before))
         self.nordlys = os.path.realpath(self.nordlys)
         self.project = self.reda.adopt(self.nordlys)
         homes.learn(self.reda, self.project["id"])
@@ -226,7 +231,7 @@ class Errands(th.Case):
         self.assertIn("not there", no(self.reda, os.path.join(self.root, "Nowhere")))
         self.assertIn("computer's own", no(self.reda, "/" if os.name != "nt" else os.environ.get("SystemRoot", "C:\\Windows")))
         self.assertIn("computer's own", no(self.reda, "/usr" if os.name != "nt" else os.environ.get("SystemRoot", "C:\\Windows")))
-        home = self.home(os.path.join(self.root, "someone"))                         # never the real home folder
+        home = self.someone                                                           # never the real home folder
         self.assertEqual(places.home_dir(), home)
         apps = os.path.join(home, "Library", "Application Support")
         cloud = os.path.join(home, "Library", "CloudStorage", "Dropbox")
@@ -274,7 +279,9 @@ class Errands(th.Case):
         with self.assertRaises(ValueError):
             app.post("/api/errand/aside", {"paths": [self.b], "at": state["report"]["at"] + 5})   # not the list the window was showing
         with self.assertRaises(ValueError):
-            app.post("/api/errand/aside", {"paths": [self.new]})                     # nothing of it is on the list
+            app.post("/api/errand/aside", {"paths": [self.b]})                       # without saying which list it was looking at
+        with self.assertRaises(ValueError):
+            app.post("/api/errand/aside", {"paths": [self.new], "at": state["report"]["at"]})    # nothing of it is on the list
         self.assertTrue(os.path.isfile(self.b))
         app.post("/api/errand/aside", {"paths": [self.b], "at": state["report"]["at"]})          # in the background: the window asks how it went
         state = self.settle(app)
@@ -283,15 +290,17 @@ class Errands(th.Case):
         self.assertTrue(did["id"] and "Set aside" in did["folder"])
         self.assertEqual(state["report"]["duplicates"]["groups"], [])
         self.assertFalse(os.path.exists(self.b))
-        app.post("/api/errand/trash", {"paths": [self.old, self.new]})               # the one it listed goes; the other was never its to move
+        app.post("/api/errand/trash", {"paths": [self.old, self.new], "at": state["report"]["at"]})   # the one it listed goes; the other was never its to move
         state = self.settle(app)
         self.assertEqual((state["acted"]["kind"], state["acted"]["moved"], state["acted"]["left"]), ("trash", 1, 1))
         self.assertNotEqual(state["acted"]["id"], did["id"])
         self.assertTrue(os.path.isfile(self.new) and not os.path.exists(self.old))
+        self.assertEqual(os.listdir(os.path.join(self.someone, ".Trash")), ["old render.mov"])    # the made-up Trash, not the real one
         self.assertEqual(self.reda.undo_last()["restored"], 1)
+        self.assertTrue(os.path.isfile(self.old))
         self.assertEqual(app.post("/api/errand/close", {})["state"], "idle")
         with self.assertRaises(ValueError):
-            app.post("/api/errand/aside", {"paths": [self.dmg]})                     # closed: send it out again first
+            app.post("/api/errand/aside", {"paths": [self.dmg], "at": state["report"]["at"]})    # closed: send it out again first
 
     def test_the_octopus_can_be_sent_out_by_name_and_only_when_that_is_all_that_was_said(self):
         from reda.server import App
@@ -514,6 +523,272 @@ class Errands(th.Case):
         with self.assertRaises(ValueError):
             self.errand.to_trash(self.reda, r, [self.b])
         self.assertTrue(os.path.isfile(self.b))
+
+    # ---------------------------------------------------------------- what the second review found
+    def journal(self):
+        return self.reda.db.all("SELECT m.src, m.dst, m.undone, b.origin, b.count FROM moves m JOIN batches b ON b.id=m.batch ORDER BY m.id")
+
+    def test_a_file_is_in_the_journal_before_it_moves_and_ordna_is_not_held_up_while_it_does(self):
+        import threading
+        from reda import mover
+        r = self.look()
+        real, seen = mover.move, []
+
+        def move(src, dst):
+            free = []                                                                # can somebody else have Ordna meanwhile?
+            t = threading.Thread(target=lambda: free.append(self.reda.lock.acquire(timeout=2)) or (free[-1] and self.reda.lock.release()))
+            t.start()
+            t.join()
+            rows = [(m["src"], m["dst"]) for m in self.journal()]
+            seen.append((free[0], (src, dst) in rows, os.path.exists(dst)))
+            return real(src, dst)
+        mover.move = move
+        self.addCleanup(lambda: setattr(mover, "move", real))
+        out = self.errand.set_aside(self.reda, r, [self.b, self.old])
+        self.assertEqual(out["moved"], 2)
+        self.assertEqual(seen, [(True, True, False), (True, True, False)])           # free, written down, and not yet moved
+        self.assertEqual([(m["origin"], m["count"]) for m in self.journal()], [("tidy", 2), ("tidy", 2)])
+
+    def test_a_file_that_would_not_move_leaves_no_line_in_the_journal_and_no_empty_batch(self):
+        from reda import mover
+        r = self.look()
+        self.errand.set_aside(self.reda, r, [self.old])
+        self.assertEqual(self.reda.undo_last()["restored"], 1)
+        self.assertEqual(self.reda.undo_redo_state()["redo"]["count"], 1)            # Redo is there...
+        r = self.look()
+        batches = self.reda.db.one("SELECT COUNT(*) AS n FROM batches")["n"]
+        real = mover.move
+
+        def move(src, dst):
+            raise PermissionError(13, "in use", src)
+        mover.move = move
+        self.addCleanup(lambda: setattr(mover, "move", real))
+        out = self.errand.set_aside(self.reda, r, [self.b])
+        self.assertEqual((out["moved"], out["left"]), (0, 1))
+        self.assertTrue(os.path.isfile(self.b))
+        self.assertEqual(len(self.journal()), 1)                                     # only the one from before
+        self.assertEqual(self.reda.db.one("SELECT COUNT(*) AS n FROM batches")["n"], batches)
+        self.assertEqual(self.reda.undo_redo_state()["redo"]["count"], 1)            # ...and a set-aside that moved nothing did not take it away
+        self.assertEqual(len(r["duplicates"]["groups"]), 1)                          # and the copy is still on the list
+
+    def test_a_move_to_another_disk_that_cannot_take_the_original_away_leaves_no_second_copy(self):
+        import errno
+        from reda import mover
+        src, dst = self.old, os.path.join(self.root, "elsewhere", "old render.mov")
+        rename, remove = mover._rename_new, os.remove
+
+        def other_disk(a, b):
+            if a == src:
+                raise OSError(errno.EXDEV, "another disk")
+            return rename(a, b)
+
+        def in_use(path, *a, **kw):
+            if path == src:
+                raise PermissionError(13, "open in another app", src)
+            return remove(path, *a, **kw)
+        mover._rename_new, mover.os.remove = other_disk, in_use
+        self.addCleanup(lambda: (setattr(mover, "_rename_new", rename), setattr(os, "remove", remove)))
+        with self.assertRaises(PermissionError):
+            mover.move(src, dst)
+        self.assertTrue(os.path.isfile(src))
+        self.assertEqual(os.listdir(os.path.dirname(dst)), [])                       # neither the copy nor a half-made one
+        os.remove = remove
+        r = self.look()
+        mover.os.remove = in_use
+        out = self.errand.set_aside(self.reda, r, [self.old])                        # and through an errand: nothing moved, nothing left lying
+        self.assertEqual((out["moved"], self.journal()), (0, []))
+        aside = os.path.join(self.reda.cfg.library, "Set aside")
+        self.assertEqual([f for _, _, fs in os.walk(aside) for f in fs], [])
+
+    def test_rescue_does_not_take_files_out_of_a_folder_other_people_may_see(self):
+        from reda import places
+        from reda.server import App
+        real = places.where
+        places.where = lambda path, *a, **kw: dict(real(path, *a, **kw), shared="likely", why="It is on a server, where other people usually work too.") \
+            if os.path.realpath(path).startswith(self.stuff) else real(path, *a, **kw)
+        self.addCleanup(lambda: setattr(places, "where", real))
+        why = self.errand.refuse_rescue(self.reda, self.stuff)
+        self.assertIn("other people", why)
+        self.assertIn("on a server", why)
+        self.assertEqual(self.errand.refuse(self.reda, self.stuff), "")              # it may still be looked through: an errand only reads
+        app = App(self.reda, watch=False)
+        with self.assertRaises(ValueError):
+            app.rescue_scan({"folders": [self.stuff]})
+
+    def test_rescue_asks_again_before_it_moves_anything(self):
+        from reda.server import App
+        th.touch(os.path.join(self.stuff, "Nordlys Film notes.txt"), b"Notes for Nordlys Film, the Abisko shoot.\n" * 30)
+        app = App(self.reda, watch=False)
+        app.rescue_scan({"folders": [self.stuff], "scope": "projects"})
+        for _ in range(400):
+            if app.job.state in ("ready", "error"):
+                break
+            time.sleep(0.05)
+        self.assertEqual(app.job.state, "ready")
+        self.reda.adopt(self.stuff)                                                  # since the plan, the folder became a project's own
+        before = self.tree(self.stuff)
+        with self.assertRaises(ValueError):
+            app.rescue_apply()
+        self.assertEqual((app.job.state, self.tree(self.stuff)), ("ready", before))
+
+    def test_rescues_room_is_counted_for_the_folder_it_was_pointed_at(self):
+        from reda import server
+        app = server.App(self.reda, watch=False)
+        real = os.stat
+
+        class Elsewhere:                                                             # the same folder, said to be on another disk
+            def __init__(self, st):
+                self.st = st
+
+            def __getattr__(self, name):
+                return self.st.st_dev + 1 if name == "st_dev" else getattr(self.st, name)
+
+        def stat(path, *a, **kw):
+            st = real(path, *a, **kw)
+            return Elsewhere(st) if isinstance(path, str) and os.path.normpath(path) == self.stuff else st
+        server.os.stat = stat
+        self.addCleanup(lambda: setattr(os, "stat", real))
+        app.job.options = {"folders": [self.stuff]}                                  # that folder is on another disk than the library
+        there = app.safety({"bytes_moved": 1000})
+        app.job.options = {}                                                         # the folders Ordna keeps clean are on the library's disk
+        here = app.safety({"bytes_moved": 1000})
+        os.stat = real
+        self.assertEqual((there["same_disk"], there["needed"], here["same_disk"], here["needed"]), (False, 1020, True, 0))
+
+    def test_a_folder_that_never_answers_on_a_round_holds_up_nothing_else(self):
+        import threading
+        from reda.server import App
+        dead, fine = os.path.join(self.root, "Dead drive"), self.stuff
+        os.makedirs(dead)
+        hang, real, calls = threading.Event(), self.errand.look, []
+
+        def look(reda, folder, *a, **kw):
+            calls.append(folder)
+            if folder == dead:
+                hang.wait(30)
+            return real(reda, folder, *a, **kw)
+        self.errand.look = look
+        minutes, grace = self.errand.ON_A_ROUND, self.errand.ROUND_GRACE
+        self.errand.ON_A_ROUND, self.errand.ROUND_GRACE = 0.02, 0.3                  # a second and a half of patience
+        self.addCleanup(lambda: (hang.set(), setattr(self.errand, "look", real), setattr(self.errand, "ON_A_ROUND", minutes),
+                                 setattr(self.errand, "ROUND_GRACE", grace)))
+        app = App(self.reda, watch=False)
+        for folder in (dead, fine):
+            app.post("/api/errand/keep", {"path": folder, "on": True})
+        started = time.time()
+        found = app.edge.round()                                                     # the round comes home, with what the other folder held
+        self.assertLess(time.time() - started, 15)
+        self.assertEqual((found["copies"], found["extra"]), (1, 2 * MB))
+        self.assertEqual(calls, [dead, fine])
+        app.edge.round()
+        self.assertEqual(calls, [dead, fine, fine])                                  # the one that never answered is not asked again while it is silent
+        hang.set()
+        time.sleep(0.5)
+        app.edge.round()
+        self.assertEqual(calls[-2:], [dead, fine])                                   # once it has answered, it is gone through again
+
+    def test_a_short_look_on_a_round_does_not_replace_the_whole_one_you_are_reading(self):
+        from reda.server import App
+        app = App(self.reda, watch=False)
+        app.post("/api/errand/keep", {"path": self.stuff, "on": True})
+        app.post("/api/errand/start", {"path": self.stuff})
+        whole = self.settle(app)["report"]
+        self.assertFalse(whole["cut"])
+        real = self.errand.look
+        self.errand.look = lambda *a, **kw: dict(real(*a, **kw), cut=True)           # the round ran out of time in there
+        self.addCleanup(lambda: setattr(self.errand, "look", real))
+        app.edge.round()
+        self.assertEqual(app.errand.public()["report"]["at"], whole["at"])
+        self.errand.look = real
+        app.edge.round()                                                             # a whole one does take its place
+        self.assertNotEqual(app.errand.public()["report"]["at"], whole["at"])
+
+    def test_something_mounted_inside_the_folder_is_another_place(self):
+        from types import SimpleNamespace
+        entry = lambda dev: SimpleNamespace(stat=lambda follow_symlinks=True: SimpleNamespace(st_dev=dev))   # noqa: E731
+        other = self.errand._other_disk
+        if os.name == "nt":
+            self.assertFalse(other(entry(7), 3))                                     # Windows says it with a junction instead
+            return
+        self.assertEqual((other(entry(7), 3), other(entry(3), 3), other(entry(7), 0)), (True, False, False))
+        real = self.errand._other_disk
+        self.errand._other_disk = lambda e, disk: e.name == "Copies"                 # as if a server were mounted there
+        self.addCleanup(lambda: setattr(self.errand, "_other_disk", real))
+        r = self.look()
+        self.assertEqual((r["duplicates"]["groups"], r["files"]), ([], 4))           # not gone into: its copy is not found, and nothing is deleted
+
+    def test_on_windows_only_a_link_or_a_junction_leads_away_not_every_onedrive_folder(self):
+        from types import SimpleNamespace
+        def entry(attributes, tag, link=False):
+            return SimpleNamespace(is_symlink=lambda: link, stat=lambda follow_symlinks=True: SimpleNamespace(st_file_attributes=attributes, st_reparse_tag=tag))
+        away, name = self.errand._leads_away, os.name
+        self.assertTrue(away(entry(0, 0, link=True)))
+        self.errand.os = SimpleNamespace(name="nt")                                  # the rule as Windows reads it
+        self.addCleanup(lambda: setattr(self.errand, "os", os))
+        try:
+            self.assertFalse(away(entry(0x10, 0)))                                   # a plain folder
+            self.assertFalse(away(entry(0x410, 0x9000701A)))                         # a OneDrive folder: a reparse point, and yours
+            self.assertFalse(away(entry(0x420, 0x9000001A)))
+            self.assertTrue(away(entry(0x410, 0xA0000003)))                          # a junction or a mounted folder
+            self.assertTrue(away(entry(0x410, 0xA000000C)))                          # a symbolic link
+        finally:
+            self.errand.os = os
+        self.assertEqual(name, os.name)
+
+    def test_the_copy_that_stays_is_yours_alone_and_not_the_one_in_downloads(self):
+        from reda import places
+        twin = age(th.touch(os.path.join(self.downloads, "holiday film.mov"), body("holiday")), 900)    # the oldest of them all, in Downloads
+        r = self.look(self.root)
+        g = next(g for g in r["duplicates"]["groups"] if any(f["path"] == twin for f in g["files"]))
+        self.assertEqual([(f["path"], f["keep"]) for f in g["files"]], [(self.a, True), (self.b, False), (twin, False)])   # the leftover in Downloads does not stay
+        real = places.is_shared
+        team = os.path.join(self.stuff, "2023")
+        places.is_shared = lambda place: real(place) or getattr(places, "_asked", "").startswith(team)
+        where = places.where
+        places.where = lambda path, *a, **kw: (setattr(places, "_asked", os.path.realpath(path)), where(path, *a, **kw))[1]
+        self.addCleanup(lambda: (setattr(places, "is_shared", real), setattr(places, "where", where)))
+        r = self.look(self.root)                                                     # now the oldest tidy copy is in a folder other people see
+        g = next(g for g in r["duplicates"]["groups"] if any(f["path"] == twin for f in g["files"]))
+        rows = {f["path"]: (f["keep"], f["movable"], f["shared"]) for f in g["files"]}
+        self.assertEqual(rows[self.a], (False, False, True))                         # shown, never touched, and not the one counted on to stay
+        self.assertEqual(rows[self.b], (True, True, False))                          # a copy that is yours alone stays
+        self.assertEqual((rows[twin], g["can"]), ((False, True, False), 1))
+
+    def test_a_name_no_text_can_hold_is_passed_over_and_never_stops_an_answer(self):
+        if os.name == "nt" or sys.platform == "darwin":
+            self.skipTest("this disk does not take such a name")
+        odd = os.path.join(os.fsencode(self.stuff), b"Copies", b"holiday \xff film.mov")
+        with open(odd, "wb") as fh:
+            fh.write(body("holiday"))
+        r = self.look()
+        self.assertEqual((r["files"], len(r["duplicates"]["groups"][0]["files"])), (6, 2))   # not counted, not listed
+        import json
+        json.dumps({"name": os.fsdecode(odd)}, ensure_ascii=False).encode("utf-8", "replace")     # and the server's way of answering takes any name
+
+    def test_backups_are_not_gone_through_for_copies(self):
+        for name in ("Backups.backupdb", "FileHistory", "WindowsImageBackup"):
+            th.touch(os.path.join(self.stuff, name, "Mac", "2026-01-01", "holiday film.mov"), body("holiday"))
+        r = self.look()
+        self.assertEqual((r["files"], len(r["duplicates"]["groups"][0]["files"])), (6, 2))
+
+    def test_the_remembered_samples_let_go_of_what_is_no_longer_asked_for(self):
+        cap = self.errand.REMEMBERED
+        self.errand.REMEMBERED = 5
+        self.addCleanup(lambda: setattr(self.errand, "REMEMBERED", cap))
+        seen = {("/gone/%d" % i, 1, 1): "x" for i in range(5)}                       # full of files that are not there any more
+        self.look(seen=seen)
+        self.assertFalse([k for k in seen if k[0].startswith("/gone/")])
+        self.look(seen=seen)
+        self.assertEqual(len(seen), 5)                                               # and now it holds this folder's
+
+    def test_calling_back_when_nothing_is_out_changes_nothing(self):
+        from reda.server import App
+        app = App(self.reda, watch=False)
+        app.post("/api/errand/stop", {})
+        self.assertEqual((app.errand.public()["called_back"], app.errand._called_back), (False, 0.0))
+        app.post("/api/errand/start", {"path": self.stuff})                          # so the next one is not called back before it has set off
+        state = self.settle(app)
+        self.assertEqual((state["state"], state["report"]["stopped"], state["report"]["files"]), ("done", False, 6))
 
 
 if __name__ == "__main__":
