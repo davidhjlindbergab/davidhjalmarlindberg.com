@@ -499,6 +499,302 @@ table.t .nm small{font-weight:400;color:var(--text3)}
 .modal .mfoot .terms{flex:1 1 180px;min-width:0;line-height:1.5}
 .modal .mfoot .terms .lnk{font-size:inherit}
 
+/* Fladder "Echo": night sky with a dusk at the bottom, ember for what matters, dot-matrix numbers, small rounded boxes.
+   This sheet sits on top of the first one and changes its tokens and the pieces named below. */
+/* Type: the system font on Apple devices (San Francisco), Inter everywhere else. Inter is a file of our own and is only fetched where it is used. */
+@font-face{font-family:"Inter";src:url(inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";src:url(inter-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --bg:#07080f; --card:#0d0f18; --raise:#141724; --raise2:#1c2031;
+  --hair:rgba(236,232,255,.07); --hair2:rgba(236,232,255,.12); --hair3:rgba(236,232,255,.26);
+  --text:#f1efe9; --text2:#a4a6b8; --text3:#878b9f;
+  --sun:#ff7343; --violet:#9b88ff; --bar-hi:#9b88ff;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.9,.2,1); --spring:cubic-bezier(.3,1.35,.5,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+}
+body{background:var(--bg)}
+/* The dusk: the light a bat flies out into. It stays at the bottom of the window, behind everything. */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--grain),
+  radial-gradient(120% 62% at 80% 114%,rgba(255,115,67,.2),rgba(155,136,255,.1) 46%,transparent 72%),
+  radial-gradient(70% 50% at 0% 116%,rgba(155,136,255,.12),transparent 62%)}
+.app{position:relative;z-index:1}
+.top{background:rgba(7,8,15,.86)}
+::selection{background:rgba(155,136,255,.38)}
+
+/* controls */
+.btn{transition:border-color .2s,background .2s,transform .2s var(--spring)}
+.btn:active{transform:scale(.97)}
+.btn.pri{color:#0b0c12}
+.nav{position:relative;padding:4px;background:rgba(20,23,36,.8);border:1px solid var(--hair)}
+.nav button{position:relative;z-index:1}
+.nav button[aria-current="page"]{background:none}
+.nav-thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--raise2);border:1px solid var(--hair2);pointer-events:none;
+  transition:transform .42s var(--spring),width .42s var(--spring),opacity .2s}
+.seg{background:rgba(20,23,36,.8);border:1px solid var(--hair)}
+.seg button{transition:color .2s,background .2s}
+.seg button[aria-pressed="true"]{background:var(--raise2)}
+.view.enter{animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* dot-matrix numerals */
+.dm{display:block;flex:none;color:var(--text);overflow:visible}
+.dm circle{fill:rgba(236,232,255,.085);transition:fill .32s ease}
+.dm circle.on{fill:currentColor}
+
+/* cards: a soft light follows the pointer across them */
+.card,button.fig,.list.cards>.lrowx,.list.cards>.lrow{--glint:transparent;background-color:rgba(13,15,24,.74);background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--glint),transparent 72%);border-color:var(--hair)}
+@media (hover:hover){.card:hover,button.fig:hover,.list.cards>.lrowx:hover,.list.cards>.lrow:hover{--glint:rgba(155,136,255,.1)}}
+
+/* today: headline, the tuned card, four small counts */
+.display{font-size:clamp(34px,5vw,62px);line-height:1.02;letter-spacing:-.04em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:26px 48px;align-items:end}
+.hero:has(.tuned){grid-template-columns:minmax(0,1fr) minmax(0,440px)}
+.hero .head{flex:none;min-width:0}
+.tuned{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:center;min-width:0;padding:18px 20px 16px;border-radius:var(--r-l);border:1px solid var(--hair2);
+  --glint:transparent;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),var(--glint),transparent 72%),radial-gradient(130% 150% at 100% 150%,rgba(255,115,67,.24),rgba(155,136,255,.12) 52%,rgba(13,15,24,.74) 82%)}
+@media (hover:hover){.tuned:hover{--glint:rgba(155,136,255,.1)}}
+.tuned-t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tuned-t p{font-size:14px;line-height:1.45;color:var(--text2);overflow-wrap:anywhere}
+.tuned-t p.said{font-size:17px;line-height:1.36;font-weight:500;color:var(--text);letter-spacing:-.015em}
+.say-w{color:inherit;text-decoration:underline dotted rgba(255,115,67,.85);text-decoration-thickness:2px;text-underline-offset:.16em}
+.tuned-f{grid-column:1/-1;display:flex;align-items:center;gap:14px;min-width:0}
+.tuned-strip{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 auto;min-width:0}
+.tuned-strip i{width:8px;height:8px;border-radius:50%;background:rgba(236,232,255,.2);cursor:pointer;transition:transform .2s var(--spring),background .3s}
+.tuned-strip i.l{background:var(--sun)} .tuned-strip i.r{opacity:.42}
+.tuned-strip i:hover{transform:scale(1.8)}
+.figs.counts{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+button.fig{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:14px 16px;border:1px solid var(--hair);border-radius:var(--r-m);transition:border-color .2s,transform .2s var(--spring)}
+button.fig:hover{border-color:var(--hair3)}
+button.fig:active{transform:scale(.98)}
+button.fig[aria-pressed="true"]{border-color:rgba(255,115,67,.6);background-color:rgba(255,115,67,.08)}
+button.fig b{font-size:0;line-height:0;letter-spacing:0}
+button.fig .eyebrow{min-width:0;overflow-wrap:anywhere;text-align:start}
+.banner{background:rgba(13,15,24,.74);border-color:var(--hair)}
+
+/* the lead and the three after it carry their place in the ranking, like the small cards below */
+.lead-main,.tile{position:relative}
+.tile::after{position:absolute;font-size:12px;color:var(--text3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.lead-score{position:absolute;top:22px;inset-inline-end:24px}
+.gauge{position:relative;display:grid;place-items:center;flex:none}
+.gauge-r{position:absolute;inset:0;width:100%;height:100%}
+.gauge-r line{stroke:rgba(236,232,255,.14);stroke-width:2.2;stroke-linecap:round}
+.gauge-r line.on{stroke:var(--sun)}
+.view.enter .gauge-r line.on{animation:tick-on .5s ease both}
+@keyframes tick-on{from{stroke:rgba(236,232,255,.14)}to{stroke:var(--sun)}}
+.tiles{counter-reset:tk 1;gap:14px}
+.tile{counter-increment:tk;transition:border-color .2s,transform .25s var(--spring)}
+.tile::after{content:counter(tk,decimal-leading-zero);top:18px;inset-inline-end:18px}
+.tile:hover{transform:translateY(-2px);background-color:rgba(13,15,24,.74)}
+.tile .meta{padding-inline-end:34px}
+.lead-story .meta{padding-inline-end:104px;min-height:26px}
+.lead-story h2{padding-inline-end:70px}
+.lead{gap:14px}
+.lead-story h2{font-weight:500;letter-spacing:-.035em}
+.tile h3{font-weight:500}
+.tile-fig b,.fig b,.stat b{font-weight:400}
+
+/* everything else as small rounded cards: enough to see at a glance what is worth opening */
+.list.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr));gap:12px}
+.list.cards .lhdr{display:none}
+.list.cards>.lrowx,.list.cards>.lrow{position:relative;display:block;min-width:0;border:1px solid var(--hair);border-radius:18px;padding:0;counter-increment:rk;transition:border-color .2s,transform .25s var(--spring)}
+.list.cards>.lrowx:hover,.list.cards>.lrow:hover{border-color:var(--hair3);transform:translateY(-2px)}
+.list.cards .lrow,.list.cards>.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;grid-template-areas:"vd vd vd" "t t t" "n n n" "d f impl";gap:10px;align-items:center;width:100%;height:100%;padding:15px 16px 14px;border:0;background-color:transparent}
+.list.cards>.lrow{border:1px solid var(--hair);background-color:rgba(13,15,24,.74)}
+.list.cards .lrow:hover{background-color:transparent}
+.list.cards>.lrow:hover{background-color:rgba(13,15,24,.74)}
+.list.cards .lrow .vd{grid-area:vd;display:flex;align-items:center;gap:7px;min-height:22px;padding-inline-end:46px;font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-align:start;justify-self:stretch}
+.list.cards .lrow .vd i{margin-top:0}
+.list.cards.ranked .lrow .vd::before{content:counter(rk,decimal-leading-zero);color:var(--text3);font-variant-numeric:tabular-nums;letter-spacing:.04em;margin-inline-end:4px}
+.list.cards .lrow .t{grid-area:t;align-self:start;gap:6px}
+.list.cards .lrow .t b{font-size:15.5px;line-height:1.3;letter-spacing:-.012em;overflow-wrap:anywhere}
+.list.cards .lrow .t small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list.cards .lrow .n{grid-area:n;display:flex;gap:2px;padding-top:10px;border-top:1px solid var(--hair)}
+.list.cards .lrow .n:empty{display:none}
+.list.cards .lrow .n b{font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.list.cards .lrow .d{grid-area:d;font-size:12px}
+.list.cards .lrow .f{grid-area:f;display:block;font-size:12px;color:var(--text3)}
+.list.cards .lrow .impl{grid-area:impl;justify-self:end;margin-top:0}
+.list.cards .lrow.read{opacity:.7}
+.list.cards .lrowx .vote{position:absolute;top:10px;inset-inline-end:10px;z-index:1;flex-direction:row;gap:4px;width:auto;min-width:34px;height:30px;padding:0 8px;border-radius:10px;font-size:12px}
+.list.cards .lrowx .vote .ic{width:13px;height:13px}
+.vote{transition:color .2s,border-color .2s,background .2s,transform .2s var(--spring)}
+.vote:active{transform:scale(.9)}
+.vote[aria-pressed="true"] .ic{animation:hop .45s var(--spring)}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+.below{display:flex;justify-content:center;padding-top:4px}
+#line-seg{align-self:flex-start;max-width:100%;flex-wrap:wrap;border-radius:22px}
+/* below the reader's line: the same cards, hatched and a step quieter */
+.list.cards.under>.lrowx,.list.cards.under>.lrow{background-color:rgba(13,15,24,.5);background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--glint),transparent 72%),repeating-linear-gradient(135deg,rgba(236,232,255,.03) 0 1px,transparent 1px 7px)}
+.list.cards.under .lrow .t b{color:var(--text2);font-weight:500}
+.list.cards.under>.lrowx:hover .lrow .t b,.list.cards.under>.lrow:hover .t b{color:var(--text)}
+/* arriving: the pieces of a view come in one after another, once, when the view changes */
+.view.enter .counts>*,.view.enter .lead>*,.view.enter .tiles>*,.view.enter .list.cards>*,.view.enter .tuned{animation:rise .55s var(--ease) both}
+.view.enter .tuned{animation-delay:.08s}
+.view.enter .counts>:nth-child(1){animation-delay:.1s}.view.enter .counts>:nth-child(2){animation-delay:.14s}.view.enter .counts>:nth-child(3){animation-delay:.18s}.view.enter .counts>:nth-child(4){animation-delay:.22s}
+.view.enter .lead>:nth-child(1){animation-delay:.2s}.view.enter .lead>:nth-child(2){animation-delay:.26s}
+.view.enter .tiles>:nth-child(1){animation-delay:.3s}.view.enter .tiles>:nth-child(2){animation-delay:.35s}.view.enter .tiles>:nth-child(3){animation-delay:.4s}
+.view.enter .list.cards>:nth-child(n){animation-delay:.42s}.view.enter .list.cards>:nth-child(3){animation-delay:.46s}.view.enter .list.cards>:nth-child(4){animation-delay:.5s}.view.enter .list.cards>:nth-child(5){animation-delay:.54s}
+.view.enter .list.cards>:nth-child(6){animation-delay:.58s}.view.enter .list.cards>:nth-child(7){animation-delay:.62s}.view.enter .list.cards>:nth-child(n+8){animation-delay:.66s}
+.view.enter .hb .t{animation:grow .8s var(--ease) .35s both;transform-origin:left center}
+[dir="rtl"] .view.enter .hb .t{transform-origin:right center}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.h2.dim{color:var(--text2)}
+
+/* ---------- tuning: the first-visit flow ---------- */
+.tu{position:fixed;inset:0;z-index:45;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg);color:var(--text);overflow:hidden;animation:tu-in .55s var(--ease) both}
+.tu.leave{animation:tu-out .42s ease-in both}
+@keyframes tu-in{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
+@keyframes tu-out{to{opacity:0;transform:scale(1.03)}}
+.tu-sky{position:absolute;inset:0;pointer-events:none;background:var(--grain),
+  radial-gradient(130% 80% at 72% 126%,rgba(255,115,67,.4),rgba(155,136,255,.2) 45%,transparent 72%),
+  radial-gradient(80% 60% at 0% 122%,rgba(155,136,255,.18),transparent 60%)}
+/* a fine frame with a mark where its lines cross */
+.tu-sky::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(var(--hair),var(--hair)) 0 76px/100% 1px no-repeat,linear-gradient(var(--hair),var(--hair)) 0 calc(100% - 92px)/100% 1px no-repeat}
+.tu [hidden]{display:none!important}
+.tu-top,.tu-main,.tu-foot{position:relative;z-index:1}
+.tu-top{display:flex;align-items:center;gap:14px 20px;height:76px;padding:0 clamp(18px,3.4vw,48px)}
+.tu-brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.tu-brand svg{width:26px;height:26px}
+.tu-segs{display:flex;gap:6px;margin-inline-start:14px}
+.tu-segs i{position:relative;width:30px;height:3px;border-radius:2px;background:var(--hair2);overflow:hidden}
+.tu-segs i::after{content:"";position:absolute;inset:0;background:var(--text);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+[dir="rtl"] .tu-segs i::after{transform-origin:right}
+.tu-segs i.on::after{transform:scaleX(1)} .tu-segs i.now::after{transform:scaleX(.45);background:var(--sun)}
+.tu-langs{display:flex;gap:2px;margin-inline-start:auto;padding:3px;border-radius:999px;border:1px solid var(--hair);background:rgba(20,23,36,.7)}
+.tu-langs button{padding:5px 10px;border:0;border-radius:999px;background:none;color:var(--text3);font-size:11px;font-weight:600;letter-spacing:.05em}
+.tu-langs button[aria-pressed="true"]{background:var(--raise2);color:var(--text)}
+.tu-skip,.tu-back{padding:8px 4px;border:0;background:none;color:var(--text2);font-size:14px}
+.tu-skip:hover,.tu-back:hover{color:var(--text)}
+.tu-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,64px);align-items:center;min-height:0;padding:16px clamp(18px,3.4vw,48px)}
+.tu-q{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-height:100%;overflow-y:auto;scrollbar-width:none;padding:4px 4px 4px 2px;transition:opacity .15s ease,transform .15s ease}
+.tu-q::-webkit-scrollbar{display:none}
+.tu-q.out-f{opacity:0;transform:translateX(-18px)} .tu-q.out-b{opacity:0;transform:translateX(18px)}
+.tu-q.in-f{animation:tu-inf .36s var(--ease) both} .tu-q.in-b{animation:tu-inb .36s var(--ease) both}
+@keyframes tu-inf{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes tu-inb{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+.tu-step{font-size:13px;color:var(--text2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tu-step b{color:var(--sun);font-weight:500;margin-inline-end:4px}
+.tu-q h1{margin:14px 0 12px;font-size:clamp(30px,3.6vw,48px);line-height:1.04;letter-spacing:-.036em;font-weight:500;max-width:14ch;text-wrap:balance;outline:none}
+.tu-lede{max-width:44ch;font-size:16px;line-height:1.5;color:var(--text2)}
+.tu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:640px;margin-top:28px}
+.tu-chip{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0;padding:13px 14px 12px;border-radius:14px;border:1px solid var(--hair);color:var(--text2);font-size:14px;text-align:start;
+  --glint:transparent;background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),var(--glint),transparent 72%),rgba(20,23,36,.72);transition:border-color .25s,color .25s,transform .25s var(--spring)}
+@media (hover:hover){.tu-chip:hover,.tu-opt:hover{--glint:rgba(155,136,255,.12);border-color:var(--hair3)}}
+.tu-chip:active,.tu-pill:active,.tu-opt:active{transform:scale(.97)}
+.tu-chip .tu-l{overflow-wrap:anywhere;line-height:1.25}
+.tu-led{display:grid;grid-template-columns:repeat(4,4px);gap:3px}
+.tu-led i{width:4px;height:4px;border-radius:50%;background:rgba(236,232,255,.2);transition:background .25s}
+.tu-chip[aria-pressed="true"]{color:var(--text);border-color:rgba(255,115,67,.6);background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),var(--glint),transparent 72%),linear-gradient(180deg,rgba(255,115,67,.14),rgba(20,23,36,.8))}
+.tu-chip[aria-pressed="true"] .tu-led i{background:var(--sun)}
+.tu-n{position:absolute;top:11px;inset-inline-end:12px;font-size:12px;color:var(--text3);font-variant-numeric:tabular-nums}
+.tu-chip[aria-pressed="true"] .tu-n{color:#ffb08a}
+.tu-in{width:100%;max-width:420px;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid var(--hair2);background:rgba(20,23,36,.72);color:var(--text);font-size:15px;outline:none;transition:border-color .2s}
+.tu-in:focus{border-color:var(--violet)}
+.tu-in::placeholder{color:var(--text3)}
+.tu-pills{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:640px;margin-top:28px}
+.tu-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid var(--hair2);background:rgba(20,23,36,.6);color:var(--text2);font-size:14px;transition:background .2s,color .2s,border-color .2s,transform .25s var(--spring)}
+.tu-pill:hover{border-color:var(--hair3);color:var(--text)}
+.tu-pill small{font-size:11px;color:var(--sun);font-variant-numeric:tabular-nums}
+.tu-pill[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#0b0c12}
+.tu-pill[aria-pressed="true"] small{color:#b04a22}
+.tu-pill.more{border-style:dashed}
+.tu-depth{display:flex;flex-direction:column;gap:8px;width:100%;max-width:560px;margin-top:28px}
+.tu-opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;border:1px solid var(--hair);color:var(--text2);text-align:start;
+  --glint:transparent;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),var(--glint),transparent 72%),rgba(20,23,36,.72);transition:border-color .25s,transform .25s var(--spring)}
+.tu-opt>span:not(.imp){display:flex;flex-direction:column;gap:3px;min-width:0}
+.tu-opt b{font-size:16px;font-weight:500;color:var(--text)}
+.tu-opt small{font-size:13px;line-height:1.4}
+.tu-opt .dm{color:var(--text3)}
+.tu-opt[aria-checked="true"]{border-color:rgba(255,115,67,.6);background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),var(--glint),transparent 72%),linear-gradient(180deg,rgba(255,115,67,.14),rgba(20,23,36,.8))}
+.tu-opt[aria-checked="true"] .dm{color:var(--text)}
+.tu-say{margin:18px 0 16px;max-width:23ch;font-size:clamp(27px,3.3vw,46px);line-height:1.12;font-weight:500;letter-spacing:-.034em;text-wrap:pretty}
+.tu-say .say-w{cursor:pointer;text-decoration-thickness:3px;border-radius:6px;transition:color .2s}
+.tu-say .say-w:hover{color:#ffb08a}
+.tu-end{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.tu-note{max-width:48ch;margin-top:14px;font-size:13px;color:var(--text3)}
+.tu-go{display:inline-flex;align-items:center;gap:14px;padding:7px 7px 7px 22px;border:0;border-radius:999px;background:var(--text);color:#0b0c12;font-size:15px;font-weight:500;transition:opacity .25s,transform .25s var(--spring)}
+.tu-go i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#fff;transition:transform .3s var(--spring)}
+.tu-go i .ic{width:16px;height:16px;stroke-width:2}
+[dir="rtl"] .tu-go i .ic{transform:scaleX(-1)}
+.tu-go:hover i{transform:translateX(3px)}
+[dir="rtl"] .tu-go:hover i{transform:translateX(-3px)}
+.tu-go:active{transform:scale(.97)}
+.tu-go:disabled{opacity:.35;cursor:default}
+.tu-go:disabled i{transform:none}
+.tu-foot{display:flex;align-items:center;gap:14px 22px;height:92px;padding:0 clamp(18px,3.4vw,48px)}
+.tu-foot .tu-go{margin-inline-start:auto}
+.tu-live{display:flex;align-items:center;gap:12px;min-width:0;font-size:13px;color:var(--text2)}
+.tu-live b{color:var(--text);font-weight:500}
+.tu-strip{display:flex;gap:4px;flex:none}
+.tu-strip i{width:6px;height:6px;border-radius:50%;background:rgba(236,232,255,.16);transition:background .4s}
+.tu-strip i.l{background:var(--sun)}
+.tu-hint{font-size:13px;color:var(--text3)}
+.tu[data-step="4"] .tu-live{margin-inline-start:0}
+
+/* the echo map */
+.echo{position:relative;justify-self:center;width:min(100%,calc(100vh - 220px),620px);aspect-ratio:1;transition:transform .7s var(--ease)}
+.echo-map{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.echo-ring circle{fill:rgba(236,232,255,.12)}
+.echo-tick{stroke:rgba(236,232,255,.13);stroke-width:2;stroke-linecap:round;transition:stroke .35s}
+.echo-tick.on{stroke:var(--sun)}
+.echo-line{fill:none;stroke:rgba(255,115,67,.55);stroke-width:1;stroke-dasharray:2 6;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;transition:transform .9s var(--ease)}
+.echo-pulse{fill:none;stroke:var(--violet);stroke-width:1;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;opacity:0;animation:echo-pulse 4.4s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes echo-pulse{0%{transform:scale(.4);opacity:.5}100%{transform:scale(2.95);opacity:0}}
+.echo-g{transition:transform .95s var(--ease)}
+.echo-dot{fill:rgba(236,232,255,.3);transform:scale(.5);transform-box:fill-box;transform-origin:center;transition:transform .5s var(--spring),fill .45s}
+.echo-dot.on{fill:var(--sun);transform:scale(1)}
+.echo-dot.top{stroke:rgba(255,115,67,.38);stroke-width:8}
+.echo-hit{fill:transparent}
+.echo-core{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;pointer-events:none}
+.echo-core small{max-width:150px;font-size:13px;line-height:1.35;color:var(--text2)}
+.echo-core small b{color:var(--text);font-weight:500}
+.echo-label{position:absolute;left:50%;top:50%;z-index:2;width:max-content;max-width:250px;padding:9px 12px;border-radius:12px;border:1px solid var(--hair2);background:rgba(14,16,25,.94);font-size:13px;line-height:1.35;pointer-events:none;opacity:0;
+  transition:opacity .25s,left .95s var(--ease),top .95s var(--ease)}
+.echo-label.on{opacity:1}
+.echo-label em{display:block;margin-bottom:3px;font-style:normal;font-size:12px;color:#ffb08a}
+.echo.sweep{transform:scale(1.05)}
+.echo.sweep .echo-tick{stroke:var(--sun)}
+
+/* narrow windows: one column, and the strip in the footer stands in for the map */
+@media (max-width:880px){
+  .tu-main{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:22px}
+  .tu-main .echo{display:none}
+  .tu-hint{display:none}
+  .tu-q{max-height:100%}
+}
+@media (max-width:560px){
+  .tu-top{gap:10px;height:64px} .tu-sky::before{background-position:0 64px,0 calc(100% - 84px)}
+  .tu-brand span{display:none} .tu-segs{margin-inline-start:2px} .tu-segs i{width:18px}
+  .tu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tu-chip{gap:12px;padding:11px 12px 10px}
+  .tu-foot{position:relative;height:84px;gap:10px 12px}
+  .tu-strip{position:absolute;top:-3px;inset-inline:16px;justify-content:space-between;gap:0}
+  .tu-strip i{width:5px;height:5px;background:#3a3e54}
+  .tu-lede{font-size:15px}
+}
+@media (max-width:420px){
+  .tu-segs{display:none}
+  .tu-top,.tu-main,.tu-foot{padding-inline:16px}
+}
+@container view (max-width:900px){
+  .hero:has(.tuned){grid-template-columns:minmax(0,1fr)}
+}
+@container view (max-width:700px){
+  .figs.counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  button.fig{flex-direction:column;align-items:flex-start;gap:12px}
+  button.fig .eyebrow{overflow-wrap:normal}
+  .list.cards{grid-template-columns:minmax(0,1fr)}
+  .tile::after{display:none}
+  .tile .meta{padding-inline-end:0}
+  .lead-score{top:16px;inset-inline-end:14px;transform:scale(.8);transform-origin:top right}
+  .lead-story .meta{padding-inline-end:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tu,.tu *,.view.enter,.view.enter *,.nav-thumb,.dm circle,.vote .ic,.tile,.list.cards>*,.btn,.tuned-strip i{animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1245,6 +1541,92 @@ Object.assign(STR.es, {
   "you.fresh.how": "Dos veces al día Fladder sale a volar: busca, contrasta cada dato con la página del propio fabricante y anota lo que importa.", "you.fresh.how.off": "Ahora mismo no hay vuelos programados.",
 });
 
+// ---------- strings for tuning: the first-visit flow, the echo map, the card on Today, the cards view ----------
+Object.assign(STR.en, {
+  "area.image": "Images", "area.code": "Coding", "area.tools": "Work tools", "area.price": "Prices", "area.industry": "Rules and companies", "area.agents": "Agents and automation", "area.data": "Data", "area.writing": "Writing", "area.research": "Research",
+  "tune.aria": "Tune Fladder to your work", "tune.skip": "Skip for now", "tune.back": "Back", "tune.next": "Continue", "tune.step": "of {b}",
+  "tune.hint": "You can change all of this later under You.",
+  "tune.q.role": "What do you do?", "tune.p.role": "One answer is enough. It decides where Fladder starts listening.",
+  "tune.q.areas": "What should Fladder listen for?", "tune.p.areas": "Pick what touches your work. Each dot is an update in the feed, and it moves toward you as you choose.",
+  "tune.q.tools": "Which tools are on your desk?", "tune.p.tools": "News about a tool you use goes to the front. The number is how many updates mention it right now.",
+  "tune.q.depth": "How much do you want to see?", "tune.p.depth": "This sets what Fladder shows first. Everything else stays one click away.",
+  "tune.q.done": "This is your Fladder", "tune.p.done": "Tap a word to change it.",
+  "tune.other.ph": "What do you work with? For example architecture", "tune.tools.add": "Add another tool and press Enter", "tune.tools.more": "Show more tools", "tune.hits": "{n} updates mention it",
+  "tune.depth.essential": "Only the essential", "tune.depth.essential.p": "The few things that change what you do this week.",
+  "tune.depth.high": "What is worth knowing", "tune.depth.high.p": "The essential, and what is clearly useful soon.",
+  "tune.depth.all": "Everything, sorted", "tune.depth.all.p": "The whole feed, the most important first.",
+  "tune.say": "{role}, and I follow {areas}. Show me {depth}.", "tune.say.bare": "{role}. Show me {depth}.", "tune.say.other": "I work with {x}",
+  "tune.say.depth.essential": "only the essential", "tune.say.depth.high": "what is worth knowing", "tune.say.depth.all": "everything, sorted",
+  "tune.go": "Start reading", "tune.save": "Save it to a free account", "tune.save.p": "An account keeps this on every device and lets you upvote and comment. Without one it stays in this browser.",
+  "tune.live": "of {m} updates are above your line", "tune.live.gen": "{m} updates, not sorted for you yet",
+  "echo.you": "for you", "echo.gen": "big for everyone", "echo.of": "of {m} right now", "echo.near": "Closest to you",
+  "role.film": "Film and video", "role.design": "Design and images", "role.music": "Music and audio", "role.code": "Software", "role.write": "Writing and content", "role.market": "Marketing and sales",
+  "role.research": "Research and data", "role.ops": "Running a business", "role.teach": "Teaching", "role.legal": "Law and finance", "role.curious": "Just curious", "role.other": "Something else",
+  "role.say.film": "I make films", "role.say.design": "I design", "role.say.music": "I make music", "role.say.code": "I build software", "role.say.write": "I write", "role.say.market": "I work in marketing",
+  "role.say.research": "I do research", "role.say.ops": "I run a business", "role.say.teach": "I teach", "role.say.legal": "I work in law and finance", "role.say.curious": "I am curious about AI", "role.say.other": "I do something else",
+  "tuned.aria": "What this page is tuned to", "tuned.none": "Tell Fladder what you do. In a minute these {n} updates are sorted for your work.", "tuned.go": "Tune Fladder", "tuned.re": "Retune", "tuned.profile": "Your profile",
+  "tuned.for": "Sorted for {who}.", "tuned.count": "{n} of {m} updates are above your line.",
+  "list.view": "Show as", "list.cards": "Cards", "list.rows": "List",
+  "below.h": "Below your line", "below.show": "Show {n} more below your line", "below.show1": "Show 1 more below your line", "below.hide": "Hide what is below your line",
+  "you.line.h": "How much you see", "you.line.p": "What Fladder shows first on Today. Everything else stays one click away.",
+});
+Object.assign(STR.sv, {
+  "area.image": "Bild", "area.code": "Kod", "area.tools": "Arbetsverktyg", "area.price": "Priser", "area.industry": "Regler och bolag", "area.data": "Data", "area.writing": "Text", "area.research": "Research",
+  "tune.aria": "Ställ in Fladder efter ditt arbete", "tune.skip": "Hoppa över nu", "tune.back": "Tillbaka", "tune.next": "Fortsätt", "tune.step": "av {b}",
+  "tune.hint": "Du kan ändra allt det här senare under Du.",
+  "tune.q.role": "Vad jobbar du med?", "tune.p.role": "Ett svar räcker. Det avgör var Fladder börjar lyssna.",
+  "tune.q.areas": "Vad ska Fladder lyssna efter?", "tune.p.areas": "Välj det som rör ditt arbete. Varje prick är en nyhet i flödet, och den rör sig mot dig när du väljer.",
+  "tune.q.tools": "Vilka verktyg använder du?", "tune.p.tools": "Nyheter om ett verktyg du använder hamnar först. Siffran visar hur många nyheter som nämner det just nu.",
+  "tune.q.depth": "Hur mycket vill du se?", "tune.p.depth": "Det här avgör vad Fladder visar först. Allt annat finns ett klick bort.",
+  "tune.q.done": "Det här är ditt Fladder", "tune.p.done": "Tryck på ett ord för att ändra det.",
+  "tune.other.ph": "Vad jobbar du med? Till exempel arkitektur", "tune.tools.add": "Lägg till ett verktyg och tryck Enter", "tune.tools.more": "Visa fler verktyg", "tune.hits": "{n} nyheter nämner det",
+  "tune.depth.essential": "Bara det viktigaste", "tune.depth.essential.p": "Det fåtal saker som ändrar vad du gör den här veckan.",
+  "tune.depth.high": "Det som är värt att veta", "tune.depth.high.p": "Det viktigaste, och det som tydligt är användbart snart.",
+  "tune.depth.all": "Allt, sorterat", "tune.depth.all.p": "Hela flödet, det viktigaste först.",
+  "tune.say": "{role} och följer {areas}. Visa mig {depth}.", "tune.say.bare": "{role}. Visa mig {depth}.", "tune.say.other": "Jag jobbar med {x}",
+  "tune.say.depth.essential": "bara det viktigaste", "tune.say.depth.high": "det som är värt att veta", "tune.say.depth.all": "allt, sorterat",
+  "tune.go": "Börja läsa", "tune.save": "Spara det i ett gratis konto", "tune.save.p": "Med ett konto finns det här på alla dina enheter, och du kan rösta och kommentera. Utan konto stannar det i den här webbläsaren.",
+  "tune.live": "av {m} nyheter ligger över din linje", "tune.live.gen": "{m} nyheter, ännu inte sorterade för dig",
+  "echo.you": "för dig", "echo.gen": "stora för alla", "echo.of": "av {m} just nu", "echo.near": "Närmast dig",
+  "role.film": "Film och video", "role.design": "Design och bild", "role.music": "Musik och ljud", "role.code": "Mjukvara", "role.write": "Text och innehåll", "role.market": "Marknad och sälj",
+  "role.research": "Forskning och data", "role.ops": "Driva företag", "role.teach": "Undervisning", "role.legal": "Juridik och finans", "role.curious": "Bara nyfiken", "role.other": "Något annat",
+  "role.say.film": "Jag gör film", "role.say.design": "Jag formger", "role.say.music": "Jag gör musik", "role.say.code": "Jag bygger mjukvara", "role.say.write": "Jag skriver", "role.say.market": "Jag jobbar med marknadsföring",
+  "role.say.research": "Jag forskar", "role.say.ops": "Jag driver företag", "role.say.teach": "Jag undervisar", "role.say.legal": "Jag jobbar med juridik och finans", "role.say.curious": "Jag är nyfiken på AI", "role.say.other": "Jag gör något annat",
+  "tuned.aria": "Vad sidan är inställd på", "tuned.none": "Berätta vad du jobbar med. På en minut är de här {n} nyheterna sorterade för ditt arbete.", "tuned.go": "Ställ in Fladder", "tuned.re": "Ställ in igen", "tuned.profile": "Din profil",
+  "tuned.for": "Sorterat för {who}.", "tuned.count": "{n} av {m} nyheter ligger över din linje.",
+  "list.view": "Visa som", "list.cards": "Kort", "list.rows": "Lista",
+  "below.h": "Under din linje", "below.show": "Visa {n} till under din linje", "below.show1": "Visa 1 till under din linje", "below.hide": "Dölj det som ligger under din linje",
+  "you.line.h": "Hur mycket du ser", "you.line.p": "Vad Fladder visar först på Idag. Allt annat finns ett klick bort.",
+});
+Object.assign(STR.es, {
+  "area.image": "Imágenes", "area.code": "Programación", "area.tools": "Herramientas de trabajo", "area.price": "Precios", "area.industry": "Normas y empresas", "area.data": "Datos", "area.writing": "Escritura", "area.research": "Investigación",
+  "tune.aria": "Ajusta Fladder a tu trabajo", "tune.skip": "Saltar por ahora", "tune.back": "Atrás", "tune.next": "Continuar", "tune.step": "de {b}",
+  "tune.hint": "Puedes cambiar todo esto más tarde en Tú.",
+  "tune.q.role": "¿A qué te dedicas?", "tune.p.role": "Basta con una respuesta. Decide dónde empieza a escuchar Fladder.",
+  "tune.q.areas": "¿Qué debe escuchar Fladder?", "tune.p.areas": "Elige lo que toca tu trabajo. Cada punto es una novedad del feed y se acerca a ti según eliges.",
+  "tune.q.tools": "¿Qué herramientas usas?", "tune.p.tools": "Las novedades sobre una herramienta que usas van delante. El número indica cuántas novedades la mencionan ahora.",
+  "tune.q.depth": "¿Cuánto quieres ver?", "tune.p.depth": "Esto decide qué muestra Fladder primero. Todo lo demás queda a un clic.",
+  "tune.q.done": "Este es tu Fladder", "tune.p.done": "Toca una palabra para cambiarla.",
+  "tune.other.ph": "¿Con qué trabajas? Por ejemplo, arquitectura", "tune.tools.add": "Añade otra herramienta y pulsa Intro", "tune.tools.more": "Mostrar más herramientas", "tune.hits": "{n} novedades la mencionan",
+  "tune.depth.essential": "Solo lo esencial", "tune.depth.essential.p": "Las pocas cosas que cambian lo que haces esta semana.",
+  "tune.depth.high": "Lo que vale la pena saber", "tune.depth.high.p": "Lo esencial y lo que claramente será útil pronto.",
+  "tune.depth.all": "Todo, ordenado", "tune.depth.all.p": "Todo el feed, lo más importante primero.",
+  "tune.say": "{role}, y sigo {areas}. Enséñame {depth}.", "tune.say.bare": "{role}. Enséñame {depth}.", "tune.say.other": "Trabajo con {x}",
+  "tune.say.depth.essential": "solo lo esencial", "tune.say.depth.high": "lo que vale la pena saber", "tune.say.depth.all": "todo, ordenado",
+  "tune.go": "Empezar a leer", "tune.save": "Guardarlo en una cuenta gratis", "tune.save.p": "Una cuenta lo guarda en todos tus dispositivos y te deja votar y comentar. Sin cuenta se queda en este navegador.",
+  "tune.live": "de {m} novedades están por encima de tu línea", "tune.live.gen": "{m} novedades, aún sin ordenar para ti",
+  "echo.you": "para ti", "echo.gen": "grandes para todos", "echo.of": "de {m} ahora mismo", "echo.near": "Lo más cercano a ti",
+  "role.film": "Cine y vídeo", "role.design": "Diseño e imagen", "role.music": "Música y audio", "role.code": "Software", "role.write": "Escritura y contenido", "role.market": "Marketing y ventas",
+  "role.research": "Investigación y datos", "role.ops": "Dirigir una empresa", "role.teach": "Enseñanza", "role.legal": "Derecho y finanzas", "role.curious": "Solo curiosidad", "role.other": "Otra cosa",
+  "role.say.film": "Hago cine y vídeo", "role.say.design": "Diseño", "role.say.music": "Hago música", "role.say.code": "Desarrollo software", "role.say.write": "Escribo", "role.say.market": "Trabajo en marketing",
+  "role.say.research": "Investigo", "role.say.ops": "Dirijo una empresa", "role.say.teach": "Enseño", "role.say.legal": "Trabajo en derecho y finanzas", "role.say.curious": "Tengo curiosidad por la IA", "role.say.other": "Me dedico a otra cosa",
+  "tuned.aria": "A qué está ajustada esta página", "tuned.none": "Cuéntale a Fladder a qué te dedicas. En un minuto estas {n} novedades quedan ordenadas para tu trabajo.", "tuned.go": "Ajustar Fladder", "tuned.re": "Volver a ajustar", "tuned.profile": "Tu perfil",
+  "tuned.for": "Ordenado para {who}.", "tuned.count": "{n} de {m} novedades están por encima de tu línea.",
+  "list.view": "Mostrar como", "list.cards": "Tarjetas", "list.rows": "Lista",
+  "below.h": "Por debajo de tu línea", "below.show": "Mostrar {n} más por debajo de tu línea", "below.show1": "Mostrar 1 más por debajo de tu línea", "below.hide": "Ocultar lo que queda por debajo de tu línea",
+  "you.line.h": "Cuánto ves", "you.line.p": "Lo que Fladder muestra primero en Hoy. Todo lo demás queda a un clic.",
+});
+
 // ---------- helpers: elements, text, numbers ----------
 const NS = "http://www.w3.org/2000/svg";
 let LANG = "en";
@@ -1689,7 +2071,7 @@ const S = {
   got: { meta: false, updates: false, boards: false, me: false },
   profile: null,
   takes: { items: {} },
-  st: { seen: {}, off: [], sort: "you", lang: null, langs: [], deskLater: false, notifyMin: "high", aiOk: false },
+  st: { seen: {}, off: [], sort: "you", lang: null, langs: [], deskLater: false, notifyMin: "high", aiOk: false, depth: null, tuned: 0, cards: true },
   web: false, me: null,
   ui: { filter: null, board: null, metric: Object.create(null), calc: Object.create(null), task: null, llmSort: { k: "index", dir: -1 }, askBusy: false, askErr: null, answers: [], askDraft: "", sheet: null, talk: null, modal: null, pBusy: 0, pErr: null, tr: null },
   stale: false, nodb: false, booted: false, inApp: false, perms: null, install: "unavailable", os: "other",
@@ -1734,11 +2116,11 @@ const whatFor = (u) => { const tk = take(u); return (tk && L(tk.what)) || L(u.wh
 const meansFor = (u) => { const tk = take(u); return (tk && L(tk.means)) || L(u.means); };
 const whyFor = (u) => { const tk = take(u); return tk ? L(tk.why) : ""; };
 const nextFor = (u) => { const tk = take(u); return tk ? L(tk.next) : ""; };
-function baseScore(u) {
+// The sum is the same for the stored profile and for one that is still being put together in the tuning flow.
+function baseScore(u, p = S.profile) {
   let s = u.weight;
-  const p = S.profile;
   if (p) {
-    const areas = new Set([...(p.areas || []), ...activeProjects().flatMap((x) => x.areas || [])]);
+    const areas = new Set([...(p.areas || []), ...(p === S.profile ? activeProjects().flatMap((x) => x.areas || []) : [])]);
     const ov = (u.areas || []).filter((a) => areas.has(a)).length;
     s += ov ? 4 + ov * 4 : -20;
     const hay = (L(u.title) + " " + L(u.what) + " " + (u.lab || "")).toLowerCase();
@@ -1798,7 +2180,7 @@ function saveState() {
     // Read marks for updates that have left the feed are dropped, but never while the feed itself looks empty.
     const ids = new Set(live().map((u) => u.id)), prune = S.got.updates && ids.size > 0;
     const seen = {}; Object.keys(S.st.seen).forEach((k) => { if (!prune || ids.has(k)) seen[k] = 1; });
-    const body = { seen, off: S.st.off.slice(0, 40), sort: S.st.sort, lang: S.st.lang || LANG, langs: myLangs().slice(0, 6), deskLater: !!S.st.deskLater, notifyMin: S.st.notifyMin, aiOk: !!S.st.aiOk };
+    const body = { seen, off: S.st.off.slice(0, 40), sort: S.st.sort, lang: S.st.lang || LANG, langs: myLangs().slice(0, 6), deskLater: !!S.st.deskLater, notifyMin: S.st.notifyMin, aiOk: !!S.st.aiOk, depth: S.st.depth || null, tuned: S.st.tuned || 0, cards: S.st.cards !== false };
     saving = saving.then(() => S.caps.db.doc(mine("state")).set(body)).catch(saveFail);
   }, 900);
 }
@@ -2189,6 +2571,7 @@ function onData() {
     const typing = (S.view === "ask" && (S.ui.askBusy || document.activeElement === $("#ask-q"))) || (document.activeElement && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName));
     if (!typing && !S.ui.modal) renderView(); else viewStale = true;
     if (S.ui.want && S.got.updates) { const id = S.ui.want; S.ui.want = null; if (live().some((u) => u.id === id)) openSheet(id); }
+    maybeTune();
     syncDesktop();
   }, 60);
 }
@@ -2201,13 +2584,16 @@ function loadLocalState() {
 // The reader's private documents: profile and sorting live, state read once.
 const okProfile = (p) => (p && typeof p === "object" && !Array.isArray(p) && (L(p.headline) || L(p.role) || L(p.makes)) ? p : null);
 const okTakes = (v) => (v && v.items && typeof v.items === "object" && !Array.isArray(v.items) ? v.items : {});
-const ST_KEYS = ["off", "sort", "lang", "langs", "deskLater", "notifyMin", "aiOk"];
+const ST_KEYS = ["off", "sort", "lang", "langs", "deskLater", "notifyMin", "aiOk", "depth", "tuned", "cards"];
 function checkState() {
   if (!S.st.seen || typeof S.st.seen !== "object") S.st.seen = {};
   if (!Array.isArray(S.st.off)) S.st.off = [];
   if (!["you", "new"].includes(S.st.sort)) S.st.sort = "you";
   if (!["essential", "high", "all"].includes(S.st.notifyMin)) S.st.notifyMin = "high";
   if (!validCode(S.st.lang)) S.st.lang = null;
+  if (!["essential", "high", "all"].includes(S.st.depth)) S.st.depth = null;
+  S.st.tuned = S.st.tuned === 1 || S.st.tuned === 2 ? S.st.tuned : 0;
+  S.st.cards = S.st.cards !== false;
   S.st.langs = myLangs().slice(0, 6);
 }
 async function readState(again) {
@@ -2223,7 +2609,7 @@ async function readState(again) {
     }
     S.stLoaded = true;
     if (S.stDirty) { S.stDirty = false; saveState(); }
-    render(); syncDesktop();
+    render(); maybeTune(); syncDesktop();
   } catch (e) { if (!again) setTimeout(() => readState(true), 5000); /* until it is read, the local copy stands in and nothing is written over the stored one */ }
 }
 let meStarted = false;
@@ -2240,7 +2626,10 @@ async function loadMe() {
   const meTimer = setTimeout(() => { if (!S.got.me) { S.got.me = true; onData(); } }, 6000);
   db.doc(mine("profile")).onSnapshot((snap) => {
     S.profile = snap.exists ? okProfile(snap.data()) : null;
-    if (!(snap.metadata && snap.metadata.fromCache && !snap.exists)) { S.got.me = true; S.meLoaded = true; clearTimeout(meTimer); }
+    const sure = !(snap.metadata && snap.metadata.fromCache && !snap.exists);
+    // Tuning done before signing in follows the reader into a new account. An account that has a profile keeps its own.
+    if (sure && S.web) { const lp = okProfile(lsGet(LS_KEY + "-profile")); try { localStorage.removeItem(LS_KEY + "-profile"); } catch (e) { /* storage may be off */ } if (!S.profile && lp && lp.src === "quick") { saveProfile(lp); saveState(); } }
+    if (sure) { S.got.me = true; S.meLoaded = true; clearTimeout(meTimer); }
     onData();
   }, () => { S.got.me = true; clearTimeout(meTimer); onData(); });
   db.doc(mine("takes")).onSnapshot((snap) => {
@@ -2893,6 +3282,297 @@ function viewTop() {
   ];
 }
 
+// ---------- tuning: a short start that tells Fladder what to listen for, and the echo map that shows it working ----------
+// A reader answers four things (what they do, what to follow, which tools, how much). The answers become a small
+// profile that sorts the feed in the browser, with no account and no Claude needed. Pro can go deeper from there.
+const ROLES = {
+  film: { areas: ["video", "image", "audio", "tools"], tools: ["Higgsfield", "Runway", "Kling", "Veo", "Seedance", "DaVinci Resolve", "Premiere Pro", "After Effects", "ComfyUI", "Midjourney", "ElevenLabs"] },
+  design: { areas: ["image", "tools", "video"], tools: ["Midjourney", "Figma", "Photoshop", "ComfyUI", "Canva", "Higgsfield"] },
+  music: { areas: ["audio", "tools"], tools: ["Suno", "Udio", "ElevenLabs", "Ableton"] },
+  code: { areas: ["code", "agents", "llm", "price"], tools: ["Claude Code", "Cursor", "Codex", "GitHub Copilot", "Claude", "ChatGPT"] },
+  write: { areas: ["writing", "llm", "research"], tools: ["ChatGPT", "Claude", "Gemini", "Notion", "Perplexity"] },
+  market: { areas: ["writing", "image", "video", "data"], tools: ["ChatGPT", "Claude", "Canva", "Midjourney", "Gemini"] },
+  research: { areas: ["research", "data", "llm"], tools: ["Perplexity", "ChatGPT", "Claude", "Gemini", "NotebookLM"] },
+  ops: { areas: ["agents", "tools", "price", "industry"], tools: ["ChatGPT", "Claude", "Copilot", "Gemini", "Zapier", "Notion"] },
+  teach: { areas: ["writing", "research", "llm", "tools"], tools: ["ChatGPT", "Claude", "Gemini", "NotebookLM", "Copilot"] },
+  legal: { areas: ["industry", "research", "data", "llm"], tools: ["ChatGPT", "Claude", "Copilot", "Gemini"] },
+  curious: { areas: ["llm", "industry", "tools"], tools: ["ChatGPT", "Claude", "Gemini"] },
+  other: { areas: ["llm", "tools"], tools: ["ChatGPT", "Claude", "Gemini"] },
+};
+const TOOLS = ["ChatGPT", "Claude", "Gemini", "Copilot", "Perplexity", "NotebookLM", "Claude Code", "Cursor", "Codex", "GitHub Copilot", "Midjourney", "Higgsfield", "Runway", "Kling", "Veo", "Seedance", "Sora", "ComfyUI", "DaVinci Resolve", "Premiere Pro", "After Effects", "Photoshop", "Figma", "Canva", "Suno", "Udio", "ElevenLabs", "Ableton", "Notion", "Zapier"];
+const DEPTHS = ["essential", "high", "all"];
+const depthLevel = (d) => (d === "essential" ? 4 : d === "high" ? 3 : 1);
+// What counts as "for you" on Today: the reader's line when they have set one, and anything of medium weight or more when not.
+const relLevel = () => (S.st.depth === "essential" ? 4 : S.st.depth === "high" ? 3 : 2);
+const calm = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return true; } };
+
+// ---------- dot-matrix numerals: 5 by 7 dots, lit one after another when the number changes ----------
+const DM = {
+  0: ["01110", "10001", "10011", "10101", "11001", "10001", "01110"], 1: ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+  2: ["01110", "10001", "00001", "00010", "00100", "01000", "11111"], 3: ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+  4: ["00010", "00110", "01010", "10010", "11111", "00010", "00010"], 5: ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+  6: ["00110", "01000", "10000", "11110", "10001", "10001", "01110"], 7: ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+  8: ["01110", "10001", "10001", "01110", "10001", "10001", "01110"], 9: ["01110", "10001", "10001", "01111", "00001", "00010", "01100"],
+};
+function dmSet(s, text) {
+  const chars = String(text).replace(/[^0-9]/g, "").split(""); if (!chars.length) chars.push("0");
+  const dot = s._d, step = dot + s._g;
+  if (s._n !== chars.length) {
+    s._n = chars.length;
+    const w = (chars.length - 1) * 6 * step + 4 * step + dot, h = 6 * step + dot;
+    s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.setAttribute("width", w); s.setAttribute("height", h);
+    s.replaceChildren();
+    chars.forEach((_, i) => { for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) s.append(sv("circle", { cx: i * 6 * step + x * step + dot / 2, cy: y * step + dot / 2, r: dot / 2, style: { "transition-delay": (x + y) * 14 + "ms" } })); });
+  }
+  chars.forEach((ch, i) => { const g = DM[ch] || DM[0]; for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) s.children[i * 35 + y * 5 + x].classList.toggle("on", g[y][x] === "1"); });
+  return s;
+}
+function dmNode(text, dot = 5, gap = 2) { const s = sv("svg", { class: "dm", "aria-hidden": "true", focusable: "false" }); s._d = dot; s._g = gap; return dmSet(s, text); }
+
+// ---------- a ring of ticks around a number: the lit part is the share ----------
+function gaugeNode(frac, inner, size, n = 48) {
+  const lit = Math.round(n * clamp(frac, 0, 1)), s = sv("svg", { class: "gauge-r", viewBox: "0 0 100 100", "aria-hidden": "true", focusable: "false" });
+  for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i / n) * Math.PI * 2; s.append(sv("line", { class: i < lit ? "on" : null, x1: 50 + 41 * Math.cos(a), y1: 50 + 41 * Math.sin(a), x2: 50 + 48.5 * Math.cos(a), y2: 50 + 48.5 * Math.sin(a), style: { "animation-delay": i * 11 + "ms" } })); }
+  return el("span", { class: "gauge", style: { width: size + "px", height: size + "px" } }, s, inner);
+}
+
+// ---------- the echo map: every update is a dot; the more it matters to this reader, the closer it sits ----------
+function echoNode() {
+  const C = 300, R0 = 118, R1 = 262, GOLD = 2.39996323;
+  const svg = sv("svg", { class: "echo-map", viewBox: "0 0 600 600", "aria-hidden": "true", focusable: "false" });
+  [150, 200, 250].forEach((r, ri) => { const n = Math.round((2 * Math.PI * r) / 12), g = sv("g", { class: "echo-ring" }); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; g.append(sv("circle", { cx: C + r * Math.cos(a), cy: C + r * Math.sin(a), r: 1.2 })); } svg.append(g); });
+  const ticks = [];
+  for (let i = 0; i < 90; i++) { const a = -Math.PI / 2 + (i / 90) * Math.PI * 2, ln = sv("line", { class: "echo-tick", x1: C + 283 * Math.cos(a), y1: C + 283 * Math.sin(a), x2: C + 294 * Math.cos(a), y2: C + 294 * Math.sin(a), style: { "transition-delay": i * 5 + "ms" } }); ticks.push(ln); svg.append(ln); }
+  const pulse = sv("circle", { class: "echo-pulse", cx: C, cy: C, r: 100 }), line = sv("circle", { class: "echo-line", cx: C, cy: C, r: 100 });
+  const dots = sv("g");
+  svg.append(pulse, line, dots);
+  const num = dmNode("0", 11, 4), cap = el("small"), label = el("div", { class: "echo-label" }), core = el("div", { class: "echo-core" }, num, cap);
+  const node = el("div", { class: "echo" }, svg, core, label);
+  const by = new Map(); let order = 0, model = null, pinned = null;
+  const rOf = (score) => R1 - (clamp(score, 0, 100) / 100) * (R1 - R0);
+  // The label sits beside its dot, on the first side where it covers neither the number in the middle nor the edge of the window.
+  let shown = null;
+  const show = (it) => {
+    shown = it || null;
+    if (!it) { label.classList.remove("on"); return; }
+    const d = by.get(it.id); if (!d) return;
+    fill(label, it === pinned ? el("em", { text: t("echo.near") }) : null, it.title);
+    const W = node.clientWidth || 600, k = W / 600, x = d.x * k, y = d.y * k, c = C * k, lw = label.offsetWidth || 220, lh = label.offsetHeight || 60, gap = 16, core = 104;
+    const rc = node.getBoundingClientRect(), lo = -Math.max(0, Math.min(40, rc.left - 12)), hi = W + Math.max(0, Math.min(90, innerWidth - rc.right - 12));
+    const right = d.x >= C, below = d.y >= C, xs = right ? [x - 20, x - lw / 2, x - lw + 20] : [x - lw + 20, x - lw / 2, x - 20];
+    const side = (r) => [r ? x + gap : x - gap - lw, y - lh / 2], rows = (bl) => xs.map((l) => [l, bl ? y + gap : y - gap - lh]);
+    const all = [side(right)].concat(rows(below), rows(!below), [side(!right)]);
+    const fits = (p) => { const nx = clamp(c, p[0], p[0] + lw), ny = clamp(c, p[1], p[1] + lh); return Math.hypot(nx - c, ny - c) >= core && p[0] >= lo && p[0] + lw <= hi && p[1] >= -8 && p[1] + lh <= W + 8; };
+    const p = all.find(fits) || [clamp(all[1][0], lo, Math.max(lo, hi - lw)), all[1][1]];
+    label.style.left = p[0].toFixed(1) + "px"; label.style.top = p[1].toFixed(1) + "px"; label.classList.add("on");
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => { if (shown) show(shown); }).observe(node);
+  function update(m) {
+    model = m;
+    const ids = new Set(m.items.map((x) => x.id));
+    by.forEach((d, id) => { if (!ids.has(id)) { d.g.remove(); by.delete(id); } });
+    let fresh = false;
+    m.items.forEach((it) => {
+      let d = by.get(it.id);
+      if (!d) {
+        const c = sv("circle", { class: "echo-dot", r: 6.5 }), hit = sv("circle", { class: "echo-hit", r: 15 }), g = sv("g", { class: "echo-g", style: { transform: `translate(${C}px,${C}px)`, "transition-delay": Math.min(order, 30) * 22 + "ms" } }, c, hit);
+        d = { g, c, a: -Math.PI / 2 + order++ * GOLD, it }; by.set(it.id, d); dots.append(g); fresh = true;
+        hit.addEventListener("pointerenter", () => show(d.it)); hit.addEventListener("pointerleave", () => show(pinned));
+      }
+      d.it = it;
+      const r = rOf(it.score); d.x = C + r * Math.cos(d.a); d.y = C + r * Math.sin(d.a);
+    });
+    // New dots start in the middle and fly out to their place; after that they only glide when the reader chooses.
+    if (fresh) void svg.getBoundingClientRect();
+    by.forEach((d) => {
+      d.g.style.transform = `translate(${d.x.toFixed(1)}px,${d.y.toFixed(1)}px)`;
+      d.c.classList.toggle("on", d.it.score >= m.line);
+    });
+    if (fresh) setTimeout(() => by.forEach((d) => { d.g.style.transitionDelay = "0ms"; }), 1700);
+    const inside = m.items.filter((x) => x.score >= m.line);
+    line.style.transform = `scale(${((m.line <= 5 ? R1 + 12 : rOf(m.line) + 11) / 100).toFixed(3)})`;
+    const lit = m.items.length ? Math.round((90 * inside.length) / m.items.length) : 0;
+    ticks.forEach((ln, i) => ln.classList.toggle("on", i < lit));
+    dmSet(num, inside.length);
+    fill(cap, el("b", { text: t(m.personal ? "echo.you" : "echo.gen") }), " ", t("echo.of", { m: m.items.length }));
+    pinned = m.personal ? inside.slice().sort((a, b) => b.score - a.score)[0] || null : null;
+    by.forEach((d) => d.c.classList.toggle("top", !!pinned && d.it.id === pinned.id));
+    show(pinned);
+  }
+  return { node, update, sweep: () => node.classList.add("sweep") };
+}
+
+// ---------- the reader's line, as a sentence ----------
+// Names the pieces of a tuned profile; "onJump" makes each piece a button that goes back to its step.
+function tuneSay(d, onJump) {
+  // The words are spans, not buttons, so the sentence breaks into lines like any other sentence.
+  const word = (text, step) => (onJump ? el("span", { class: "say-w", role: "button", tabindex: 0, text, on: { click: () => onJump(step), keydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onJump(step); } } } }) : el("span", { class: "say-w", text }));
+  const role = d.role === "other" && d.roleText ? t("tune.say.other", { x: d.roleText }) : t("role.say." + (own(ROLES, d.role) ? d.role : "curious"));
+  const areas = (d.areas || []).filter((a) => AREAS.includes(a)).slice(0, 6);
+  const parts = t(areas.length ? "tune.say" : "tune.say.bare").split(/(\{role\}|\{areas\}|\{depth\})/).filter(Boolean);
+  let list = [];
+  if (areas.length) {
+    const names = areas.map((a) => t("area." + a).toLocaleLowerCase(loc()));
+    try { list = new Intl.ListFormat(loc(), { style: "long", type: "conjunction" }).formatToParts(names).map((p) => (p.type === "element" ? word(p.value, 1) : p.value)); }
+    catch (e) { list = names.flatMap((n, i) => (i ? [", ", word(n, 1)] : [word(n, 1)])); }
+  }
+  return parts.flatMap((p) => (p === "{role}" ? [word(role, 0)] : p === "{areas}" ? list : p === "{depth}" ? [word(t("tune.say.depth." + (DEPTHS.includes(d.depth) ? d.depth : "high")), 3)] : [p]));
+}
+const tuneOf = (p) => ({ role: (p && p.pick && p.pick.role) || null, roleText: (p && typeof p.makes === "string" && p.makes) || "", areas: p && Array.isArray(p.areas) ? p.areas.filter((a) => AREAS.includes(a)) : [], tools: p && Array.isArray(p.tools) ? p.tools.filter((x) => typeof x === "string").slice(0, 24) : [], depth: DEPTHS.includes(S.st.depth) ? S.st.depth : "high" });
+const tri = (key, vars) => { const o = {}; ["en", "es", "sv"].forEach((l) => { const s = STR[l] && STR[l][key]; if (s) o[l] = vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : s; }); return o; };
+function tuneProfile(d) {
+  const custom = d.role === "other" && d.roleText;
+  return { v: 1, src: "quick", pick: { role: d.role }, role: custom ? d.roleText : tri("role." + d.role), headline: custom ? tri("tune.say.other", { x: d.roleText }) : tri("role.say." + d.role),
+    ...(custom ? { makes: d.roleText } : {}), areas: d.areas.slice(0, 12), tools: d.tools.slice(0, 24), projects: [], jobs: [], updatedAt: new Date().toISOString() };
+}
+// The draft's scores, without saving anything: the same sum the feed uses.
+const draftScores = (d) => { const p = d.role || d.areas.length || d.tools.length ? { areas: d.areas, tools: d.tools } : null; return live().map((u) => ({ id: u.id, title: L(u.title), score: baseScore(u, p) })); };
+const toolHits = (name) => { const n = name.toLowerCase(); return live().filter((u) => (L(u.title) + " " + L(u.what) + " " + (u.lab || "")).toLowerCase().includes(n)).length; };
+
+// ---------- the flow ----------
+const TU = { root: null, m: null };
+let tuneAsked = false;
+function openTune(step) {
+  if (S.ui.modal && S.ui.modal.kind === "tune") return;
+  opener = document.activeElement;
+  const quick = S.profile && S.profile.src === "quick";
+  S.ui.modal = { kind: "tune", step: step || 0, d: quick ? tuneOf(S.profile) : { role: null, roleText: "", areas: [], tools: [], depth: DEPTHS.includes(S.st.depth) ? S.st.depth : "high" }, touched: quick, more: false, first: !S.st.tuned };
+  TU.root = null; renderLayer();
+}
+// A first visit starts here, once the feed and the reader are known. A link to one update is never held up by it.
+function maybeTune() {
+  if (!S.web || tuneAsked || S.st.tuned || S.profile || S.ui.modal || S.ui.sheet || S.ui.talk || S.ui.want || !S.me) return;
+  if (!S.got.updates || !live().length) return;
+  if (S.me.user ? !(S.meLoaded && S.stLoaded) : !S.got.me) return;
+  tuneAsked = true; openTune(0);
+}
+function tuneClose(then) {
+  // The keyboard goes back to where it came from, also when that button has been drawn again in the meantime.
+  const root = TU.root, done = () => { S.ui.modal = null; TU.root = null; renderLayer(); if (then) then(); const o = opener, to = o && o.isConnected ? o : o && o.id ? document.getElementById(o.id) : null; opener = null; if (to && to.focus) to.focus({ preventScroll: true }); };
+  if (!root || calm()) return done();
+  root.classList.add("leave"); setTimeout(done, 420);
+}
+function tuneSkip() { if (!S.st.tuned) { S.st.tuned = 1; saveState(); } tuneClose(() => render()); }
+function tuneDone(signIn) {
+  const m = S.ui.modal; if (!m || m.kind !== "tune") return;
+  const d = m.d, keep = S.profile && S.profile.src !== "quick";
+  // A profile Claude has read is richer than these four answers: it is kept, and only the line changes.
+  if (!keep) { sortRun++; saveProfile(tuneProfile(d)); S.takes = { items: {} }; saveTakes(); }
+  S.st.depth = d.depth; S.st.notifyMin = d.depth; S.st.tuned = 2; S.st.sort = "you"; S.ui.filter = null; S.ui.below = false; saveState();
+  if (TU.echo) TU.echo.sweep();
+  setTimeout(() => tuneClose(() => { go("today", { top: true }); viewEnter(); syncDesktop(); if (signIn) openSignIn(); }), calm() ? 0 : 520);
+}
+function tuneLive() {
+  const m = S.ui.modal; if (!m || !TU.root) return;
+  const items = draftScores(m.d), lvl = depthLevel(m.d.depth), line = lvl === 4 ? 85 : lvl === 3 ? 65 : 0, personal = !!(m.d.role || m.d.areas.length || m.d.tools.length);
+  if (TU.echo) TU.echo.update({ items, line, personal });
+  const n = items.filter((x) => x.score >= line).length, order = items.slice().sort((a, b) => b.score - a.score);
+  fill(TU.strip, order.slice(0, 40).map((x) => el("i", { class: x.score >= line ? "l" : "" })));
+  fill(TU.count, personal ? [el("b", { text: nf(n) }), " ", t("tune.live", { m: nf(items.length) })] : t("tune.live.gen", { m: nf(items.length) }));
+  if (TU.next) TU.next.disabled = m.step === 0 && !m.d.role;
+}
+function tuneStep(n) {
+  const m = S.ui.modal; if (!m || !TU.root) return;
+  n = clamp(n, 0, 4); const dir = n >= m.step ? 1 : -1; m.step = n;
+  const swap = () => { tuneDraw(); TU.q.classList.remove("out-f", "out-b"); if (!calm()) { TU.q.classList.add(dir > 0 ? "in-f" : "in-b"); setTimeout(() => TU.q && TU.q.classList.remove("in-f", "in-b"), 380); } const h = TU.q.querySelector("h1"); if (h) h.focus({ preventScroll: true }); };
+  if (calm()) return swap();
+  TU.q.classList.add(dir > 0 ? "out-f" : "out-b"); setTimeout(swap, 150);
+}
+const tuneChip = (label, on, click, extra) => el("button", { class: "tu-chip", type: "button", aria: { pressed: !!on }, on: { click } }, el("span", { class: "tu-led", "aria-hidden": "true" }, [0, 1, 2, 3, 4, 5, 6, 7].map((i) => el("i", { style: { "transition-delay": i * 22 + "ms" } }))), el("span", { class: "tu-l", text: label }), extra || null);
+function tuneBody(m) {
+  const d = m.d, head = (k) => [el("div", { class: "tu-step" }, el("b", { text: String(m.step + 1).padStart(2, "0") }), " ", t("tune.step", { b: "05" })), el("h1", { tabindex: -1, text: t("tune.q." + k) }), el("p", { class: "tu-lede", text: t("tune.p." + k) })];
+  if (m.step === 0) {
+    const other = el("input", { class: "tu-in", id: "tu-other", type: "text", maxlength: 40, value: d.roleText, placeholder: t("tune.other.ph"), "aria-label": t("tune.other.ph"), hidden: d.role === "other" ? null : "", on: { input: (e) => { d.roleText = e.target.value.replace(/\s+/g, " ").trim().slice(0, 40); }, keydown: (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); tuneStep(1); } } } });
+    const grid = el("div", { class: "tu-grid", role: "group", "aria-label": t("tune.q.role") }, Object.keys(ROLES).map((k) => tuneChip(t("role." + k), d.role === k, (e) => {
+      d.role = k; if (!m.touched) d.areas = ROLES[k].areas.slice();
+      grid.querySelectorAll(".tu-chip").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+      other.hidden = k !== "other"; if (k === "other") other.focus();
+      tuneLive();
+    })));
+    return [...head("role"), grid, other];
+  }
+  if (m.step === 1) {
+    const cnt = (a) => live().filter((u) => (u.areas || []).includes(a)).length;
+    return [...head("areas"), el("div", { class: "tu-grid", role: "group", "aria-label": t("tune.q.areas") }, AREAS.map((a) => { const n = cnt(a); return tuneChip(t("area." + a), d.areas.includes(a), (e) => {
+      m.touched = true; const on = !d.areas.includes(a); d.areas = on ? d.areas.concat(a) : d.areas.filter((x) => x !== a);
+      e.currentTarget.setAttribute("aria-pressed", String(on)); tuneLive();
+    }, n ? el("span", { class: "tu-n", text: nf(n) }) : null); }))];
+  }
+  if (m.step === 2) {
+    const first = own(ROLES, d.role) ? ROLES[d.role].tools : [], all = [...new Set([...d.tools, ...first, ...TOOLS])], shown = m.more ? all : all.slice(0, Math.max(12, d.tools.length + first.length));
+    const add = el("input", { class: "tu-in", id: "tu-tool", type: "text", maxlength: 30, placeholder: t("tune.tools.add"), "aria-label": t("tune.tools.add"), on: { keydown: (e) => { if (e.key !== "Enter" || e.isComposing) return; e.preventDefault(); const v = e.target.value.replace(/\s+/g, " ").trim().slice(0, 30); if (v && !d.tools.some((x) => x.toLowerCase() === v.toLowerCase()) && d.tools.length < 24) { d.tools.push(v); tuneDraw(); tuneLive(); const i = $("#tu-tool"); if (i) i.focus(); } else e.target.value = ""; } } });
+    return [...head("tools"), el("div", { class: "tu-pills", role: "group", "aria-label": t("tune.q.tools") }, shown.map((name) => { const n = toolHits(name); return el("button", { class: "tu-pill", type: "button", aria: { pressed: d.tools.includes(name) }, on: { click: (e) => {
+      const on = !d.tools.includes(name); d.tools = on ? d.tools.concat(name).slice(0, 24) : d.tools.filter((x) => x !== name); e.currentTarget.setAttribute("aria-pressed", String(d.tools.includes(name))); tuneLive();
+    } } }, name, n ? el("small", { title: t("tune.hits", { n }), text: nf(n) }) : null); }),
+    m.more || shown.length >= all.length ? null : el("button", { class: "tu-pill more", type: "button", text: t("tune.tools.more"), on: { click: () => { m.more = true; tuneDraw(); } } })), add];
+  }
+  if (m.step === 3) {
+    const items = draftScores(d), nAt = (k) => { const l = depthLevel(k), line = l === 4 ? 85 : l === 3 ? 65 : 0; return items.filter((x) => x.score >= line).length; };
+    const box = el("div", { class: "tu-depth", role: "radiogroup", "aria-label": t("tune.q.depth") }, DEPTHS.map((k) => el("button", { class: "tu-opt", type: "button", role: "radio", aria: { checked: d.depth === k }, on: { click: (e) => {
+      d.depth = k; box.querySelectorAll(".tu-opt").forEach((b) => b.setAttribute("aria-checked", String(b === e.currentTarget))); tuneLive();
+    } } }, impNode(k === "essential" ? 90 : k === "high" ? 70 : 20), el("span", null, el("b", { text: t("tune.depth." + k) }), el("small", { text: t("tune.depth." + k + ".p") })), el("span", { class: "tu-cnt" }, dmNode(nAt(k), 3.4, 1.6)))));
+    return [...head("depth"), box];
+  }
+  const anon = S.web && S.me && !S.me.user && S.caps.auth;
+  return [el("div", { class: "tu-step" }, el("b", { text: "05" }), " ", t("tune.step", { b: "05" })), el("h1", { class: "sr", tabindex: -1, text: t("tune.q.done") }),
+    el("p", { class: "tu-say" }, tuneSay(d, (s) => tuneStep(s))), el("p", { class: "tu-lede", text: t("tune.p.done") }),
+    el("div", { class: "tu-end" },
+      el("button", { class: "tu-go", id: "tu-start", type: "button", on: { click: () => tuneDone(false) } }, el("span", { text: t("tune.go") }), el("i", { "aria-hidden": "true" }, icon("arrow"))),
+      anon ? el("button", { class: "btn", id: "tu-save", type: "button", text: t("tune.save"), on: { click: () => tuneDone(true) } }) : null),
+    anon ? el("p", { class: "tu-note", text: t("tune.save.p") }) : null];
+}
+function tuneDraw() {
+  const m = S.ui.modal; if (!m || !TU.root) return;
+  fill(TU.q, tuneBody(m));
+  TU.root.dataset.step = m.step;
+  TU.segs.forEach((s, i) => { s.className = i < m.step ? "on" : i === m.step ? "now" : ""; });
+  TU.back.hidden = m.step === 0;
+  TU.next.hidden = m.step === 4;
+  TU.hint.hidden = m.step === 4;
+  tuneLive();
+}
+function tuneModal() {
+  const m = S.ui.modal;
+  if (TU.root && TU.m === m && TU.lang === LANG + trStamp()) return TU.root;
+  TU.m = m; TU.lang = LANG + trStamp();
+  TU.echo = echoNode();
+  TU.segs = [0, 1, 2, 3, 4].map(() => el("i"));
+  TU.q = el("section", { class: "tu-q" });
+  TU.strip = el("span", { class: "tu-strip", "aria-hidden": "true" }); TU.count = el("span", { class: "tu-count", role: "status" });
+  TU.back = el("button", { class: "tu-back", type: "button", text: t("tune.back"), on: { click: () => tuneStep(m.step - 1) } });
+  TU.next = el("button", { class: "tu-go", id: "tu-next", type: "button", on: { click: () => tuneStep(m.step + 1) } }, el("span", { text: t("tune.next") }), el("i", { "aria-hidden": "true" }, icon("arrow")));
+  TU.hint = el("span", { class: "tu-hint", text: t("tune.hint") });
+  const langs = el("div", { class: "tu-langs", role: "group", "aria-label": t("you.lang") }, ["en", "es", "sv"].map((c) => el("button", { type: "button", lang: c, aria: { pressed: LANG === c }, title: langLabel(c), text: c.toUpperCase(), on: { click: () => { if (LANG !== c) { pickLang(c); renderLayer(); } } } })));
+  TU.root = el("div", { class: "tu", role: "dialog", "aria-modal": "true", "aria-label": t("tune.aria") },
+    el("div", { class: "tu-sky", "aria-hidden": "true" }),
+    el("header", { class: "tu-top" }, el("span", { class: "tu-brand" }, batSvg(), el("span", { text: "Fladder" })), el("div", { class: "tu-segs", "aria-hidden": "true" }, TU.segs), langs,
+      el("button", { class: "tu-skip", id: "tu-skip", type: "button", text: t(m.first ? "tune.skip" : "close"), on: { click: tuneSkip } })),
+    el("main", { class: "tu-main" }, TU.q, TU.echo.node),
+    el("footer", { class: "tu-foot" }, TU.back, el("span", { class: "tu-live" }, TU.strip, TU.count), TU.hint, TU.next));
+  tuneDraw();
+  return TU.root;
+}
+
+// ---------- on Today: the card that says what the page is tuned to, and lets the reader change it ----------
+function tunedCard(all) {
+  const P = S.profile, quick = P && P.src === "quick", lvl = relLevel();
+  const order = all.slice().sort((a, b) => imp(b).score - imp(a).score), n = P ? all.filter((u) => imp(u).level >= lvl).length : all.length;
+  const strip = el("span", { class: "tuned-strip", "aria-hidden": "true" }, order.slice(0, 40).map((u) => el("i", { class: (P && imp(u).level >= lvl ? "l" : "") + (isSeen(u) ? " r" : ""), title: titleFor(u), on: { click: () => openSheet(u.id) } })));
+  const say = !P ? t("tuned.none", { n: nf(all.length) }) : quick ? ["“", ...tuneSay(tuneOf(P)), "”"] : t("tuned.for", { who: L(P.headline) || L(P.role) });
+  const act = !P ? el("button", { class: "btn sm pri", id: "tune-btn", type: "button", text: t("tuned.go"), on: { click: () => openTune(0) } })
+    : quick ? el("button", { class: "btn sm", id: "tune-btn", type: "button", text: t("tuned.re"), on: { click: () => openTune(0) } })
+      : el("button", { class: "btn sm", id: "tune-btn", type: "button", text: t("tuned.profile"), on: { click: () => go("you", { top: true }) } });
+  return el("aside", { class: "tuned" + (P ? "" : " ask"), "aria-label": t("tuned.aria") }, gaugeNode(all.length ? n / all.length : 0, dmNode(n, n > 9 ? 4.2 : 5, n > 9 ? 1.7 : 2), 96, 60),
+    el("div", { class: "tuned-t" }, el("p", { class: quick ? "said" : "" }, say), P ? el("p", { class: "small dim", text: t("tuned.count", { n: nf(n), m: nf(all.length) }) }) : null),
+    el("div", { class: "tuned-f" }, strip, act));
+}
+// On You: the same three choices, for a reader who wants more or less.
+function lineCard() {
+  return el("section", { class: "card stack" }, el("div", null, el("h2", { class: "h2", text: t("you.line.h") }), el("p", { class: "muted small", style: { "margin-top": "4px" }, text: t("you.line.p") })),
+    el("div", { class: "seg", id: "line-seg", role: "group", "aria-label": t("you.line.h") }, DEPTHS.map((k) => el("button", { type: "button", aria: { pressed: (S.st.depth || "all") === k }, text: t("tune.depth." + k), on: { click: () => { S.st.depth = k; S.st.notifyMin = k; S.ui.below = false; saveState(); render(); syncDesktop(); } } }))),
+    S.profile && S.profile.src !== "quick" ? null : el("div", null, el("button", { class: "btn sm", id: "you-tune", type: "button", text: t(S.profile ? "tuned.re" : "tuned.go"), on: { click: () => openTune(0) } })));
+}
+
 // ---------- shell ----------
 Object.assign(ICONS, { x: "M6 6l12 12M18 6 6 18", arrow: "M5 12h14M13 6l6 6-6 6", copy: "M9 9h10v10H9zM5 15V5h10", globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9z" });
 function go(view, opts) {
@@ -2902,8 +3582,27 @@ function go(view, opts) {
   if (!same && (S.ui.sheet || S.ui.talk)) { S.ui.sheet = null; S.ui.talk = null; opener = null; renderLayer(); }
   S.view = view;
   try { if (location.hash !== "#" + view) history.replaceState(null, "", "#" + view); } catch (e) { /* the hash is a nicety */ }
+  if (!same) viewEnter();
   render();
   if (!same || (opts && opts.top)) { const sc = $("#scroll"); if (sc) sc.scrollTop = 0; }
+}
+// A new view rises into place once. The node that moves is the view itself, so redrawing what is in it never starts it again.
+function viewEnter() {
+  const v = $("#view"); if (!v || calm()) return;
+  v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter");
+  clearTimeout(viewEnter.t); viewEnter.t = setTimeout(() => v.classList.remove("enter"), 1300);
+}
+// The pill behind the open view slides from where it was to where it is.
+let thumbAt = null;
+function moveThumb(still) {
+  const nav = $("#nav"); if (!nav) return;
+  let th = nav.querySelector(".nav-thumb"); const on = nav.querySelector('[aria-current="page"]');
+  if (!th) { th = el("i", { class: "nav-thumb", "aria-hidden": "true" }); nav.prepend(th); }
+  if (!on) { th.style.opacity = "0"; thumbAt = null; return; }
+  const x = on.offsetLeft, w = on.offsetWidth;
+  if (thumbAt && !still && !calm()) { th.style.transition = "none"; th.style.transform = `translateX(${thumbAt.x}px)`; th.style.width = thumbAt.w + "px"; void th.offsetWidth; th.style.transition = ""; }
+  else th.style.transition = "none";
+  th.style.opacity = "1"; th.style.transform = `translateX(${x}px)`; th.style.width = w + "px"; thumbAt = { x, w };
 }
 // The toolbar is rebuilt only when what it shows has changed, so a click is never lost to a rebuild.
 let navSig = null, statSig = null;
@@ -2920,6 +3619,7 @@ function drawShell() {
     navSig = ns;
     $("#nav").replaceChildren(...viewsNow().map((v) => el("button", { type: "button", "data-v": v, aria: { current: S.view === v ? "page" : null }, on: { click: () => go(v, { top: true }) } },
       el("span", { text: t("nav." + v) }), v === "today" && n ? el("span", { class: "count", text: n > 99 ? "99+" : n }) : null)));
+    moveThumb();
   }
   const m = S.data.meta, when = m && m.updatedAt ? new Date(m.updatedAt) : null, sameDay = when && when.toDateString() === new Date().toDateString();
   const who = S.me && S.me.user ? S.me.name || S.me.user.email || "?" : "";
@@ -2981,11 +3681,12 @@ function staleCheck() {
   }, 400);
 }
 function drawView(root) {
-  root.className = "view" + (S.view === "ask" ? " narrow" : "");
+  root.className = "view" + (S.view === "ask" ? " narrow" : "") + (root.classList.contains("enter") ? " enter" : "");
   const ready = S.got.updates && S.got.boards && S.got.me;
   if (S.nodb) return fill(root, el("div", { class: "empty" }, batSvg(), el("h2", { text: t("nodb.h") }), el("p", { text: t("nodb.p") })));
   if (S.stale && !S.data.updates.length && !S.data.boards.length) return fill(root, el("div", { class: "empty" }, batSvg(), el("p", { text: t("flight.offline") })));
   if (!ready) return fill(root, [el("div", { class: "sk" }), el("div", { class: "sk tall" }), el("div", { class: "sk" })]);
+  if (!drawView.was) { drawView.was = true; if (!calm()) root.classList.add("enter"); clearTimeout(viewEnter.t); viewEnter.t = setTimeout(() => root.classList.remove("enter"), 1300); }
   const fn = { today: viewToday, top: viewTop, compare: viewCompare, radar: viewRadar, ask: viewAsk, you: viewYou }[S.view];
   // A view that cannot be drawn says so and leaves the rest of the app working.
   fill(root, safe(trBanner), safe(fn, () => el("div", { class: "empty" }, batSvg(), el("h2", { text: t("view.err.h") }), el("p", { text: t("view.err") }))));
@@ -2996,17 +3697,20 @@ const holdsText = (m) => !!(m && (m.step === "busy" || m.step === "review" || (m
 function renderLayer() {
   const layer = $("#layer"), u = S.ui.sheet ? live().find((x) => x.id === S.ui.sheet) : null;
   const tb = S.ui.talk ? S.data.boards.find((b) => "b:" + b.id === S.ui.talk) : null;
-  const kinds = { lang: langModal, signin: signInModal, name: nameModal, legal: legalModal };
+  const kinds = { lang: langModal, signin: signInModal, name: nameModal, legal: legalModal, tune: tuneModal };
   const node = safe(() => (S.ui.modal ? (kinds[S.ui.modal.kind] || importModal)() : u ? sheetNode(u) : tb ? talkSheet(tb) : null));
   if (!node) { S.ui.sheet = null; S.ui.modal = null; S.ui.talk = null; }
   // While a sheet or dialog is open, the page behind it is out of reach for keyboard and screen reader.
   const app = $(".app"); if (app) app.inert = !!node;
   if (!node) return layer.replaceChildren();
+  // The tuning flow keeps its own nodes, so what moves in it is never rebuilt under the reader.
+  if (node === TU.root) { if (node.parentNode !== layer) { fill(layer, node); const h = node.querySelector("h1"); if (h) h.focus({ preventScroll: true }); } return; }
   fill(layer, node);
   const f = layer.querySelector("[data-focus]") || layer.querySelector("button, textarea, input");
   if (f) f.focus({ preventScroll: true });
 }
 function closeLayer() {
+  if (S.ui.modal && S.ui.modal.kind === "tune") return tuneSkip();
   const had = S.ui.sheet || S.ui.talk, was = opener, key = was && was.getAttribute ? was.getAttribute("href") || (was.id ? "#" + was.id : null) : null;
   if (S.ui.modal) S.ui.modal.step = "closed";
   S.ui.sheet = null; S.ui.modal = null; S.ui.talk = null; opener = null; T.reply = null; T.del = null; T.err = null;
@@ -3065,7 +3769,7 @@ function actions(u, withOpen) {
     S.caps.sample ? el("button", { class: "btn" + (withOpen ? "" : " pri"), type: "button", text: t("ask.this"), on: { click: () => askAbout(u) } }) : null,
     withOpen ? null : el("button", { class: "btn", type: "button", text: t(seen ? "mark.unread.do" : "mark.read"), on: { click: () => { if (seen) markUnseen(u.id); else markSeen([u.id]); closeLayer(); } } }));
 }
-const figBtn = (k, id, n, label, lvl) => { const f = S.ui.filter, on = !!(f && f.k === k && f.id === id); return el("button", { class: "fig", type: "button", aria: { pressed: on }, on: { click: () => { S.ui.filter = on ? null : { k, id }; renderView(); } } }, el("b", { text: nf(n) }), el("span", { class: "eyebrow" }, lvl ? impNode(lvl) : null, label)); };
+const figBtn = (k, id, n, label, lvl) => { const f = S.ui.filter, on = !!(f && f.k === k && f.id === id); return el("button", { class: "fig", type: "button", aria: { pressed: on }, on: { click: () => { S.ui.filter = on ? null : { k, id }; renderView(); } } }, el("span", { class: "eyebrow" }, lvl ? impNode(lvl) : null, label), el("b", null, el("span", { class: "sr", text: nf(n) }), dmNode(n, 4.5, 1.9))); };
 const figText = (label, big, small, hot) => el("div", { class: "fig", style: hot ? { "border-top-color": "var(--sun)" } : null }, el("span", { class: "eyebrow", text: label }), el("b", { class: "txt", text: big }), small ? el("small", { text: small }) : null);
 const openLink = (u, cls, ...kids) => el("a", { class: cls, href: "#u-" + u.id, on: { click: (e) => { e.preventDefault(); opener = e.currentTarget; openSheet(u.id); } } }, ...kids);
 
@@ -3076,8 +3780,10 @@ function leadBlock(u) {
   if (notes) notes.classList.add("cols");
   const vb = voteBtn("u:" + u.id, "wide"); if (vb) acts.prepend(vb);
   if (chip) acts.append(chip);
+  const sc = imp(u).score;
   return el("section", { class: "lead" },
     el("div", { class: "card lead-main" },
+      el("span", { class: "lead-score", "aria-hidden": "true" }, gaugeNode(sc / 100, dmNode(sc, 3.6, 1.5), 84)),
       openLink(u, "lead-story", metaLine(u, true), el("h2", { text: titleFor(u) }), el("p", { text: whatFor(u) })),
       el("div", { class: "lead-foot" }, impBlock(u), notes)),
     el("div", { class: "card lead-side" },
@@ -3116,23 +3822,29 @@ function viewToday() {
   const all = live();
   if (!all.length) return el("div", { class: "empty" }, batSvg(), el("h2", { text: t("empty.db.h") }), el("p", { text: t("empty.db.p") }));
   const has = !!S.profile, f = S.ui.filter;
-  const rel = all.filter((u) => imp(u).score >= 40), ready = rel.filter((u) => u.verdict === "adopt");
+  const lvl = relLevel(), rel = all.filter((u) => imp(u).level >= lvl), ready = rel.filter((u) => u.verdict === "adopt");
   const lv = (fn) => all.filter((u) => fn(imp(u).level)).length;
   const h = has ? (rel.length === 0 ? t("today.h.none") : rel.length === 1 ? t("today.h.one") : t("today.h.many", { n: words(rel.length) })) : all.length === 1 ? t("today.np.one") : t("today.np.many", { n: words(all.length) });
-  const h2 = has ? (ready.length === 0 || rel.length === 0 ? "" : ready.length === 1 ? t("today.r.one") : t("today.r.many", { n: words(ready.length) })) : S.web && !S.caps.sample ? "" : t("today.np.dim");
+  const h2 = has ? (ready.length === 0 || rel.length === 0 ? "" : ready.length === 1 ? t("today.r.one") : t("today.r.many", { n: words(ready.length) })) : S.web ? "" : t("today.np.dim");
   const list = sorted(all).filter(passes), plain = !f && S.st.sort === "you";
-  const lead = plain ? list[0] : null, tiles = plain && list.length > 4 ? list.slice(1, 4) : [], rest = plain ? list.slice(1 + tiles.length) : list;
+  // With a line set, what is under it waits behind one button. If nothing is over the line, the page is not left empty.
+  const lined = plain && has && S.st.depth && S.st.depth !== "all", over = lined ? list.filter((u) => imp(u).level >= lvl) : list, under = lined && over.length ? list.filter((u) => imp(u).level < lvl) : [];
+  const main = lined && over.length ? over : list;
+  const lead = plain ? main[0] : null, tiles = plain && main.length > 4 ? main.slice(1, 4) : [], rest = plain ? main.slice(1 + tiles.length) : main;
   const cnt = new Map(); all.forEach((u) => touches(u).forEach((p) => { cnt.set(p.id, (cnt.get(p.id) || 0) + 1); }));
-  const need = has ? needTakes() : [], stale = need.length ? staleKind(need) : null;
+  const need = has && (!S.web || S.caps.sample) ? needTakes() : [], stale = need.length ? staleKind(need) : null;
   const deskAsk = S.inApp && S.perms && !S.st.deskLater && ["notifications", "menu-bar", "shortcuts"].some((p) => S.perms[p] === "prompt");
+  const cards = S.st.cards !== false, rows = (l, from, cls) => el("div", { class: "listwrap" }, el("div", { class: "list" + (S.caps.social ? " social" : "") + (cards ? " cards" : "") + (plain ? " ranked" : "") + (cls ? " " + cls : ""), style: { "counter-reset": "rk " + from } },
+    el("div", { class: "lhdr eyebrow" }, ["col.date", "col.from", "col.what", "col.num", has ? "col.imp" : "col.imp.gen", "col.verdict"].map((k) => el("span", { text: t(k) }))),
+    l.map((u) => safe(() => rowNode(u)))));
   return [
     el("div", { class: "hero" },
       el("div", { class: "head" }, el("div", { class: "eyebrow", text: dlong(new Date()) }), el("h1", { class: "display" }, h, h2 ? [" ", el("span", { class: "dim", text: h2 })] : null)),
-      el("div", { class: "figs" }, figBtn("u", 1, unread().length, t("fig.unread")), figBtn("l", 4, lv((l) => l === 4), t("fig.l4"), 90), figBtn("l", 3, lv((l) => l === 3), t("fig.l3"), 70), figBtn("l", 2, lv((l) => l <= 2), t("fig.l2"), 45))),
+      S.web ? safe(() => tunedCard(all)) : null),
+    el("div", { class: "figs counts" }, figBtn("u", 1, unread().length, t("fig.unread")), figBtn("l", 4, lv((l) => l === 4), t("fig.l4"), 90), figBtn("l", 3, lv((l) => l === 3), t("fig.l3"), 70), figBtn("l", 2, lv((l) => l <= 2), t("fig.l2"), 45)),
     deskAsk ? el("div", { class: "banner" }, el("p", null, el("b", { text: osT("desk.banner.b") + ". " }), osT("desk.banner")),
       el("button", { class: "btn sm", type: "button", text: t("desk.later"), on: { click: () => { S.st.deskLater = true; saveState(); render(); } } }),
       el("button", { class: "btn sm pri", type: "button", text: t("desk.enable"), on: { click: enableDesk } })) : null,
-    S.web && S.me && !S.me.user ? el("div", { class: "banner intro" }, el("p", null, t("web.intro")), el("button", { class: "btn sm pri", id: "intro-in", type: "button", text: t("web.intro.b"), on: { click: openSignIn } }), el("span", { class: "small dim", text: t("web.intro.s") })) : null,
     !has ? (S.web && !S.caps.sample ? (S.me && S.me.user ? proCard() : null)
       : el("section", { class: "card stack", style: { gap: "20px" } }, el("div", { class: "stack", style: { gap: "8px" } }, el("h2", { class: "h2", style: { "font-size": "22px" }, text: t("ob.h") }), el("p", { class: "muted", style: { "max-width": "640px" }, text: t("ob.p") })), sourceButtons())) : null,
     S.ui.pBusy ? el("div", { class: "banner", role: "status" }, el("i", { class: "pulse" }), el("p", { text: S.ui.pBusy === 1 ? t("pz.busy1") : t("pz.busy", { n: S.ui.pBusy }) }))
@@ -3146,11 +3858,12 @@ function viewToday() {
         el("div", { class: "row" },
           cnt.size ? el("div", { class: "chips" }, activeProjects().filter((p) => cnt.get(p.id)).map((p) => { const on = !!(f && f.k === "p" && f.id === p.id); return el("button", { class: "chip", type: "button", aria: { pressed: on }, on: { click: () => { S.ui.filter = on ? null : { k: "p", id: p.id }; renderView(); } } }, L(p.name), el("span", { class: "tn", text: cnt.get(p.id) })); })) : null,
           el("div", { class: "seg", role: "group", "aria-label": t("sort.label") }, ["you", "new"].map((k) => el("button", { type: "button", aria: { pressed: S.st.sort === k }, text: t("sort." + k), on: { click: () => { S.st.sort = k; saveState(); renderView(); } } }))),
+          el("div", { class: "seg", id: "view-seg", role: "group", "aria-label": t("list.view") }, [true, false].map((k) => el("button", { type: "button", aria: { pressed: cards === k }, text: t(k ? "list.cards" : "list.rows"), on: { click: () => { S.st.cards = k; saveState(); renderView(); } } }))),
           unread().length ? el("button", { class: "lnk", type: "button", text: t("mark.all"), on: { click: () => { markSeen(all.map((u) => u.id)); render(); } } }) : null)),
-      rest.length ? el("div", { class: "listwrap" }, el("div", { class: "list" + (S.caps.social ? " social" : "") },
-        el("div", { class: "lhdr eyebrow" }, ["col.date", "col.from", "col.what", "col.num", has ? "col.imp" : "col.imp.gen", "col.verdict"].map((k) => el("span", { text: t(k) }))),
-        rest.map((u) => safe(() => rowNode(u)))))
-        : lead ? null : el("div", { class: "empty" }, el("p", { text: t("empty.feed") }), el("button", { class: "btn sm", type: "button", text: t("filter.clear"), on: { click: () => { S.ui.filter = null; renderView(); } } }))),
+      rest.length ? rows(rest, lead ? 1 + tiles.length : 0)
+        : lead ? null : el("div", { class: "empty" }, el("p", { text: t("empty.feed") }), el("button", { class: "btn sm", type: "button", text: t("filter.clear"), on: { click: () => { S.ui.filter = null; renderView(); } } })),
+      under.length ? el("div", { class: "below" }, el("button", { class: "btn sm", id: "below-btn", type: "button", aria: { expanded: !!S.ui.below }, text: S.ui.below ? t("below.hide") : under.length === 1 ? t("below.show1") : t("below.show", { n: nf(under.length) }), on: { click: () => { S.ui.below = !S.ui.below; renderView(); } } })) : null,
+      under.length && S.ui.below ? [el("h2", { class: "h2 dim", text: t("below.h") }), rows(under, main.length, "under")] : null),
   ];
 }
 function sheetNode(u) {
@@ -3379,6 +4092,7 @@ function viewYou() {
     el("div", { class: "head" }, el("div", { class: "eyebrow", text: P ? t("you.h") : t("nav.you") }),
       el("h1", { class: "display" }, P ? [(P.name ? P.name + ". " : ""), el("span", { class: P.name ? "dim" : "", text: L(P.headline) || L(P.role) })] : t("you.none.h"))),
     S.web ? el("div", { class: "two" }, accountCard(), proCard()) : null,
+    S.web ? lineCard() : null,
     P ? el("div", { class: "two" },
       card(t("you.h"), src.length ? t("pf.sources") + ": " + src.join(", ") : null, profileFacts(P)),
       card(t("you.teach"), noAi ? t("im.nosample") : t("you.teach.s"), noAi ? null : sourceButtons(), S.ui.resetAsk
@@ -3469,7 +4183,7 @@ async function boot() {
   setLang(S.st.lang || "en");
   const h = (location.hash || "").slice(1);
   // A link to one update opens it as soon as the feed is in.
-  if (/^u-[a-z0-9][a-z0-9-]{0,63}$/.test(h)) S.ui.want = h.slice(2);
+  if (/^u-[a-z0-9][a-z0-9-]{0,63}$/.test(h)) { S.ui.want = h.slice(2); tuneAsked = true; }
   S.view = VIEWS.includes(h) || h === "top" ? h : "today";
   $(".brand").prepend(batSvg());
   render();
@@ -3484,6 +4198,9 @@ async function boot() {
   document.addEventListener("pointerup", () => { pointerDown = false; }, true);
   document.addEventListener("pointercancel", () => { pointerDown = false; }, true);
   document.addEventListener("focusout", () => { if (viewStale) staleCheck(); });
+  document.addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; const c = e.target.closest && e.target.closest(".card, .lrowx, .list.cards > .lrow, button.fig, .tuned, .tu-chip, .tu-opt"); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px"); c.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px"); }, { passive: true });
+  addEventListener("resize", () => moveThumb(true));
+  try { document.fonts.ready.then(() => moveThumb(true)); } catch (e) { /* the pill is placed again at the next draw */ }
   // The Mac app has these in its menu bar. Windows has no such menu, so the window listens itself.
   document.addEventListener("keydown", (e) => { if (S.inApp && S.os !== "mac" && e.ctrlKey && !e.altKey && !e.shiftKey && /^[1-5]$/.test(e.key) && !S.ui.modal) { e.preventDefault(); closeLayer(); go(VIEWS[+e.key - 1], { top: true }); } });
   addEventListener("hashchange", () => {
@@ -3503,7 +4220,7 @@ async function boot() {
     S.web = true; render();
     // The tab and the home screen get the bat. Inside Claude the platform sets the icon itself.
     try { [["icon", 64], ["apple-touch-icon", 180]].forEach(([rel, size]) => { const l = document.createElement("link"); l.rel = rel; l.href = drawIcon(size); document.head.appendChild(l); }); } catch (e) { /* the browser's own icon stays */ }
-    Promise.resolve().then(() => x.state()).then((me) => { S.me = me && typeof me === "object" ? me : { user: null, name: "", plan: "free" }; render(); }).catch(() => { S.me = { user: null, name: "", plan: "free" }; render(); });
+    Promise.resolve().then(() => x.state()).then((me) => { S.me = me && typeof me === "object" ? me : { user: null, name: "", plan: "free" }; render(); maybeTune(); }).catch(() => { S.me = { user: null, name: "", plan: "free" }; render(); maybeTune(); });
   });
   use("social").then((x) => { S.caps.social = x; if (x) { initSocial(); render(); } });
   // A comment that was being written when the reader went to sign in comes back.
