@@ -31,11 +31,11 @@
 </head>
 <body>
 <main>
-  <h1>Buy Ordna</h1>
+  <h1>Start 7 days free</h1>
   <p id="say">Opening…</p>
   <div class="plans" id="plans" hidden>
-    <a class="plan" id="monthly" data-lk-buy href="../"><b></b><span>a month. Cancel whenever you like.</span></a>
-    <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year. Five months free, next to paying by the month.</span></a>
+    <a class="plan" id="monthly" data-lk-buy href="../"><b></b><span>a month, after 7 free days. Cancel whenever you like.</span></a>
+    <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year, after 7 free days. Five months free, next to paying by the month.</span></a>
   </div>
   <p><a class="back" href="../">Back to Ordna</a></p>
 </main>
@@ -60,7 +60,7 @@
       a.href = s[k].checkout + '?theme=dark' + extra;
       a.querySelector('b').textContent = s[k].price;
     });
-    say.textContent = 'Free for 14 days, then choose how to pay. VAT included.';
+    say.textContent = 'You add a card at the checkout and nothing is charged for 7 days. Cancel before then and it costs nothing. Polar e-mails a reminder three days before the first payment. VAT included.';
     document.getElementById('plans').hidden = false;
   })();
 </script>

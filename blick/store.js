@@ -16,6 +16,12 @@
    man får skriva upp sig om man vill veta"): `live` is false, so the pages say Coming soon and ask for an address
    (/download-gate.js, data-notify). The addresses below stay filled in: putting Blick back on sale is `live: true` here
    and the pages' HTML as it was in pull request 68 (see the README). */
+/* Card first (7 Dec 2026, David: a card at the checkout, 7 days free, then paid, for everything but Andrum). Blick is
+   still paused. It is prepared: the two products at Polar carry a 7-day trial with the card asked for, "Try it free
+   for 7 days" leads to /blick/buy/ once `live` is true (blick.js), and /blick/buy/ says how the free week works. When
+   Blick goes back on sale, three things are left: /blick/download/ and /blick/terms/ still describe the trial the app
+   counts by itself (7 days, no card), /blick/thanks/ should count StartTrial where it counts Purchase (as Ordna's
+   does), and the app itself must ask for a key instead of starting a trial of its own (in Blick's source). */
 window.BLICK_STORE = {
   live: false,
   monthly: { price: '\u20ac49', checkout: 'https://buy.polar.sh/polar_cl_ckr0X9FwjOHj01flRe8hq6phO5JdZixgoTARB2yzqwe' },

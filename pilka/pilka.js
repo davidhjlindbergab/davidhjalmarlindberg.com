@@ -1,4 +1,4 @@
-/* Bobber's product page: the store switch, the fisherman, and the shot at the top.
+/* Pilka's product page: the store switch, the fisherman, and the shot at the top.
    The fisherman is drawn by mascot.js, the one drawing the icon and the pictures are made from. The opening is one shot:
    still water and a grey float, then the fisherman, his rod and a float that moves. The words stand on the water line,
    and the full stop of the headline is the float. Everything is measured from the words as they are set, so it holds
@@ -13,12 +13,12 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   /* ---- the store (store.js). Prices are shown from the start. Until the store is live, every filled button asks to
-     be told when Bobber is on sale. Live, the buttons lead to the trial (download/, which asks for an e-mail address and starts the download) and to each plan's checkout. */
-  var store = w.BOBBER_STORE || {};
+     be told when Pilka is on sale. Live, the buttons lead to buy/, where a visitor chooses the month or the year and starts the 7 free days at the checkout (card first, from 1.6), and to each plan's checkout. */
+  var store = w.PILKA_STORE || {};
   each('[data-bo-price]', function (el) { var p = store[el.getAttribute('data-bo-price')]; if (p && p.price) el.textContent = p.price; });
   if (store.live && store.download && store.monthly && store.monthly.checkout && store.yearly && store.yearly.checkout) {
     each('[data-bo-live]', function (el) { el.textContent = el.getAttribute('data-bo-live'); });
-    each('[data-bo-try]', function (a) { a.textContent = 'Try it free for 7 days'; a.href = 'download/'; });
+    each('[data-bo-try]', function (a) { a.textContent = 'Try it free for 7 days'; a.href = 'buy/'; });
     each('[data-bo-buy]', function (a) { var p = store[a.getAttribute('data-bo-buy')]; a.href = p.checkout + '?theme=dark'; a.textContent = a.getAttribute('data-bo-label'); a.setAttribute('data-lk-buy', ''); a.hidden = false; });
     each('[data-bo-only]', function (el) { el.hidden = false; });
   }
@@ -30,7 +30,7 @@
   } else each('.focus', function (n) { n.classList.add('in'); });
 
   /* ---- the fisherman, wherever he stands: his eyes follow the pointer, and now and then he blinks */
-  var draw = w.bobberMascot, fishers = [], px = 0, py = 0, pointer = false;
+  var draw = w.pilkaMascot, fishers = [], px = 0, py = 0, pointer = false;
   if (typeof draw !== 'function') return;
   function fisher(holder, opts, lid, rest) {
     holder.innerHTML = draw(opts);
@@ -63,7 +63,7 @@
   /* the two who stand further down the page, each on his own water line with his mirror under it */
   each('.shore[data-fisher]', function (el, i) {
     var lantern = el.getAttribute('data-fisher') === 'lantern', mood = lantern ? .06 : .46;
-    var o = { vb: lantern ? '-77 30 540 448' : draw.alone, rod: lantern, bobber: lantern, hand: lantern ? 'right' : null };
+    var o = { vb: lantern ? '-77 30 540 448' : draw.alone, rod: lantern, pilka: lantern, hand: lantern ? 'right' : null };
     var f = fisher(el.querySelector('.fisher'), Object.assign({ id: 'bs' + i }, o), mood, lantern ? [-6, 3] : [-6, 1]);
     var glass = d.createElement('div'); glass.className = 'glass'; glass.setAttribute('aria-hidden', 'true');
     glass.innerHTML = draw(Object.assign({ id: 'bg' + i, grain: false, decor: true }, o));
@@ -83,7 +83,7 @@
   var el = function (id) { return d.getElementById(id); };
   var lit = el('lit'), dull = el('dull'), rod = el('rod'), fline = el('fline'), rings = el('rings'), dullfig = el('dullfig'), dullrod = el('dullrod'), dullline = el('dullline');
   var balls = lit.querySelectorAll('.ball'), glow = lit.querySelector('.glow');
-  var scene = { vb: draw.alone, rod: false, bobber: false, hand: 'left' };
+  var scene = { vb: draw.alone, rod: false, float: false, hand: 'left' };
   var me = fisher(who, Object.assign({ id: 'bm' }, scene), .08, [-5, 2]), VB = me.vb, G = null;
   el('who-mirror').innerHTML = draw(Object.assign({ id: 'br', grain: false, decor: true }, scene));
 
@@ -203,7 +203,7 @@
 
   /* the shot plays once in a visit; after that the page opens on the picture as it stays */
   var want = (/[?&]at=(\w+)/.exec(location.search) || [])[1], shown = false;
-  try { shown = sessionStorage.getItem('bobber.shot') === '1'; sessionStorage.setItem('bobber.shot', '1'); } catch (e) {}
+  try { shown = sessionStorage.getItem('pilka.shot') === '1'; sessionStorage.setItem('pilka.shot', '1'); } catch (e) {}
   if (want === 'cold') { play(); clear(); }
   else if (reduce || want === 'warm' || shown || w.scrollY > 60 || location.hash.length > 1) settle();
   else play();

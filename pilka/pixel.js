@@ -1,11 +1,12 @@
-/* Bobber on davidhjalmarlindberg.com: the cookie choice and the Meta pixel, the same pixel and the same question as the
+/* Pilka on davidhjalmarlindberg.com: the cookie choice and the Meta pixel, the same pixel and the same question as the
    Andrum and Ordna pages (andrum/assets/js/pixel.js, ordna/pixel.js). The pixel loads only after a visitor accepts it,
    and the answer is shared with those pages: one site, one question.
-   Events: PageView on every Bobber page that carries this file; ViewContent on the product page (body[data-bb-product]);
-   StartTrial when the trial download starts on /bobber/download/ (content_category: Mac or Windows; the page calls
-   window.bobberPixel); InitiateCheckout when a visitor opens a plan's checkout at Polar (content_category: monthly or
-   yearly, with the plan's price); Purchase on /bobber/thanks/, where Polar's checkout sends a buyer back (the
-   checkout's id as the event id, so an order is counted once). The app sends nothing to Meta from these pages. */
+   Events: PageView on every Pilka page that carries this file; ViewContent on the product page (body[data-bb-product]);
+   InitiateCheckout when a visitor opens a plan's checkout at Polar (content_category: monthly or yearly, with the
+   plan's price); StartTrial on /pilka/thanks/, where Polar's checkout sends a visitor back with the 7 free days begun
+   and the card given (card first, from 1.6: the checkout's id as the event id, so a trial is counted once, and the
+   plan's price as its value). The first payment comes a week later and no page sees it: Pilka itself can send real
+   purchases to the pixel (Settings, Send purchases to Meta). The app sends nothing to Meta from these pages. */
 (function () {
   'use strict';
   var PIXEL_ID = '4475247569405091';   // the dataset named davidhjalmarlindberg.com in the David HJ Lindberg AB business portfolio. Empty: no banner, no pixel.
@@ -13,7 +14,7 @@
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* (private window: asked again next time) */ } }
-  function store() { return window.BOBBER_STORE || {}; }
+  function store() { return window.PILKA_STORE || {}; }
   function euros(price) { var n = parseFloat(String(price || '').replace(/[^0-9.,]/g, '').replace(',', '.')); return isFinite(n) ? n : undefined; }
 
   var queue = [], loaded = false;
@@ -38,9 +39,9 @@
     if (c === 'yes') { load(); send(name, params, options); }
     else if (c == null) queue.push([name, params || {}, options]);
   }
-  window.bobberPixel = track;   // (the download page: StartTrial; the thank-you page: Purchase)
+  window.pilkaPixel = track;   // (the download page: StartTrial; the thank-you page: Purchase)
 
-  // ------------------------------------------------------------------------------------------------ the banner, in Bobber's look
+  // ------------------------------------------------------------------------------------------------ the banner, in Pilka's look
   var css = '.bbc{position:fixed;z-index:2147483000;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:470px;padding:20px 22px;border-radius:18px;background:rgba(11,18,48,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(150,170,255,.22);box-shadow:0 24px 60px rgba(0,0,0,.6);color:#aab4d4;font:400 14px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}'
     + '.bbc p{margin:0;text-wrap:pretty}.bbc strong{color:#f1f5ff;font-weight:600}.bbc a{color:#f1f5ff;text-underline-offset:3px}'
     + '@media (min-width:900px){.bbc{left:auto;width:470px}}'
@@ -88,9 +89,9 @@
     var s = store(), names = ['monthly', 'yearly'];
     for (var i = 0; i < names.length; i++) {
       var p = s[names[i]];
-      if (p && p.checkout && href.indexOf(p.checkout) === 0) return { content_name: 'Bobber', content_category: names[i], value: euros(p.price), currency: 'EUR' };
+      if (p && p.checkout && href.indexOf(p.checkout) === 0) return { content_name: 'Pilka', content_category: names[i], value: euros(p.price), currency: 'EUR' };
     }
-    return { content_name: 'Bobber' };
+    return { content_name: 'Pilka' };
   }
   function ready() {
     if (!PIXEL_ID) return;
@@ -114,7 +115,7 @@
     });
     if (document.body.hasAttribute('data-bb-product')) {
       var m = store().monthly;
-      track('ViewContent', { content_name: 'Bobber', content_type: 'product', value: euros(m && m.price), currency: 'EUR' });
+      track('ViewContent', { content_name: 'Pilka', content_type: 'product', value: euros(m && m.price), currency: 'EUR' });
     }
     var c = get(KEY);
     if (c === 'yes') load(); else if (c == null) ask();

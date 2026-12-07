@@ -40,6 +40,11 @@
    clips that open on black are shown by a later frame; a new project's kind is guessed from its name. */
 /* 1.1.1 (1 Dec 2026): a welcome card once, quiet (an hour, until tomorrow, until woken), the projects in the card. */
 /* 1.2.0 (1 Dec 2026): the octopus reads by itself first and asks the AI only what it cannot; the AI suggests where hard files belong, and with "Let the AI look" it sees small previews of pictures and clips. */
+/* Card first (7 Dec 2026, David: "people have to add their card details but get a free 7 day trial and then it becomes
+   paid", for everything but Andrum): "Try it free for 7 days" goes to /ordna/buy/, each plan's checkout at Polar has a
+   7-day trial with the card asked for (set on the two products at Polar), and /ordna/thanks/ shows the key and the
+   downloads. The app itself (1.2.0) still counts a trial of its own, 14 days with no card, for anyone who opens it
+   without a key: that is changed in Ordna's own source, not here. */
 window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },

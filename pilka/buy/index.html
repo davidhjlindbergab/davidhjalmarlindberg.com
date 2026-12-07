@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subscribe · Pilka</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050a1c">
+<!--
+  A fixed address for the checkout: Pilka's own Subscribe button and links in e-mails and posts point here, so the
+  checkout can change without a new Pilka. It reads ../store.js: with the store live it offers the two plans; until
+  then it sends the visitor back to the product page, where the button asks to be told when Pilka is on sale.
+-->
+<link rel="canonical" href="https://davidhjalmarlindberg.com/pilka/">
+<link rel="icon" href="../images/pilka-icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="../images/pilka-touch-180.png">
+<link rel="stylesheet" href="../pilka.css?v=1.1.0">
+<link rel="stylesheet" href="../pages.css?v=1.1.0">
+<script src="../store.js?v=1.5.0"></script>
+<script src="../pixel.js?v=1" defer></script>
+<script src="/stats.js" defer></script>
+<!-- Napp (Pilka): who tries Pilka, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
+<script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&amp;k=nk_11da85e8d38c7ba359cc21" defer></script>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/pilka-icon-64.png" alt="" width="28" height="28">Pilka</a><a class="back" href="../">Back to Pilka</a></div></header>
+<main class="doc"><div class="wrap">
+<div class="top"><div><h1>Start 7 days free</h1><p class="lead" id="say">Opening…</p></div><div class="fisher" id="fisher" aria-hidden="true"><img src="../images/fisher-mark.webp" alt="" width="380" height="400"></div></div>
+<noscript><p class="lead">This page needs scripts to show the plans. <a href="../#get">See the prices on Pilka's page.</a></p></noscript>
+<div class="choose" id="plans" hidden>
+  <a id="yearly" data-lk-buy href="../"><b></b><span>a year, after 7 free days. Two months free against paying by the month.</span><i>Start 7 days free</i></a>
+  <a id="monthly" data-lk-buy href="../"><b></b><span>a month, after 7 free days. Cancel whenever you like.</span><i>Start 7 days free</i></a>
+</div>
+<p class="fine" id="small" hidden>You add a card at the checkout and nothing is charged for 7 days. Cancel before then and it costs nothing. Polar takes the payment, e-mails you a reminder three days before the first one, and shows your licence key after the checkout. You download Pilka there and add the key in it. VAT included. <a href="../terms/">Licence agreement</a></p>
+</div></main>
+<footer><div class="wrap"><span class="name"><img src="../images/pilka-icon-64.png" alt="" width="26" height="26">Pilka</span><a href="/">Made in Sweden by David Hjalmar Lindberg</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><a href="../terms/">Licence agreement</a><a href="../privacy/">Privacy</a><button type="button" data-bb-cookies hidden>Cookie settings</button><span>© 2026 David HJ Lindberg AB</span></div></footer>
+<script>
+(function () {
+  var s = window.PILKA_STORE || {}, say = document.getElementById('say');
+  if (!(s.live && s.monthly && s.monthly.checkout && s.yearly && s.yearly.checkout)) { window.location.replace('../#get'); return; }
+  var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'], extra = '';
+  try {
+    var q = new URLSearchParams(window.location.search);
+    for (var i = 0; i < keep.length; i++) { var v = q.get(keep[i]); if (v) extra += '&' + keep[i] + '=' + encodeURIComponent(v.slice(0, 120)); }
+  } catch (e) { /* the plain links are fine */ }
+  ['monthly', 'yearly'].forEach(function (k) {
+    var a = document.getElementById(k);
+    a.href = s[k].checkout + '?theme=dark' + extra;
+    a.querySelector('b').textContent = s[k].price;
+  });
+  say.textContent = 'The whole of Pilka for a week, then one price for all of it: every platform, the AI, Catches and Autopilot.';
+  document.getElementById('plans').hidden = false; document.getElementById('small').hidden = false;
+})();
+</script>
+</body>
+</html>

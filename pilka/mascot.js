@@ -1,10 +1,10 @@
-/* Bobber's fisherman. One drawing, built as SVG text, so the page, the icon and the pictures all use the same one.
-   bobberMascot({ id, vb, rod, bobber, hand, lid, look, eyeScale, grain, lit, decor }) returns the markup of an <svg>.
+/* Pilka's fisherman. One drawing, built as SVG text, so the page, the icon and the pictures all use the same one.
+   pilkaMascot({ id, vb, rod, float, hand, lid, look, eyeScale, grain, lit, decor }) returns the markup of an <svg>.
      id        a prefix for the drawing's own ids: give each drawing on a page its own
      vb        the view box. The whole figure with his lantern is '-77 30 540 480'; the figure alone, standing on the
-               bottom edge, is '92 96 340 382' (bobberMascot.alone)
-     rod, bobber   the rod arching over his hat and the float hanging from it like a lantern
-     hand      'left', 'right' or null: the hand that holds a rod (the page draws its own rod from bobberMascot.hand)
+               bottom edge, is '92 96 340 382' (pilkaMascot.alone)
+     rod, float   the rod arching over his hat and the float hanging from it like a lantern
+     hand      'left', 'right' or null: the hand that holds a rod (the page draws its own rod from pilkaMascot.hand)
      lid       0 (wide awake) to 1 (shut); the page moves the lids itself with the variable --lid
      look      where he looks, each from -1 to 1
      lit       how strongly the float's warm light falls on him, 0 to 1
@@ -14,14 +14,14 @@
   'use strict';
   const C = { blue: '#16b4f2', violet: '#5567dc', pink: '#d64fb0', coral: '#ff6a2b', night: '#03050b' };
   function mascot(o) {
-    o = Object.assign({ id: 'bm', rod: true, bobber: true, lid: 0, band: false, grain: true, bg: null, look: [-0.35, 0.1], glow: true, tilt: -4, feet: true, hand: undefined, w: null, h: null, vb: '-77 30 540 480', lit: 1, eyeScale: 1, decor: false }, o || {});
+    o = Object.assign({ id: 'bm', rod: true, float: true, lid: 0, band: false, grain: true, bg: null, look: [-0.35, 0.1], glow: true, tilt: -4, feet: true, hand: undefined, w: null, h: null, vb: '-77 30 540 480', lit: 1, eyeScale: 1, decor: false }, o || {});
     const p = o.id, u = n => 'url(#' + p + n + ')';
     const hand = o.hand === undefined ? (o.rod ? 'right' : null) : o.hand;
     const robe = 'M218 300 C186 322 152 388 152 438 Q152 456 172 458 C222 466 302 466 352 458 Q372 456 372 438 C372 388 338 322 306 300 Z';
     const cone = 'M120 248 Q184 182 258 132 Q268 122 279 133 Q346 183 404 248 A142 27 0 0 0 120 248 Z';
     const ex = o.look[0] * 9, ey = o.look[1] * 6;
     const es = o.eyeScale, lidH = Math.max(0, Math.min(1, o.lid)) * 18 * es;
-    const label = o.decor ? ' aria-hidden="true"' : ' role="img" aria-label="' + (o.bobber ? "Bobber's fisherman: a small figure under a wide blue hat with two bright eyes, holding a rod with a glowing float" : "Bobber's fisherman: a small figure under a wide blue hat with two bright eyes") + '"';
+    const label = o.decor ? ' aria-hidden="true"' : ' role="img" aria-label="' + (o.float ? "Pilka's fisherman: a small figure under a wide blue hat with two bright eyes, holding a rod with a glowing float" : "Pilka's fisherman: a small figure under a wide blue hat with two bright eyes") + '"';
     const size = (o.w ? ' width="' + o.w + '"' : '') + (o.h ? ' height="' + o.h + '"' : '') + (o.attrs ? ' ' + o.attrs : '');
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.vb}"${size} class="bm"${label}>
 <defs>
@@ -52,7 +52,7 @@ ${o.grain ? `<filter id="${p}grain" x="0" y="0" width="100%" height="100%"><feTu
 <clipPath id="${p}cEyeR"><ellipse cx="${264 + ex}" cy="${291 + ey}" rx="${7.2 * es}" ry="${9.4 * es}"/></clipPath>
 </defs>
 ${o.bg ? `<rect width="520" height="560" fill="${o.bg}"/>` : ''}
-${o.bobber && o.glow ? `<circle class="bm-air" cx="96" cy="318" r="130" fill="${u('glow')}" opacity="${0.55 * o.lit}"/>` : ''}
+${o.float && o.glow ? `<circle class="bm-air" cx="96" cy="318" r="130" fill="${u('glow')}" opacity="${0.55 * o.lit}"/>` : ''}
 <g class="bm-body">
 ${o.feet ? `<ellipse cx="224" cy="465" rx="30" ry="13" fill="#141c66"/><ellipse cx="302" cy="465" rx="30" ry="13" fill="#182478"/><path d="M196 462 A30 13 0 0 1 240 454" fill="none" stroke="#ff9a6a" stroke-width="1.8" opacity="${0.6 * o.lit}" stroke-linecap="round"/><path d="M288 454 A30 13 0 0 1 331 462" fill="none" stroke="#7fe6ff" stroke-width="1.8" opacity=".65" stroke-linecap="round"/>` : ''}
 <path d="${robe}" fill="${u('robe')}"/>
@@ -100,7 +100,7 @@ ${o.grain ? `<rect x="110" y="110" width="304" height="140" filter="${u('grain')
 </g>
 </g>
 ${hand === 'right' ? `<circle class="bm-hand" cx="366" cy="398" r="12" fill="${u('hand')}"/>` : ''}${hand === 'left' ? `<circle class="bm-hand" cx="158" cy="398" r="12" fill="${u('handL')}"/>` : ''}
-${o.bobber ? `<g class="bm-float">
+${o.float ? `<g class="bm-float">
 <path class="bm-line" d="M96 178 L96 284" stroke="#d5deff" stroke-width="1.4" opacity=".75"/>
 <circle cx="96" cy="287" r="4.6" fill="none" stroke="#eef2ff" stroke-width="1.6"/>
 <rect x="92.4" y="290.5" width="7.2" height="10" rx="2.4" fill="#fff3e4"/>
@@ -116,5 +116,5 @@ ${o.bobber ? `<g class="bm-float">
   mascot.hand = { left: [158, 398], right: [366, 398] };
   mascot.eyes = [246, 291];
   mascot.alone = '92 96 340 382';
-  if (typeof module !== 'undefined' && module.exports) module.exports = mascot; else root.bobberMascot = mascot;
+  if (typeof module !== 'undefined' && module.exports) module.exports = mascot; else root.pilkaMascot = mascot;
 })(typeof window !== 'undefined' ? window : globalThis);

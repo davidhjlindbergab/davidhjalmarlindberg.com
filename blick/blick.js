@@ -13,7 +13,7 @@
   each('[data-bk-price]', function (el) { var pl = plans[el.getAttribute('data-bk-price')]; if (pl && pl.price) el.textContent = pl.price; });
   if (store.live && store.download && plans.monthly.checkout && plans.yearly.checkout) {
     each('a.btn.solid[href^="mailto:"]', function (a) {
-      a.href = root + 'download/'; a.textContent = 'Try it free for 7 days'; a.setAttribute('data-lk-download', '');
+      a.href = root + 'buy/'; a.textContent = 'Try it free for 7 days';      /* card first (7 Dec 2026): the free week begins at the checkout, which /blick/buy/ leads to */
     });
     each('[data-bk-plan]', function (el) {
       var k = el.getAttribute('data-bk-plan'), a = document.createElement('a');

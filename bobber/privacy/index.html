@@ -2,81 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Privacy · Bobber</title>
-<meta name="description" content="What Bobber keeps on your computer, what leaves it, why, and who receives it.">
-<!-- Until Bobber is on sale: see ../store.js. -->
-<meta name="theme-color" content="#050a1c">
-<link rel="canonical" href="https://davidhjalmarlindberg.com/bobber/privacy/">
-<link rel="icon" href="../images/bobber-icon-64.png" sizes="64x64" type="image/png">
-<link rel="apple-touch-icon" href="../images/bobber-touch-180.png">
-<link rel="stylesheet" href="../bobber.css?v=1.1.0">
-<link rel="stylesheet" href="../pages.css?v=1.1.0">
-<script src="/stats.js" defer></script>
+<title>Pilka: privacy</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://davidhjalmarlindberg.com/pilka/privacy/">
+<!-- The app is called Pilka now. This address only forwards to the new one, with whatever came after ? or #. -->
+<script>location.replace('/pilka/privacy/' + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=/pilka/privacy/">
 </head>
-<body>
-<header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a><a class="back" href="../">Back to Bobber</a></div></header>
-<main class="doc"><div class="wrap">
-<h1>Privacy</h1>
-<p class="updated">Last updated 2 December 2026</p>
-<p class="lead">Bobber keeps what it fetches about your ads and your sales on your own computer, Mac or Windows. This page says what leaves your computer, why, and who receives it.</p>
-
-<h2>Who is responsible</h2>
-<p>David HJ Lindberg AB, org.nr 559291-3353, in Stockholm, Sweden, is responsible for the personal data described here. Write to <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a> with any question about it. The one exception is the people Catches collects for you: there you are the one responsible and we handle their details for you. See <a href="#catches">Catches</a> below.</p>
-
-<h2>Bobber on your computer</h2>
-<p>What Bobber fetches from the platforms (campaigns, ads and their numbers) and from your sales is kept in Bobber's own folder on your computer. Of each purchase it keeps the amount, the date, what was bought, the buyer's country, and the ad or source the purchase itself names. Your customers' names, e-mail addresses and street addresses from Polar, Stripe or Shopify are held in memory while Bobber counts, and are never written to disk. Keys of your own are kept locked by the system's own keychain (on Windows, its data protection). To count the 7 days, the day Bobber was first opened is written in its settings and in one more place on the computer (the Mac's settings for Bobber, or the Windows registry); it is a date and nothing else, and it never leaves the computer.</p>
-<p>Bobber talks to each platform straight from your computer, with your own connection to it. Meta, Google, TikTok, Polar, Stripe and Shopify receive those requests as they would from any tool you use with your account, under their own privacy policies.</p>
-<p>Bobber does not count what you do in it, and sends nothing about your work anywhere except as this page says.</p>
-
-<h2>What you can switch on</h2>
-<p><b>Send purchases to Meta.</b> Off until you switch it on. For each purchase from the last seven days Bobber then tells Meta the amount, the currency, the product and the time, with the buyer's e-mail address, customer number and country in scrambled (hashed) form, so that Meta can tie the purchase to an ad. It goes from your computer, under your own Meta account.</p>
-<p><b>An audience of your buyers.</b> When you ask for it under Catches, Bobber sends Meta the scrambled e-mail addresses of the people who have bought, to make an audience in your ad account.</p>
-<p>Those people are your customers. Whether to switch these on, and what you tell your customers about it, is yours to decide.</p>
-
-<h2>The Bobber account</h2>
-<p>If you make a Bobber account, Bobber's server keeps your e-mail address, your password in scrambled form, the day the account was made, your licence key, and the connections you make with one click (the access Meta, Polar and Google give Bobber when you sign in with them; for Google the server keeps the lasting access and gives your computer only a key that runs out after an hour), so that you never handle a key. It also counts how much of the AI you use each day: the number of questions and their size, never what they say.</p>
-<p>The server runs on Supabase in Stockholm, Sweden. We keep the account until you ask us to delete it; write to us and it is deleted with everything kept with it.</p>
-
-<h2>The AI</h2>
-<p>When you ask the AI something, your question and what it needs to answer pass through Bobber's server to Claude, by Anthropic, which answers. That is the names of your shops, products, campaigns and ads with their numbers; your sales as totals, by product, by country and by where the buyers came from; an ad's text or picture when it looks at one; the texts of your trial e-mails when you ask about them; and how far each person on a trial has come (days used, e-mails sent, whether they bought), without their e-mail address. What you ask Bobber to bear in mind is kept in Bobber on your computer and goes along with your questions. The server keeps no copy of the question or the answer. Your customers' names and e-mail addresses are never sent to the AI. With a key of your own from Anthropic, the question goes straight from your computer to Anthropic under your own account.</p>
-
-<h2>The morning report</h2>
-<p>If you ask for the morning report by e-mail, its lines go through Bobber's server to Resend, which delivers it to your account's address. The report holds totals only, never customer details.</p>
-
-<h2>The licence check</h2>
-<p>When you add a licence key, and about once a day afterwards, Bobber's server asks Polar, which sells Bobber for us, whether the key is one of Bobber's and still good. Only the key is sent.</p>
-
-<h2>Looking for a newer version</h2>
-<p>Once a day Bobber asks this website which version is the newest. It is a plain request for one small file: no account, no key and nothing about your computer goes with it. As with any page of this site, GitHub, which hosts it, sees the IP address the request comes from. You can switch it off in Bobber under Settings.</p>
-
-<h2>Subscribing</h2>
-<p>Polar (Polar Software, Inc.) is the merchant of record: it takes the payments, charges the tax, sends the receipts, gives you the licence key and handles cancelling and refunds. It receives what you enter at checkout under its own privacy policy, and shares your name, e-mail address, country and orders with us so that we can support you and answer for the licence. Right after paying, this site's thank-you page asks Polar for your key with the one-time session Polar hands it, to show the key to you, and for your name and e-mail address, which we keep with the addresses given before a download (see The download below) so that we can write to you about Bobber.</p>
-
-<h2>The download</h2>
-<p>Before the trial downloads, the download page asks for your e-mail address. We keep it with the file, where you came from and the time, in a spreadsheet in our Google Workspace, where Google processes it for us. We use it to follow up on your trial, to answer you and to send you news about our tools now and then, which is our legitimate interest in helping and keeping in touch with the people who try Bobber; you can stop the news at any time. We keep it for at most two years after your last download, or until you ask us to delete it, and never give it to anyone else. Your browser remembers the address so you are not asked again.</p>
-
-<h2>These pages</h2>
-<p>The site is hosted by GitHub Pages. GitHub receives your IP address and browser details when you load a page, to deliver it and keep the service secure. The download of the app comes from GitHub too. The site sets no cookies of its own. It counts its own page views, downloads and clicks on its buttons as daily totals, without cookies and without anything that identifies you. Only if you accept, Bobber’s pages also load Meta’s pixel, which tells Meta that you visited, started a trial download, opened a checkout or paid, and lets Meta set its cookies; you can change your answer with Cookie settings at the bottom of the page. More on <a href="/privacy/">the site's privacy page</a>.</p>
-
-<h2 id="catches">Catches</h2>
-<p>This part is for you who use Catches on your own page, and for the people who ask for your trial there. Those people are your customers. You are the one responsible for their personal data (the controller), and we handle it for you, only to run Catches as you have set it up (the processor). You answer for telling your visitors about it in your own privacy notice.</p>
-<p><b>What is collected.</b> When a visitor asks for your trial: their e-mail address, their browser's language and time zone, where they came from (the campaign tags in the address, the site that sent them and the page they landed on), the file they downloaded, and a scrambled form of their IP address, used to stop abuse and removed after 30 days. After that, what happens to the trial: that it was opened and used, as told by the small file in your app (a random number for the installation, the version, the system and the host program's name), visits to your buy page, clicks in the e-mails, the answers they give with one click, and the purchase with its amount.</p>
-<p><b>The e-mails.</b> If you have switched them on, Catches sends a few short e-mails in your name through Resend, which delivers them for us. Each has a one-click unsubscribe. Catches notes which links are clicked, not whether an e-mail was opened.</p>
-<p><b>Meta, only with a yes.</b> If you switch on the TrialActive event, and only for visitors who have accepted cookies on your page, Catches tells Meta when a trial has been used on two days, with the cookies Meta set, the browser's details and the e-mail address in scrambled form. It goes with your own Meta connection.</p>
-<p><b>Where and how long.</b> It is kept on Bobber's server, on Supabase in Stockholm, Sweden, and shown to you in Bobber on your computer. Six months after a person asked for the trial, if they have not bought, their e-mail address is deleted and only counts remain. You can delete a person in Bobber at any time.</p>
-<p><b>Who else handles it.</b> Supabase (the server) and Resend (the e-mails) handle it for us, and nobody else. We never use these details for anything of our own, and never sell them.</p>
-<p><b>Our part.</b> We keep the data secure, with access limited to what running the service takes, tell you without delay if something goes wrong with it, help you answer a person who asks to see, correct or delete their data, and delete or return what we hold when you stop using Catches. Write to <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>.</p>
-
-<h2>Where data goes</h2>
-<p>Bobber's server is in Sweden. Anthropic, Resend, Polar, GitHub and Google may process data in the United States. Those transfers rely on the safeguards the GDPR requires, such as the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
-
-<h2>E-mail</h2>
-<p>If you write to us, we use your message and address to answer you, and keep the conversation for as long as it helps us support you.</p>
-
-<h2>Your rights</h2>
-<p>You can ask us for a copy of your personal data, and ask us to correct or delete it, limit or object to its use, or hand it over in a portable form. Write to <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>. If you think we handle your data wrongly, you can complain to IMY, the Swedish Authority for Privacy Protection, at imy.se.</p>
-</div></main>
-<footer><div class="wrap"><span class="name"><img src="../images/bobber-icon-64.png" alt="" width="26" height="26">Bobber</span><a href="/">Made in Sweden by David Hjalmar Lindberg</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><a href="../terms/">Licence agreement</a><a href="./">Privacy</a><span>© 2026 David HJ Lindberg AB</span></div></footer>
-</body>
+<body><p><a href="/pilka/privacy/">Pilka: privacy</a></p></body>
 </html>
