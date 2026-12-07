@@ -1,5 +1,7 @@
 /* Ordna's store, in one place. The product page (/ordna/), /ordna/buy/ and /ordna/download/ read it.
-   The prices are shown on the page as they stand here: 7 euros a month, 49 a year, or 89 once (change them here).
+   The prices are shown on the page as they stand here: 7 euros a month or 49 a year (change them here).
+   The pay-once plan (89 euros) was taken off sale on 7 Dec 2026. Keys bought before that keep working: the app and
+   the thanks page still know its licence key benefit.
    The pay-once plan was taken off sale on 30 Nov 2026 and put back on 1 Dec 2026, at David's request: most file tools
    are sold once (Hazel, Zush, NameQuick, Cosmos), and a buyer who wants no subscription now has a way to buy.
    `once` is optional: without it the page and /ordna/buy/ show the two subscriptions only.
@@ -42,7 +44,6 @@ window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
-  once: { price: '€89', checkout: 'https://buy.polar.sh/polar_cl_3sRiotWFNAT4rKpQeKylYvUgmASGkmZK99PSl3lhZdG' },
   download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.2.0-mac.zip',
   downloadWin: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.2.0-windows-setup.exe',
   version: '1.2.0'
