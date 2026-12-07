@@ -40,6 +40,14 @@
    clips that open on black are shown by a later frame; a new project's kind is guessed from its name. */
 /* 1.1.1 (1 Dec 2026): a welcome card once, quiet (an hour, until tomorrow, until woken), the projects in the card. */
 /* 1.2.0 (1 Dec 2026): the octopus reads by itself first and asks the AI only what it cannot; the AI suggests where hard files belong, and with "Let the AI look" it sees small previews of pictures and clips. */
+/* 1.3.0 (never released by itself; all of it is in 1.4.0): send the octopus out. An errand through any folder (Documents,
+   a drive, the whole home folder), reading only, for extra copies and big forgotten files, with a folder it can keep an
+   eye on; a plan for loose files takes any folder; the card's project list can be typed in. */
+/* 1.4.0 (Dec 2026): one Clean up page (Rescue and Tidy up were two); the takes of one prompt side by side, with picks, and
+   names that say something for generated files and camera files; links read in Final Cut, Logic, Ableton, InDesign and
+   Illustrator projects too; a right-click on a file (File this, Why is this here?, Put it back); the card at the edge of
+   the screen on Windows; a team's folder rules in the project's own folder (ordna-rules.json); the app says when a newer
+   version is out (it asks latest.json, beside this file, once a day, and never installs anything by itself). */
 window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
