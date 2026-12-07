@@ -215,7 +215,7 @@ h2 { font-size: clamp(36px, 4.9vw, 68px); font-weight: 800; letter-spacing: -.04
 @media (max-width: 520px) { .modes li { grid-template-columns: 1fr; gap: 10px; } }
 
 /* the price */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; max-width: 760px; margin-left: auto; margin-right: auto; }
 .plan { position: relative; display: flex; flex-direction: column; padding: 32px; border-radius: 30px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
 .plan.best { border-color: transparent; background: linear-gradient(180deg, #1d1538, #130d25) padding-box, var(--aurora) border-box; border: 1.5px solid transparent; box-shadow: 0 40px 120px -50px rgba(255, 134, 204, .7); }
 .plan .flag { position: absolute; right: 22px; top: 24px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: var(--press); color: var(--violet-ink); }

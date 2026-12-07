@@ -26,7 +26,7 @@
   a.plan b { font-size: 22px; } a.plan span { color: #bbb3da; font-weight: 400; font-size: 15px; }
   a.back { color: #a892ff; }
 </style>
-<script src="../store.js"></script>
+<script src="../store.js?v=2"></script>
 <script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&k=nk_bfd13a9eb7b3f036e5a5e0" defer></script>
 </head>
 <body>
@@ -36,7 +36,6 @@
   <div class="plans" id="plans" hidden>
     <a class="plan" id="monthly" data-lk-buy href="../"><b></b><span>a month. Cancel whenever you like.</span></a>
     <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year. Five months free, next to paying by the month.</span></a>
-    <a class="plan" id="once" data-lk-buy href="../" hidden><b></b><span>once. Yours to keep, with every 1.x update.</span></a>
   </div>
   <p><a class="back" href="../">Back to Ordna</a></p>
 </main>
@@ -54,7 +53,7 @@
       ['customer_email', 'reference_id', 'discount_code'].forEach(function (k) { if (q.has(k)) { q.delete(k); own = true; } });
       if (own && window.history && history.replaceState) { var rest = q.toString(); history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash); }
     } catch (e) { /* the plain links are fine */ }
-    ['monthly', 'yearly', 'once'].forEach(function (k) {
+    ['monthly', 'yearly'].forEach(function (k) {
       var a = document.getElementById(k);
       if (!s[k] || !s[k].checkout) return;
       a.hidden = false;
