@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sortopus for IT · What it does on a computer, and what leaves it</title>
+<meta name="description" content="For the person who looks after the computers: what Sortopus sends and when, the one switch that turns its AI off for everyone, how to install it without a window, and where it keeps its own files.">
+<meta name="theme-color" content="#07050e">
+<link rel="canonical" href="https://davidhjalmarlindberg.com/sortopus/it/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sortopus">
+<meta property="og:title" content="Sortopus for IT · What it does on a computer, and what leaves it">
+<meta property="og:description" content="For the person who looks after the computers: what Sortopus sends and when, the one switch that turns its AI off for everyone, how to install it without a window, and where it keeps its own files.">
+<meta property="og:url" content="https://davidhjalmarlindberg.com/sortopus/it/">
+<meta property="og:image" content="https://davidhjalmarlindberg.com/sortopus/images/sortopus-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sortopus's mark, a violet octopus holding a gold file in each raised arm, beside the name Sortopus.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/sortopus/images/sortopus-icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/sortopus/images/sortopus-touch-180.png">
+<link rel="stylesheet" href="/sortopus/sortopus.css?v=2.2.0">
+<link rel="stylesheet" href="/sortopus/compare/compare.css?v=2">
+<script src="/sortopus/store.js?v=4"></script>
+<script src="/stats.js" defer></script>
+<script src="/sortopus/pixel.js?v=1.0.1" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="/sortopus/"><img src="/sortopus/images/sortopus-icon-64.png" alt="" width="28" height="28">Sortopus</a>
+    <a class="by" href="/">by David Hjalmar Lindberg</a>
+    <a class="hop" href="/sortopus/#how">How it decides</a>
+    <a class="hop" href="/sortopus/#safe">Privacy</a>
+    <a class="hop" href="/sortopus/teams/">Teams</a>
+    <a class="hop" href="/sortopus/it/">For IT</a>
+    <a class="hop" href="/sortopus/#get">The price</a>
+    <a class="go" href="/sortopus/#get">Get Sortopus</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="intro">
+    <div class="wrap">
+      <p class="kick"><a href="/sortopus/">Sortopus</a> · For IT</p>
+      <h1><span>What it does on a computer.</span> <span>And what leaves it.</span></h1>
+      <p class="lead">Sortopus is an app that reads the files landing in a person's Downloads and on their Desktop and files each one in the project it belongs to. It does its reading on the computer. This page is for whoever looks after those computers.</p>
+      <p class="fine">This describes version 1.5.0, December 2026. Sortopus is the app that was called Ordna, and some of its own names on disk still say so: they are listed below.</p>
+    </div>
+  </div>
+
+  <section id="leaves">
+    <div class="wrap">
+      <div class="head"><h2>What leaves the computer.</h2><p class="note">There is no account, no telemetry and no crash reporting. What is inside a document is never sent anywhere.</p></div>
+      <table class="cmp">
+        <thead><tr><td></td><th scope="col">What is sent</th><th scope="col">To whom, and when</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The licence</th><td data-l="What is sent">The licence key, and the computer's name as a label for that computer's place on the key</td><td data-l="To whom, and when">To Polar, which sells Sortopus (api.polar.sh): when a key is entered, and once a day after that</td></tr>
+          <tr><th scope="row">A newer version?</th><td data-l="What is sent">Nothing about the person or their files: one small file is fetched</td><td data-l="To whom, and when">From davidhjalmarlindberg.com, once a day. Nothing is downloaded or installed by itself. It can be switched off, by the person or for everyone</td></tr>
+          <tr><th scope="row">The AI, if it is on</th><td data-l="What is sent">The person's question, and the names, folders, sizes and dates of the files it looks up. With them the licence key or, during a trial, a made-up name for the installation</td><td data-l="To whom, and when">To Sortopus's own service in the EU, which passes the question to Anthropic's model and keeps a count of questions and nothing else. Or straight to Anthropic, with a key of the person's own. Off until the person switches it on</td></tr>
+          <tr><th scope="row">Letting the AI look</th><td data-l="What is sent">A small preview of a waiting picture (512 pixels wide), or one frame from inside a clip. Never a document</td><td data-l="To whom, and when">The same way as the AI. A second switch, off until the person says yes to it</td></tr>
+          <tr><th scope="row">Its own numbers</th><td data-l="What is sent">Counts only: how many files came, were filed, were asked about and were put back</td><td data-l="To whom, and when">Nowhere, unless the person copies them or sends them by e-mail</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">To allow it through a firewall: api.polar.sh and davidhjalmarlindberg.com. With the AI on, also the address named in davidhjalmarlindberg.com/sortopus/online.json (a supabase.co address) or, with a key of one's own, api.anthropic.com. The app's own window talks to the app on 127.0.0.1 only.</p>
+    </div>
+  </section>
+
+  <section id="policy">
+    <div class="wrap">
+      <div class="head"><h2>Switch the AI off for everyone.</h2><p class="note">One switch, in a place only an administrator can write. With it, nothing Sortopus knows about a person's files goes to a model: the AI cannot be switched on, with a key of one's own or without, and a model on the computer itself is not asked either. Sortopus's own reading, which never leaves the computer, files as before, and Settings says who switched it off.</p></div>
+      <table class="cmp">
+        <thead><tr><td></td><th scope="col">Windows</th><th scope="col">Mac</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">With your management tool</th><td data-l="Windows">Group Policy or Intune, in the registry: <code>HKLM\Software\Policies\Sortopus</code>, a DWORD <code>AIOff</code> set to 1</td><td data-l="Mac">A configuration profile for the app's identifier, <code>ai.ordna.mac</code>, with the key <code>AIOff</code> set to true</td></tr>
+          <tr><th scope="row">Or with one file</th><td data-l="Windows"><code>%ProgramData%\Sortopus\policy.json</code></td><td data-l="Mac"><code>/Library/Application Support/Sortopus/policy.json</code></td></tr>
+          <tr><th scope="row">The file</th><td data-l="Windows" colspan="2"><code>{"sortopus_policy": 1, "ai": "off", "by": "Your IT department"}</code></td></tr>
+          <tr><th scope="row">Also</th><td data-l="Windows" colspan="2"><code>UpdatesOff</code> (or <code>"updates": "off"</code> in the file) stops the daily question about a newer version, for an organisation that installs new versions itself. <code>By</code> is the name people see beside the switch, so that they know whom to ask.</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Where more than one of these says something, off wins. A change is picked up within a minute, without restarting anything.</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="head"><h2>Installing it.</h2></div>
+      <table class="cmp">
+        <thead><tr><td></td><th scope="col">Windows 10 and 11, 64-bit</th><th scope="col">Mac, macOS 12 or later</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What you get</th><td data-l="Windows">One installer. Not yet signed with a Windows certificate; its checksum is on the download page</td><td data-l="Mac">A zip holding Sortopus.app, signed with a Developer ID and notarized by Apple, for Apple silicon and Intel</td></tr>
+          <tr><th scope="row">For one person</th><td data-l="Windows"><code>Sortopus-1.5.0-windows-setup.exe /S</code> installs without a window into that person's own <code>AppData\Local\Programs</code>. No administrator is needed</td><td data-l="Mac">Put Sortopus.app in Applications</td></tr>
+          <tr><th scope="row">For everyone on a computer</th><td data-l="Windows"><code>/S /ALLUSERS</code> installs into Program Files, from an administrator or the system account. It ends with 0 when it is installed, and with 5 if it was not allowed to</td><td data-l="Mac">The same app, in <code>/Applications</code></td></tr>
+          <tr><th scope="row">Starting at log-in</th><td data-l="Windows">Add <code>/AUTOSTART</code>. Otherwise each person chooses in Settings</td><td data-l="Mac">Each person chooses in Settings</td></tr>
+          <tr><th scope="row">Another folder</th><td data-l="Windows"><code>/D=C:\Some\Folder</code>, last on the line and without quotes</td><td data-l="Mac">Anywhere the person can open apps from</td></tr>
+          <tr><th scope="row">Taking it away</th><td data-l="Windows"><code>"Uninstall Sortopus.exe" /S</code> in its folder, or Settings, Apps. The person's files and Sortopus's notes stay</td><td data-l="Mac">Move the app to the Trash</td></tr>
+          <tr><th scope="row">Leave to read folders</th><td data-l="Windows">None needed</td><td data-l="Mac">macOS asks the person before Sortopus may read Downloads, Desktop or Documents. A privacy profile for <code>ai.ordna.mac</code> (team RJ34CU2528) can answer for them</td></tr>
+          <tr><th scope="row">If Ordna is installed</th><td data-l="Windows">The installer asks it to quit and takes its program away. Settings and licence carry over</td><td data-l="Mac">Sortopus asks the old app to quit when it starts, and offers to move it to the Trash</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="keeps">
+    <div class="wrap">
+      <div class="head"><h2>Where it keeps its own things.</h2><p class="note">These kept the app's earlier name, so that an update from Ordna loses nothing.</p></div>
+      <table class="cmp">
+        <thead><tr><td></td><th scope="col">Windows</th><th scope="col">Mac</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Settings and the journal of every move</th><td data-l="Windows"><code>%LOCALAPPDATA%\Ordna</code></td><td data-l="Mac"><code>~/Library/Application Support/Ordna</code></td></tr>
+          <tr><th scope="row">Its log</th><td data-l="Windows">In the same folder</td><td data-l="Mac"><code>~/Library/Logs/Ordna</code></td></tr>
+          <tr><th scope="row">A person's own AI key, if they add one</th><td data-l="Windows">Sealed by Windows for that person (DPAPI)</td><td data-l="Mac">In the person's Keychain</td></tr>
+          <tr><th scope="row">In a project's shared folder</th><td data-l="Windows" colspan="2">Only when someone switches them on: <code>sortopus-rules.json</code> (where files go and how they are named) and the folder <code>_Sortopus log</code> (who filed what). Both are plain files anyone on the team can read.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="differs">
+    <div class="wrap">
+      <div class="head"><h2>What it does to files.</h2></div>
+      <ul class="three">
+        <li><span class="k "></span><h3>It moves and renames</h3><p>Nothing else. It never deletes by itself and never writes over a file. A file goes to the Trash or the Recycle Bin only when a person presses the button for it.</p></li>
+        <li><span class="k mid"></span><h3>Every move is written down</h3><p>With its reason, in a journal on that computer. Undo takes back one file, a group or a whole plan.</p></li>
+        <li><span class="k done"></span><h3>Shared folders are asked about</h3><p>A file bound for a folder other people can see waits for a yes. Sortopus never makes, renames or rearranges folders there.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="storage">
+    <div class="wrap">
+      <div class="head"><h2>Is our storage good to file into?</h2><p class="note">Try it rather than take my word for it. Sortopus has a check that does what filing does (write, read back, rename, move into a folder and back, add a line to a file) in a folder of its own inside the one you point at, times it, and takes its folder away again. Nothing that was there before is opened or changed.</p></div>
+      <ul class="sources">
+        <li>In the app: a project's “Its folders”, then “Check this storage”.</li>
+        <li>From a command line on Windows, with the Python that comes inside Sortopus: <code>"%LOCALAPPDATA%\Programs\Sortopus\python\python.exe" -m reda check-storage "\\server\share\Projects"</code>. It ends with 0 when Sortopus can file there, and with 1 when it cannot.</li>
+        <li>It tells you, in plain words, about capitals and accents in names, characters the storage refuses, how exactly dates are kept, and how fast each step is.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="wrap">
+      <div class="head"><h2>Something this page does not answer?</h2><p class="lead">Write to me and I will answer it, and put the answer here.</p></div>
+      <div class="ctas">
+        <a class="btn solid" href="mailto:me@davidhjalmarlindberg.com?subject=Sortopus%20for%20IT">me@davidhjalmarlindberg.com</a>
+        <a class="btn" href="/sortopus/teams/">Sortopus for teams</a>
+        <a class="btn" href="/privacy/#sortopus">Privacy, in full</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="name"><img src="/sortopus/images/sortopus-icon-64.png" alt="" width="26" height="26">Sortopus</span>
+    <a href="/">Made in Sweden by David Hjalmar Lindberg</a>
+    <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>
+    <a href="/sortopus/compare/">Compared</a>
+    <a href="/sortopus/teams/">For teams</a>
+    <a href="/sortopus/it/">For IT</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/sortopus/terms/">Licence agreement</a>
+    <button type="button" data-or-cookies hidden>Cookie settings</button>
+    <span>© 2026 David HJ Lindberg AB</span>
+  </div>
+</footer>
+</body>
+</html>

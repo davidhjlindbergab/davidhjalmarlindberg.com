@@ -1,4 +1,4 @@
-/* Bobber's store, in one place, after Ordna's. The product page (/bobber/), /bobber/buy/ and /bobber/download/ read
+/* Bobber's store, in one place, after Sortopus's. The product page (/bobber/), /bobber/buy/ and /bobber/download/ read
    it, and so does Bobber itself: once a day the app reads the version here, and when the store is on sale and the
    version is newer than its own it says so and points at /bobber/download/.
    The prices are shown on the page as they stand here: 99 euros a month, or 990 a year, VAT included, after a free

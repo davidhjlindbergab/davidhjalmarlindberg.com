@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy Sortopus</title>
+<meta name="robots" content="noindex">
+<!--
+  A fixed address for the checkout: Sortopus's own Buy button and links in e-mails and posts point here, so the checkout
+  can change without a new Sortopus. It reads ../store.js: with the store live it offers the plans; until then it
+  sends the visitor back to the product page, where the button asks to be told when Sortopus is on sale.
+-->
+<link rel="canonical" href="https://davidhjalmarlindberg.com/sortopus/">
+<link rel="icon" href="../images/sortopus-icon-64.png" sizes="64x64" type="image/png">
+<style>
+  @font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+  html { background: #07050e; color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 400 17px/1.5 "Schibsted Grotesk", -apple-system, system-ui, sans-serif; color: #bbb3da; }
+  main { margin: 0 24px; max-width: 520px; }
+  h1 { color: #f8f5ff; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 12px; }
+  p { margin: 0 0 22px; }
+  .plans { display: grid; gap: 12px; margin-bottom: 22px; }
+  a.plan[hidden] { display: none; }
+  a.plan { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 22px; border-radius: 18px; background: #110d20; color: #f8f5ff; text-decoration: none; font-weight: 600; }
+  a.plan:hover, a.plan:focus-visible { background: #1d1538; outline: none; }
+  a.plan b { font-size: 22px; } a.plan span { color: #bbb3da; font-weight: 400; font-size: 15px; text-align: right; }
+  a.back { color: #a892ff; }
+</style>
+<script src="../store.js?v=4"></script>
+<script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&k=nk_bfd13a9eb7b3f036e5a5e0" defer></script>
+</head>
+<body>
+<main>
+  <h1>Buy Sortopus</h1>
+  <p id="say">Opening…</p>
+  <div class="plans" id="plans" hidden>
+    <a class="plan" id="monthly" data-lk-buy href="../"><b></b><span>a month. Cancel whenever you like.</span></a>
+    <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year. Five months free, next to paying by the month.</span></a>
+    <a class="plan" id="team" href="../teams/" hidden><b></b><span>a seat a month, for a team: seats on one invoice, from three. See what a team gets.</span></a>
+  </div>
+  <p><a class="back" href="../">Back to Sortopus</a></p>
+</main>
+<script>
+  (function () {
+    var s = window.SORTOPUS_STORE || {}, say = document.getElementById('say');
+    if (!(s.live && s.monthly && s.monthly.checkout && s.yearly && s.yearly.checkout)) { window.location.replace('../#get'); return; }
+    /* A link from one of Sortopus's e-mails carries who it is for (so the checkout is filled in and the purchase is matched to
+       the trial) and sometimes a code. They go on to the checkout, and are taken out of this page's own address at once,
+       before the visit is counted, so that no address reaches the statistics or a pixel. */
+    var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'customer_email', 'reference_id', 'discount_code'], extra = '';
+    try {
+      var q = new URLSearchParams(window.location.search), own = false;
+      for (var i = 0; i < keep.length; i++) { var v = q.get(keep[i]); if (v) extra += '&' + keep[i] + '=' + encodeURIComponent(v.slice(0, 120)); }
+      ['customer_email', 'reference_id', 'discount_code'].forEach(function (k) { if (q.has(k)) { q.delete(k); own = true; } });
+      if (own && window.history && history.replaceState) { var rest = q.toString(); history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash); }
+    } catch (e) { /* the plain links are fine */ }
+    ['monthly', 'yearly'].forEach(function (k) {
+      var a = document.getElementById(k);
+      if (!s[k] || !s[k].checkout) return;
+      a.hidden = false;
+      a.href = s[k].checkout + '?theme=dark' + extra;
+      a.querySelector('b').textContent = s[k].price;
+    });
+    if (s.team && s.team.price) { var t = document.getElementById('team'); t.querySelector('b').textContent = s.team.price; t.hidden = false; }   // the team plan has a page of its own
+    say.textContent = 'Free for 14 days, then choose how to pay. VAT included in the plans for one.';
+    document.getElementById('plans').hidden = false;
+  })();
+</script>
+<script src="/stats.js" defer></script>
+<script src="../pixel.js?v=1.0.1" defer></script>
+</body>
+</html>
