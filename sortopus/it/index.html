@@ -68,17 +68,17 @@
 
   <section id="policy">
     <div class="wrap">
-      <div class="head"><h2>Switch the AI off for everyone.</h2><p class="note">One switch, in a place only an administrator can write. With it, nothing Sortopus knows about a person's files goes to a model: the AI cannot be switched on, with a key of one's own or without, and a model on the computer itself is not asked either. Sortopus's own reading, which never leaves the computer, files as before, and Settings says who switched it off.</p></div>
+      <div class="head"><h2>Switch the AI off for everyone.</h2><p class="note">One switch, in a place only an administrator can write. With it, nothing Sortopus knows about a person's files goes to a model: the AI cannot be switched on, with a key of one's own or without, and the models on the computer itself (a language model, a picture model, a speech model) are not asked either. Sortopus's own reading, which never leaves the computer, files as before, and Settings says who switched it off.</p></div>
       <table class="cmp">
         <thead><tr><td></td><th scope="col">Windows</th><th scope="col">Mac</th></tr></thead>
         <tbody>
-          <tr><th scope="row">With your management tool</th><td data-l="Windows">Group Policy or Intune, in the registry: <code>HKLM\Software\Policies\Sortopus</code>, a DWORD <code>AIOff</code> set to 1</td><td data-l="Mac">A configuration profile for the app's identifier, <code>ai.ordna.mac</code>, for the whole Mac or for one person, with the key <code>AIOff</code> set to true</td></tr>
-          <tr><th scope="row">Or with one file</th><td data-l="Windows"><code>%ProgramData%\Sortopus\policy.json</code></td><td data-l="Mac"><code>/Library/Application Support/Sortopus/policy.json</code></td></tr>
-          <tr><th scope="row">The file</th><td colspan="2"><code>{"sortopus_policy": 1, "ai": "off", "by": "Your IT department"}</code></td></tr>
-          <tr><th scope="row">Also</th><td colspan="2"><code>UpdatesOff</code> (or <code>"updates": "off"</code> in the file) stops the daily question about a newer version, for an organisation that installs new versions itself. <code>By</code> is the name people see beside the switch, so that they know whom to ask.</td></tr>
+          <tr><th scope="row">With your management tool</th><td data-l="Windows">Group Policy or Intune, in the registry: <code>HKLM\Software\Policies\Sortopus</code>, a DWORD <code>AIOff</code> set to 1. This is the one to use where it matters: only an administrator can change it</td><td data-l="Mac">A configuration profile for the app's identifier, <code>ai.ordna.mac</code>, for the whole Mac or for one person, with the key <code>AIOff</code> set to true</td></tr>
+          <tr><th scope="row">Or with one file</th><td data-l="Windows"><code>C:\ProgramData\Sortopus\policy.json</code> (the folder Windows names ProgramData). Make the Sortopus folder yourself, writable by administrators only: anyone may make folders in ProgramData</td><td data-l="Mac"><code>/Library/Application Support/Sortopus/policy.json</code></td></tr>
+          <tr><th scope="row">The file</th><td colspan="2"><code>{"sortopus_policy": 1, "ai": "off", "by": "Your IT department"}</code>, in UTF-8 or UTF-16 as PowerShell writes it. <code>"off"</code>, <code>false</code>, <code>0</code> and <code>"no"</code> all mean off. A file there that cannot be read, or a switch Sortopus does not know, means the AI is off, and Settings says the file needs putting right</td></tr>
+          <tr><th scope="row">Also</th><td colspan="2"><code>UpdatesOff</code> (or <code>"updates": "off"</code> in the file) stops the question about a newer version, the daily one and the one a person can ask for, for an organisation that installs new versions itself. <code>By</code> is the name people see beside the switch, so that they know whom to ask.</td></tr>
         </tbody>
       </table>
-      <p class="fine">Where more than one of these says something, off wins. A change is picked up within a minute, without restarting anything.</p>
+      <p class="fine">Where more than one of these says something, off wins. A change is picked up within a minute, without restarting anything. Nothing a person can set on their own account (a setting, a variable) skips them.</p>
     </div>
   </section>
 
@@ -92,7 +92,7 @@
           <tr><th scope="row">For one person</th><td data-l="Windows"><code>Sortopus-1.5.0-windows-setup.exe /S</code> installs without a window into that person's own <code>AppData\Local\Programs</code>. No administrator is needed</td><td data-l="Mac">Put Sortopus.app in Applications</td></tr>
           <tr><th scope="row">For everyone on a computer</th><td data-l="Windows"><code>/S /ALLUSERS</code> installs into Program Files, from an administrator or the system account. It ends with 0 when it is installed, and with 5 if it was not allowed to</td><td data-l="Mac">The same app, in <code>/Applications</code></td></tr>
           <tr><th scope="row">Starting at log-in</th><td data-l="Windows">Add <code>/AUTOSTART</code>. Otherwise each person chooses in Settings</td><td data-l="Mac">Each person chooses in Settings</td></tr>
-          <tr><th scope="row">Another folder</th><td data-l="Windows"><code>/D=C:\Some\Folder</code>, last on the line and without quotes</td><td data-l="Mac">Anywhere the person can open apps from</td></tr>
+          <tr><th scope="row">Another folder</th><td data-l="Windows"><code>/D=C:\Some\Folder</code>, last on the line and without quotes. A folder that already holds an <code>engine</code> or <code>python</code> folder that is not Sortopus's is left as it is, and the installer ends with 2</td><td data-l="Mac">Anywhere the person can open apps from</td></tr>
           <tr><th scope="row">Taking it away</th><td data-l="Windows"><code>"Uninstall Sortopus.exe" /S</code> in its folder, or Settings, Apps. The person's files and Sortopus's notes stay</td><td data-l="Mac">Move the app to the Trash</td></tr>
           <tr><th scope="row">Leave to read folders</th><td data-l="Windows">None needed</td><td data-l="Mac">macOS asks the person before Sortopus may read Downloads, Desktop or Documents. A privacy profile for <code>ai.ordna.mac</code> (team RJ34CU2528) can answer for them</td></tr>
           <tr><th scope="row">If Ordna is installed</th><td data-l="Windows">The installer asks it to quit and takes its program away. Settings and licence carry over</td><td data-l="Mac">Sortopus asks the old app to quit when it starts, and offers to move it to the Trash</td></tr>
