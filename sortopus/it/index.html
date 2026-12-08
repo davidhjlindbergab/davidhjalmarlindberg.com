@@ -72,7 +72,7 @@
       <table class="cmp">
         <thead><tr><td></td><th scope="col">Windows</th><th scope="col">Mac</th></tr></thead>
         <tbody>
-          <tr><th scope="row">With your management tool</th><td data-l="Windows">Group Policy or Intune, in the registry: <code>HKLM\Software\Policies\Sortopus</code>, a DWORD <code>AIOff</code> set to 1</td><td data-l="Mac">A configuration profile for the app's identifier, <code>ai.ordna.mac</code>, with the key <code>AIOff</code> set to true</td></tr>
+          <tr><th scope="row">With your management tool</th><td data-l="Windows">Group Policy or Intune, in the registry: <code>HKLM\Software\Policies\Sortopus</code>, a DWORD <code>AIOff</code> set to 1</td><td data-l="Mac">A configuration profile for the app's identifier, <code>ai.ordna.mac</code>, for the whole Mac or for one person, with the key <code>AIOff</code> set to true</td></tr>
           <tr><th scope="row">Or with one file</th><td data-l="Windows"><code>%ProgramData%\Sortopus\policy.json</code></td><td data-l="Mac"><code>/Library/Application Support/Sortopus/policy.json</code></td></tr>
           <tr><th scope="row">The file</th><td data-l="Windows" colspan="2"><code>{"sortopus_policy": 1, "ai": "off", "by": "Your IT department"}</code></td></tr>
           <tr><th scope="row">Also</th><td data-l="Windows" colspan="2"><code>UpdatesOff</code> (or <code>"updates": "off"</code> in the file) stops the daily question about a newer version, for an organisation that installs new versions itself. <code>By</code> is the name people see beside the switch, so that they know whom to ask.</td></tr>
