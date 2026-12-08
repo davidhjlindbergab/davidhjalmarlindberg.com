@@ -52,7 +52,7 @@ window.ORDNA_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
-  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.2.0-mac.zip',
-  downloadWin: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.2.0-windows-setup.exe',
-  version: '1.2.0'
+  download: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.4.0-mac.zip',
+  downloadWin: 'https://davidhjalmarlindberg.com/ordna/get/Ordna-1.4.0-windows-setup.exe',
+  version: '1.4.0'
 };
