@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sortopus for teams · One shared folder, filed the same way by everyone</title>
-<meta name="description" content="When several people file into one project folder, a team's rules live in the folder itself: where each kind of file goes, how files are named, and a log of who filed what. US$39 a seat a month, from three seats.">
+<meta name="description" content="When several people file into one project folder, a team's rules live in the folder itself: where each kind of file goes, how files are named, and a log of who filed what. €39 or US$39 a seat a month, from three seats.">
 <meta name="theme-color" content="#07050e">
 <link rel="canonical" href="https://davidhjalmarlindberg.com/sortopus/teams/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sortopus">
 <meta property="og:title" content="Sortopus for teams · One shared folder, filed the same way by everyone">
-<meta property="og:description" content="When several people file into one project folder, a team's rules live in the folder itself: where each kind of file goes, how files are named, and a log of who filed what. US$39 a seat a month, from three seats.">
+<meta property="og:description" content="When several people file into one project folder, a team's rules live in the folder itself: where each kind of file goes, how files are named, and a log of who filed what. €39 or US$39 a seat a month, from three seats.">
 <meta property="og:url" content="https://davidhjalmarlindberg.com/sortopus/teams/">
 <meta property="og:image" content="https://davidhjalmarlindberg.com/sortopus/images/sortopus-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -67,11 +67,11 @@
 
   <section id="seats">
     <div class="wrap">
-      <div class="head"><h2>Seats, on one invoice.</h2><p class="note">Prices are in US dollars, and tax is added at the checkout where it applies. The plans for one person are on <a href="/sortopus/#get">the product page</a>.</p></div>
+      <div class="head"><h2>Seats, on one invoice.</h2><p class="note">The checkout is in euros or in US dollars, depending on where you are. In euros the price includes VAT, and the checkout shows any tax before you pay. The plans for one person are on <a href="/sortopus/#get">the product page</a>.</p></div>
       <table class="cmp">
         <thead><tr><td></td><th scope="col">By the month</th><th scope="col">By the year</th></tr></thead>
         <tbody>
-          <tr><th scope="row">A seat</th><td data-l="By the month"><span data-or-price="team">$39</span> a month</td><td data-l="By the year"><span data-or-price="teamYearly">$390</span> a year, which is two months free</td></tr>
+          <tr><th scope="row">A seat</th><td data-l="By the month"><span data-or-price="team">€39</span> or <span data-or-usd="team">US$39</span> a month</td><td data-l="By the year"><span data-or-price="teamYearly">€390</span> or <span data-or-usd="teamYearly">US$390</span> a year, which is two months free</td></tr>
           <tr><th scope="row">How many</th><td data-l="By the month">From three seats</td><td data-l="By the year">From three seats</td></tr>
           <tr><th scope="row">Who gets a seat</th><td data-l="By the month" colspan="2">Whoever buys hands the seats out by e-mail. Each person gets a licence key of their own, for two computers, Mac or Windows.</td></tr>
           <tr><th scope="row">The AI</th><td data-l="By the month" colspan="2">Included for every seat, and off until someone switches it on. An administrator can switch it off for everyone.</td></tr>
@@ -144,6 +144,9 @@
   var store = window.SORTOPUS_STORE || {}, on = store.live && store.team && store.team.checkout;
   Array.prototype.forEach.call(document.querySelectorAll('[data-or-price]'), function (el) {
     var p = store[el.getAttribute('data-or-price')]; if (p && p.price) el.textContent = p.price;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-or-usd]'), function (el) {
+    var p = store[el.getAttribute('data-or-usd')]; if (p && p.usd) el.textContent = p.usd;
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-or-buy]'), function (a) {
     var p = store[a.getAttribute('data-or-buy')];

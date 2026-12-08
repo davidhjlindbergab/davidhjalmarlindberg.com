@@ -36,7 +36,7 @@
   <div class="plans" id="plans" hidden>
     <a class="plan" id="monthly" data-lk-buy href="../"><b></b><span>a month. Cancel whenever you like.</span></a>
     <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year. Five months free, next to paying by the month.</span></a>
-    <a class="plan" id="team" href="../teams/" hidden><b></b><span>a seat a month, for a team: seats on one invoice, from three. See what a team gets.</span></a>
+    <a class="plan" id="team" href="../teams/" hidden><b></b><span>a seat a month, for a team (or US$39): seats on one invoice, from three. See what a team gets.</span></a>
   </div>
   <p><a class="back" href="../">Back to Sortopus</a></p>
 </main>
@@ -62,7 +62,7 @@
       a.querySelector('b').textContent = s[k].price;
     });
     if (s.team && s.team.price) { var t = document.getElementById('team'); t.querySelector('b').textContent = s.team.price; t.hidden = false; }   // the team plan has a page of its own
-    say.textContent = 'Free for 14 days, then choose how to pay. VAT included in the plans for one.';
+    say.textContent = 'Free for 14 days, then choose how to pay. Prices in euros include VAT.';
     document.getElementById('plans').hidden = false;
   })();
 </script>

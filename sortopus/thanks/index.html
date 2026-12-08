@@ -99,7 +99,7 @@ footer a:hover { color: var(--ink); }
 <script>
 (function () {
   var s = window.SORTOPUS_STORE || {}, q, id = '', plan = '', session = '';
-  var BENEFITS = ['abd83c0d-1848-4c0e-9a42-f7b7c9d1ec13', 'ad978632-6739-477c-812a-f2a1e4c96a9d'];   // Polar: "Sortopus licence key", "Sortopus licence key (pay once)"
+  var BENEFITS = ['abd83c0d-1848-4c0e-9a42-f7b7c9d1ec13', 'ad978632-6739-477c-812a-f2a1e4c96a9d', '265093a6-e636-4561-8c95-a06a1e63116a'];   // Polar: "Sortopus licence key", "Sortopus licence key (pay once)", "Sortopus licence key (team)"
   try { q = new URLSearchParams(location.search); id = q.get('bought') || ''; plan = q.get('plan') || ''; session = q.get('customer_session_token') || ''; } catch (e) { return; }
   try { var u = new URL(location.href); ['bought', 'plan', 'customer_session_token'].forEach(function (k) { u.searchParams.delete(k); }); history.replaceState(null, '', u.pathname + u.search); } catch (e) { /* fine */ }
   // straight to the files: a buyer is never asked for an address
@@ -119,8 +119,8 @@ footer a:hover { color: var(--ink); }
   if (/^[A-Za-z0-9_-]{6,80}$/.test(id)) {
     var seen = false, mark = 'ordna-bought-' + id;
     try { seen = localStorage.getItem(mark) === '1'; localStorage.setItem(mark, '1'); } catch (e) { /* counted once per visit */ }
-    var p = s[plan] || {}, value = parseFloat(String(p.price || '').replace(/[^0-9.,]/g, '').replace(',', '.'));
-    if (!seen && window.ordnaPixel) window.ordnaPixel('Purchase', { content_name: 'Sortopus', content_type: 'product', content_category: plan || 'unknown', value: isFinite(value) ? value : undefined, currency: plan === 'team' || plan === 'teamYearly' ? 'USD' : 'EUR' }, { eventID: id });
+    var p = (plan === 'team' || plan === 'teamYearly') ? {} : (s[plan] || {}), value = parseFloat(String(p.price || '').replace(/[^0-9.,]/g, '').replace(',', '.'));
+    if (!seen && window.ordnaPixel) window.ordnaPixel('Purchase', { content_name: 'Sortopus', content_type: 'product', content_category: plan || 'unknown', value: isFinite(value) ? value : undefined, currency: 'EUR' }, { eventID: id });
   }
 
   if (!/^polar_cst_[A-Za-z0-9_-]{10,}$/.test(session) || !window.fetch) return;

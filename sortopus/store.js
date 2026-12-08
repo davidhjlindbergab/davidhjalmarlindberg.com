@@ -50,19 +50,23 @@
    version is out (it asks latest.json, beside this file, once a day, and never installs anything by itself). */
 /* 1.5.0 (Dec 2026): Ordna is called Sortopus (David, 8 Dec 2026). The pages moved from /ordna/ to /sortopus/, and every old
    address sends its visitor on. The app kept what programs know it by (its identifier on the Mac, its settings folder),
-   so an Ordna that is installed becomes Sortopus with everything as it was. New: a plan for teams, in US dollars
-   (David, 8 Dec 2026: 39 dollars a seat a month, above Sortio's 29; from three seats; 390 a year): seats on one invoice,
+   so an Ordna that is installed becomes Sortopus with everything as it was. New: a plan for teams (David, 8 Dec 2026:
+   "$39, why should it be cheaper than sortio if its better"; Sortio's is 29 dollars a seat): 39 a seat a month and 390
+   a year, from three seats. Polar would not let a product be without a price in euros, the shop's own currency, so each
+   team product has two prices, 39 euros and 39 US dollars (390 and 390), and Polar's checkout shows the one for where
+   the buyer is; in euros the price includes VAT, as the plans for one do. What a team gets: seats on one invoice,
    a team's rules can say how files are named and keep a log of who filed what, one switch that turns the AI off for
    everyone on a computer, an installer that installs without a window, a check of the team's own storage; the card says
    how long a file has waited and can move it to the Trash; a note once a week; before and after, folder by folder.
-     team.checkout, teamYearly.checkout   the team plan's checkout links at Polar (seat-based products). While they are
-                empty, /sortopus/teams/ offers an e-mail to David instead of a checkout. */
+     team, teamYearly   the team plan: `price` in euros, `usd` in US dollars, and `checkout`, the link at Polar (products
+                with seat pricing; the buyer chooses how many seats, three at least). With no `checkout`,
+                /sortopus/teams/ offers an e-mail to David in its place. */
 window.SORTOPUS_STORE = {
   live: true,
   monthly: { price: '€7', checkout: 'https://buy.polar.sh/polar_cl_I4VPVbASTL4Qt70VU0EbyutqRJpePu3TuogMw21Bt1E' },
   yearly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_Ac3P1fJAeMxQaL4VZ98yPGlYUAOIfXcxM2Obt3aQ2Lg' },
-  team: { price: '$39', checkout: '' },
-  teamYearly: { price: '$390', checkout: '' },
+  team: { price: '€39', usd: 'US$39', checkout: 'https://buy.polar.sh/polar_cl_2jue23woyPfZ78Wl5TFLAu3QaDDzOzG4TlYS41h3R0H' },
+  teamYearly: { price: '€390', usd: 'US$390', checkout: 'https://buy.polar.sh/polar_cl_RMHExLS5cb8nhDAZHBIYyrOTxH6TLpRfPQ8770AUqgW' },
   download: 'https://davidhjalmarlindberg.com/sortopus/get/Sortopus-1.5.0-mac.zip',
   downloadWin: 'https://davidhjalmarlindberg.com/sortopus/get/Sortopus-1.5.0-windows-setup.exe',
   version: '1.5.0'
