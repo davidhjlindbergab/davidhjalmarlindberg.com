@@ -20,7 +20,7 @@
 <link rel="icon" href="/sortopus/images/sortopus-icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="/sortopus/images/sortopus-touch-180.png">
 <link rel="stylesheet" href="/sortopus/sortopus.css?v=2.2.0">
-<link rel="stylesheet" href="/sortopus/compare/compare.css?v=2">
+<link rel="stylesheet" href="/sortopus/compare/compare.css?v=3">
 <script src="/sortopus/store.js?v=4"></script>
 <script src="/stats.js" defer></script>
 <script src="/sortopus/pixel.js?v=1.0.1" defer></script>
@@ -74,8 +74,8 @@
         <tbody>
           <tr><th scope="row">With your management tool</th><td data-l="Windows">Group Policy or Intune, in the registry: <code>HKLM\Software\Policies\Sortopus</code>, a DWORD <code>AIOff</code> set to 1</td><td data-l="Mac">A configuration profile for the app's identifier, <code>ai.ordna.mac</code>, for the whole Mac or for one person, with the key <code>AIOff</code> set to true</td></tr>
           <tr><th scope="row">Or with one file</th><td data-l="Windows"><code>%ProgramData%\Sortopus\policy.json</code></td><td data-l="Mac"><code>/Library/Application Support/Sortopus/policy.json</code></td></tr>
-          <tr><th scope="row">The file</th><td data-l="Windows" colspan="2"><code>{"sortopus_policy": 1, "ai": "off", "by": "Your IT department"}</code></td></tr>
-          <tr><th scope="row">Also</th><td data-l="Windows" colspan="2"><code>UpdatesOff</code> (or <code>"updates": "off"</code> in the file) stops the daily question about a newer version, for an organisation that installs new versions itself. <code>By</code> is the name people see beside the switch, so that they know whom to ask.</td></tr>
+          <tr><th scope="row">The file</th><td colspan="2"><code>{"sortopus_policy": 1, "ai": "off", "by": "Your IT department"}</code></td></tr>
+          <tr><th scope="row">Also</th><td colspan="2"><code>UpdatesOff</code> (or <code>"updates": "off"</code> in the file) stops the daily question about a newer version, for an organisation that installs new versions itself. <code>By</code> is the name people see beside the switch, so that they know whom to ask.</td></tr>
         </tbody>
       </table>
       <p class="fine">Where more than one of these says something, off wins. A change is picked up within a minute, without restarting anything.</p>
@@ -110,7 +110,7 @@
           <tr><th scope="row">Settings and the journal of every move</th><td data-l="Windows"><code>%LOCALAPPDATA%\Ordna</code></td><td data-l="Mac"><code>~/Library/Application Support/Ordna</code></td></tr>
           <tr><th scope="row">Its log</th><td data-l="Windows">In the same folder</td><td data-l="Mac"><code>~/Library/Logs/Ordna</code></td></tr>
           <tr><th scope="row">A person's own AI key, if they add one</th><td data-l="Windows">Sealed by Windows for that person (DPAPI)</td><td data-l="Mac">In the person's Keychain</td></tr>
-          <tr><th scope="row">In a project's shared folder</th><td data-l="Windows" colspan="2">Only when someone switches them on: <code>sortopus-rules.json</code> (where files go and how they are named) and the folder <code>_Sortopus log</code> (who filed what). Both are plain files anyone on the team can read.</td></tr>
+          <tr><th scope="row">In a project's shared folder</th><td colspan="2">Only when someone switches them on: <code>sortopus-rules.json</code> (where files go and how they are named) and the folder <code>_Sortopus log</code> (who filed what). Both are plain files anyone on the team can read.</td></tr>
         </tbody>
       </table>
     </div>

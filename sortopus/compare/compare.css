@@ -62,6 +62,7 @@
   .cmp td, .cmp.wide td { padding: 0; border: 0; background: none; font-size: 16px; }
   .cmp td:nth-child(2) { background: none; }
   .cmp td::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 700; color: var(--faint); margin-bottom: 2px; }
+  .cmp td:not([data-l])::before { content: none; }
   .cmp td:nth-child(2)::before { color: var(--violet); }
   .pick { padding: 26px 22px 28px; }
 }
