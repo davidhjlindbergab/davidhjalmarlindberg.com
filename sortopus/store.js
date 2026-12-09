@@ -69,5 +69,7 @@ window.SORTOPUS_STORE = {
   teamYearly: { price: '€390', usd: 'US$390', checkout: 'https://buy.polar.sh/polar_cl_RMHExLS5cb8nhDAZHBIYyrOTxH6TLpRfPQ8770AUqgW' },
   download: 'https://davidhjalmarlindberg.com/sortopus/get/Sortopus-1.5.0-mac.zip',
   downloadWin: 'https://davidhjalmarlindberg.com/sortopus/get/Sortopus-1.5.0-windows-setup.exe',
-  version: '1.5.0'
+  version: '1.5.0',
+  sha256: { mac: '2ff13840d0a9c8ed07c753dee606cb05547fdeb519ba6066a45a1d86b145b2ed',
+            win: '4cd867753aecdcb3e9221d5992574a2d21d2b65fcd527a3332e0d6e9b4ef3588' }
 };
