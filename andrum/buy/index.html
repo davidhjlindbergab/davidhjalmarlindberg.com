@@ -29,11 +29,11 @@
         if (v) { got[keep[i]] = 1; extra += "&" + keep[i] + "=" + encodeURIComponent(v.slice(0, 120)); }
       }
     } catch (e) { /* the plain link is fine */ }
-    // Napp (Bobber): someone who gave their address for the trial gets it filled in at the checkout, and the visit counts
+    // Napp (Pilka): someone who gave their address for the trial gets it filled in at the checkout, and the visit counts
     // towards their trial. Napp's own e-mails bring both in the address instead. Nothing is sent for anyone else.
     try {
       var me = JSON.parse(localStorage.getItem("davidhjalmarlindberg.email") || "null"),
-          napp = JSON.parse(localStorage.getItem("bobber_nk_82cc4ae2f8be3f388c3b35") || "{}");
+          napp = JSON.parse(localStorage.getItem("pilka_nk_82cc4ae2f8be3f388c3b35") || "{}");
       if (!got.customer_email && me && me.e) extra += "&customer_email=" + encodeURIComponent(String(me.e).slice(0, 120));
       if (!got.reference_id && napp.lead) extra += "&reference_id=" + encodeURIComponent(String(napp.lead).slice(0, 60));
       if (napp.lead && navigator.sendBeacon)

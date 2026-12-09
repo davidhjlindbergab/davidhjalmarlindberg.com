@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilka · The AI that knows which of your ads pay</title>
+<meta name="description" content="Pilka is an AI ad manager for Mac and Windows. One intelligence over Meta, TikTok, Google and YouTube: it counts your real sales, gives every ad a verdict, and tells you each morning what to do, with a button that does it. Free for 7 days.">
+<!-- Until Pilka is on sale: see store.js for what to change the day it is. -->
+<meta name="theme-color" content="#03050b">
+<link rel="canonical" href="https://davidhjalmarlindberg.com/pilka/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Pilka">
+<meta property="og:title" content="Pilka · The AI that knows which of your ads pay">
+<meta property="og:description" content="One intelligence over Meta, TikTok, Google and YouTube. It counts your real sales, gives every ad a verdict, and tells you what to do, with a button that does it. Free for 7 days, for Mac and Windows.">
+<meta property="og:url" content="https://davidhjalmarlindberg.com/pilka/">
+<meta property="og:image" content="https://davidhjalmarlindberg.com/pilka/images/pilka-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pilka's fisher, a small iridescent figure in a bell-shaped hat, fishing on a mirror floor.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/pilka-icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="images/pilka-touch-180.png">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="pilka.css?v=1.4.2">
+<script src="store.js?v=1.5.0"></script>
+<script src="pixel.js?v=1" defer></script>
+<script src="/stats.js" defer></script>
+<!-- Napp (Pilka): who tries Pilka, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
+<script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&amp;k=nk_11da85e8d38c7ba359cc21" defer></script>
+</head>
+<body data-bb-product>
+<!-- the float's colours, drawn once and used by every float on the page -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rg-float" x1=".35" y1="0" x2=".65" y2="1"><stop offset="0" stop-color="#ffd0ad"/><stop offset=".28" stop-color="#ff9fd0"/><stop offset=".52" stop-color="#b99cff"/><stop offset=".76" stop-color="#6fb4ff"/><stop offset="1" stop-color="#5eeeff"/></linearGradient>
+    <radialGradient id="rg-shade" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0a0f3a" stop-opacity=".38"/></radialGradient>
+    <radialGradient id="rg-glow"><stop offset="0" stop-color="#ffc2dc" stop-opacity=".8"/><stop offset=".35" stop-color="#b99cff" stop-opacity=".34"/><stop offset="1" stop-color="#5eeeff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rg-streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc9e2" stop-opacity=".9"/><stop offset=".3" stop-color="#b99cff" stop-opacity=".5"/><stop offset="1" stop-color="#5eeeff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="rg-dull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a8b5"/><stop offset=".5" stop-color="#8a8f9d"/><stop offset=".5" stop-color="#666b79"/><stop offset="1" stop-color="#4b505d"/></linearGradient>
+    <linearGradient id="rg-iri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0ad"/><stop offset=".3" stop-color="#ff9fd0"/><stop offset=".55" stop-color="#b99cff"/><stop offset=".8" stop-color="#6fb4ff"/><stop offset="1" stop-color="#5eeeff"/></linearGradient>
+    <linearGradient id="rg-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eeeff" stop-opacity=".55"/><stop offset="1" stop-color="#3b4bd8" stop-opacity=".15"/></linearGradient>
+    <filter id="rg-b" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="rg-b2" x="-80%" y="-30%" width="260%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="rg-above"><rect x="-200" y="-400" width="400" height="400"/></clipPath>
+    <clipPath id="rg-below"><rect x="-200" y="0" width="400" height="400"/></clipPath>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#top"><img src="images/pilka-icon-64.png" alt="" width="28" height="28">Pilka</a>
+    <a class="by" href="/">by David Hjalmar Lindberg</a>
+    <a class="hop" href="#why">Why Pilka</a>
+    <a class="hop" href="#today">What he does</a>
+    <a class="hop" href="#catches">Catches</a>
+    <a class="hop" href="#yes">Your yes</a>
+    <a class="hop" href="#get"><span data-bo-price="monthly">€99</span> a month</a>
+    <a class="go" href="#get">Get Pilka</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- The opening: the fisher, live (fisher.js), drawn in the browser. The light comes up, he looks at you and casts;
+       after that he gets bites and, every third time, lands a catch. Where he cannot be drawn, a still picture shows. -->
+  <div class="open" id="opening">
+    <canvas id="fisher-stage" role="img" data-start="arrive" data-seen="0.3" data-self="mix" aria-label="Pilka's fisher: a small iridescent figure in a bell-shaped hat, fishing on a mirror floor. He casts his line and now and then lands a catch."></canvas>
+    <img class="still" src="images/fisher-poster.jpg" alt="" width="1600" height="1000">
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker">AI for your ads · Mac and Windows</p>
+        <h1>He knows where they bite.</h1>
+        <p class="lead">Pilka is the AI that runs your ads with you. It reads Meta, TikTok, Google and YouTube at once, counts the money that really reached you, and tells you each morning exactly what to do. One click does it.</p>
+        <div class="ctas">
+          <a class="btn solid" data-bo-try href="buy/">Try it free for 7 days</a>
+          <a class="btn" href="#why">See what the ads managers miss</a>
+        </div>
+        <p class="fine">Free for 7 days: you add a card and nothing is charged for a week. Then <span data-bo-price="monthly">€99</span> a month, or <span data-bo-price="yearly">€990</span> a year.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pilka beside the platforms' own ads managers. Every line is something the app does today; keep it that way. -->
+  <section id="why">
+    <div class="wrap">
+      <div class="head focus">
+        <h2>Smarter than the ads manager you are using.</h2>
+        <p class="say">Meta Ads Manager, Google Ads and TikTok each show you their own corner, counted their own way. <b>Pilka is one intelligence over all of them, counted on the money that actually reached you.</b></p>
+      </div>
+      <div class="versus focus" role="table" aria-label="The platforms' ads managers beside Pilka">
+        <div class="vs-head" role="row"><span role="columnheader"></span><span role="columnheader">The ads managers</span><span role="columnheader">Pilka</span></div>
+        <div role="row"><b role="rowheader">What you see</b><span role="cell">One platform at a time, each in its own tab</span><span role="cell">Meta, TikTok, Google and YouTube in one list</span></div>
+        <div role="row"><b role="rowheader">What is counted</b><span role="cell">The sales each platform credits to itself</span><span role="cell">Your real sales from Polar, Stripe or Shopify, beside what each platform claims</span></div>
+        <div role="row"><b role="rowheader">Who judges</b><span role="cell">Columns of numbers. The verdict is yours to work out</span><span role="cell">A verdict on every ad: it pays for itself, it costs more than it brings in, or it is too early to say</span></div>
+        <div role="row"><b role="rowheader">What to do</b><span role="cell">You find the problem, then the setting</span><span role="cell">A short list each morning, and a button on every item that does it</span></div>
+        <div role="row"><b role="rowheader">Questions</b><span role="cell">Reports to build and export</span><span role="cell">Ask in plain words. The AI sees the whole account and answers with your own numbers</span></div>
+        <div role="row"><b role="rowheader">After the click</b><span role="cell">What the pixel reports</span><span role="cell">Each person, from the ad to the trial opened, used and bought</span></div>
+        <div role="row"><b role="rowheader">While you sleep</b><span role="cell">Rules you build yourself, one platform at a time</span><span role="cell">Autopilot looks every three hours, across all of them, and never raises a budget without your yes</span></div>
+        <div role="row"><b role="rowheader">Whose side</b><span role="cell">Free, and it earns more the more you spend</span><span role="cell">One price, whatever you spend. It has no reason to tell you to spend more</span></div>
+        <div role="row"><b role="rowheader">Your numbers</b><span role="cell">Live with the platform</span><span role="cell">Stay on your own computer</span></div>
+      </div>
+      <div class="ctas focus"><a class="btn solid" data-bo-try href="buy/">Try it free for 7 days</a></div>
+    </div>
+  </section>
+
+  <!-- Where more sales come from. No figure is promised here: there is none measured yet. When there is one from real accounts, it goes in the heading. -->
+  <section id="more">
+    <div class="wrap">
+      <div class="head focus">
+        <h2>More sales from the same money.</h2>
+        <p class="say">Most ad budgets pay for a few ads that sell and many that never will. <b>Pilka finds which is which, the same morning, and moves your money to the ones that sell.</b></p>
+      </div>
+      <ul class="points focus">
+        <li><span><b>The ads that lose money stop losing it.</b> Every ad that costs more than it brings in is named, with a button that pauses it. What it was burning is yours again.</span></li>
+        <li><span><b>The ads that sell get more to sell with.</b> Pilka proposes where the freed money should go, counted on real sales, and you say yes.</span></li>
+        <li><span><b>Your best ad gets beaten, every week.</b> Three new texts on Meta, written by the AI against your current winner. Five days later you see which sold more.</span></li>
+        <li><span><b>The buyers you were about to lose get one more word.</b> The one who stood at the checkout and left, the one whose trial just ran out: Pilka says who, and drafts the message.</span></li>
+      </ul>
+      <p class="fine aside">How much more depends on your ads, so no number is promised here. The 7 free days are there so that you see it on your own figures before you pay anything.</p>
+    </div>
+  </section>
+
+  <section id="still">
+    <div class="wrap">
+      <div class="head focus">
+        <h2>A still float is never a good sign.</h2>
+        <p class="say"><b>It usually means one of three things.</b> The wrong water, the wrong bait, or the wrong fisherman. None of them is the fish's fault.</p>
+      </div>
+      <ul class="rows">
+        <li class="focus">
+          <div class="what">
+            <svg class="sign" viewBox="0 0 76 76" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 30 L22 64 Q38 70 54 64 L60 30" fill="url(#rg-iri)" fill-opacity=".14" stroke="url(#rg-iri)" stroke-width="2.4"/><path d="M16 30 Q38 2 60 30" stroke="url(#rg-iri)" stroke-width="2.2" opacity=".7"/><ellipse cx="38" cy="31" rx="21" ry="5.4" fill="url(#rg-deep)" stroke="url(#rg-iri)" stroke-width="2"/><path d="M38 26 V9" stroke="#dfe8ff" stroke-width="1.2" opacity=".7"/><circle cx="38" cy="28.5" r="5" fill="url(#rg-float)"/><circle cx="36.4" cy="26.9" r="1.6" fill="#fff" opacity=".85"/></svg>
+            <h3>The wrong water</h3>
+          </div>
+          <div>
+            <p class="wrong">You can fish a bucket all day. If too few of the people who would bite are where your ads run, no ad will save the evening.</p>
+            <p class="right">Pilka reads Meta, TikTok, Google and YouTube side by side, and sets your real sales beside what each platform claims. You see which water is worth your money.</p>
+          </div>
+        </li>
+        <li class="focus">
+          <div class="what">
+            <svg class="sign" viewBox="0 0 76 76" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 9 V40 Q40 62 26 60 Q14 58 17 44 M17 44 l6 4" stroke="url(#rg-iri)" stroke-width="3.2"/><circle cx="40" cy="6" r="3.2" stroke="url(#rg-iri)" stroke-width="2.4"/><path d="M38.6 18 V34" stroke="#fff" stroke-width="1.1" opacity=".55"/></svg>
+            <h3>The wrong bait</h3>
+          </div>
+          <div>
+            <p class="wrong">Good water ignores a dull hook, and most ads are a bare hook with a logo on it.</p>
+            <p class="right">Pilka judges every ad against what a sale is worth to you. Once a week he writes three new texts to beat your best ad on Meta, and five days later he shows you which did.</p>
+          </div>
+        </li>
+        <li class="focus">
+          <div class="what">
+            <img class="sign" src="images/fisher-asleep.webp" width="76" height="76" alt="">
+            <h3>The wrong fisherman</h3>
+          </div>
+          <div>
+            <p class="wrong">That was you, at one in the morning, in an ads manager built for people with a team. No offence. I was there too.</p>
+            <p class="right">Pilka does the watching, and the thinking. Each day opens with how things stand, in one sentence, and a short list of what to do about it. Every item has a button that does it.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="today">
+    <div class="wrap">
+      <div class="head focus">
+        <h2>He doesn't say much. He points.</h2>
+        <p class="lead">This is the intelligent part. Pilka works out what a result may cost you: what you keep from a sale and, if you sell with a free trial, how many trials become sales, counted on your real ones. That line is the surface. Every ad is above it, below it, or too new to tell.</p>
+      </div>
+      <ul class="surface focus">
+        <li>
+          <span class="level" aria-hidden="true"></span>
+          <svg viewBox="0 0 320 180" aria-hidden="true"><g transform="translate(58 90) scale(1.7)">
+            <rect x="-13" y="4" width="26" height="46" rx="13" fill="url(#rg-streak)" filter="url(#rg-b2)" opacity=".8"/>
+            <circle r="52" fill="url(#rg-glow)" opacity=".55"/>
+            <g clip-path="url(#rg-below)" opacity=".5" filter="url(#rg-b2)"><g class="rise"><circle cy="-8" r="20" fill="url(#rg-float)"/></g></g>
+            <g clip-path="url(#rg-above)"><g class="rise"><circle cy="-45" r="3.6" fill="none" stroke="#eef2ff" stroke-width="1.4"/><rect x="-3" y="-41" width="6" height="12" rx="2.4" fill="#f4f6ff"/><circle cy="-8" r="20" fill="url(#rg-float)"/><path d="M-19.8 -9.6 A20 5 0 0 0 19.8 -9.6" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".8"/><circle cy="-8" r="20" fill="url(#rg-shade)"/></g></g>
+            <ellipse rx="25" ry="3.2" fill="none" stroke="#d9e6ff" stroke-opacity=".75" stroke-width="1.2"/>
+          </g></svg>
+          <h3>Above the surface</h3>
+          <p>It pays for itself. Leave it be, or give it more.</p>
+        </li>
+        <li>
+          <span class="level" aria-hidden="true"></span>
+          <svg viewBox="0 0 320 180" aria-hidden="true"><g transform="translate(58 90) scale(1.7)">
+            <g opacity=".5" filter="url(#rg-b2)"><rect x="-3" y="5" width="6" height="12" rx="2.4" fill="#c9cfe6"/><circle cy="38" r="20" fill="url(#rg-float)"/></g>
+            <ellipse rx="17" ry="2.2" fill="none" stroke="#9aa6d6" stroke-opacity=".5" stroke-width="1.2"/>
+          </g></svg>
+          <h3>Below the surface</h3>
+          <p>It costs more than it brings in. Pilka says so, with a button that pauses it.</p>
+        </li>
+        <li>
+          <span class="level" aria-hidden="true"></span>
+          <svg viewBox="0 0 320 180" aria-hidden="true"><g transform="translate(58 90) scale(1.7)" fill="none" stroke="url(#rg-iri)" stroke-opacity=".9" stroke-width="1.1">
+            <path d="M0 -52 V-45.6"/><circle cy="-42" r="3.6"/><rect x="-3" y="-38" width="6" height="12" rx="2.4"/><circle cy="-5" r="20" stroke-dasharray="3.4 4.6"/>
+          </g></svg>
+          <h3>Too early to say</h3>
+          <p>An ad that has cost little is not judged on luck. It gets its time.</p>
+        </li>
+      </ul>
+      <figure class="shot focus"><img src="images/app-today.webp" width="2208" height="1376" loading="lazy" decoding="async" alt="Pilka’s Today view: the headline The ads are making money, a result of plus 1,429 euros over 14 days, four figures, and a list headed Do this now with a button on each item."><figcaption>Today, with the sample shop that comes with Pilka. One sentence, then what to do about it.</figcaption></figure>
+      <ul class="four">
+        <li class="focus"><h3>Ask him anything</h3><p>Ask Pilka is an AI that sees the whole account and answers with your own numbers. His suggestions come as cards with a button, he writes new ad texts, and he can look at the picture in an ad.</p></li>
+        <li class="focus"><h3>Every ad in one list</h3><p>Campaigns, ad groups and ads from every platform in one place. Pause, start and change budgets there. On Meta also the audience, the words and the picture.</p></li>
+        <li class="focus"><h3>Where they slip away</h3><p>The way from a view to a sale, day by day, and where people drop out. On Meta also by country, placement, age and device.</p></li>
+        <li class="focus"><h3>New bait</h3><p>A new ad on Meta in three steps, or a campaign on Google search, YouTube or TikTok. He can write the words, and everything is made paused until you start it.</p></li>
+      </ul>
+      <figure class="shot focus"><img src="images/app-ads.webp" width="2208" height="1376" loading="lazy" decoding="async" alt="Pilka’s list of campaigns from Meta, Google and TikTok in one table, each with a switch, its budget, cost, results, cost per result and a verdict."><figcaption>Every platform in one list, each line with its verdict.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="catches">
+    <div class="wrap">
+      <div class="head focus">
+        <h2>A bite is not a fish.</h2>
+        <p class="say"><b>Most tools stop counting at the click.</b> Pilka follows the line all the way in, and tells you which ad the ones who bought came from.</p>
+      </div>
+      <ol class="chain focus">
+        <li><b>Saw the ad</b>on Meta, TikTok, Google or YouTube</li>
+        <li><b>Left an address</b>to get the free trial</li>
+        <li><b>Opened it</b>and did not just download it</li>
+        <li><b>Used it for days</b>which is when a trial is worth something</li>
+        <li><b>Stood at the checkout</b>and maybe needed one more word</li>
+        <li><b>Bought</b>a fish, landed</li>
+      </ol>
+      <figure class="shot focus"><img src="images/app-catches.webp" width="2208" height="1376" loading="lazy" decoding="async" alt="Pilka’s Catches view: of 61 people asked, 20 gave an address, 16 opened the trial, 11 used it on several days and 4 bought, above a list of people with one thing to do for each."><figcaption>Catches, with made-up addresses. Who is close, and the one thing to do for each.</figcaption></figure>
+      <ul class="three">
+        <li class="focus"><h3>One thing to do per person</h3><p>The one who said it did not work. The one who stood at the checkout and left. The one whose trial has just run out. Pilka says who to write to, and opens a draft in their language in your own mail app. You send it.</p></li>
+        <li class="focus"><h3>Ads counted on trials that get used</h3><p>What each ad costs per trial that is opened and used, and what such a trial is worth to you. Pilka warns you when the ad the platform likes best brings people who never open what they downloaded.</p></li>
+        <li class="focus"><h3>E-mails that follow what people do</h3><p>At most one a day, never in the middle of their night, and none that sells to someone who has bought. Whether an e-mail was opened is not tracked, on purpose.</p></li>
+      </ul>
+      <p class="fine aside">Catches is for things sold with a free trial. It needs one line on your page and one small file in your app.</p>
+    </div>
+  </section>
+
+  <section id="yes">
+    <div class="wrap split">
+      <div>
+        <div class="head focus">
+          <h2>Nothing changes without a yes.</h2>
+          <p class="lead">Every change at a platform is shown to you first: exactly what will happen, and whether it can start costing more. The AI may suggest. It can never act.</p>
+        </div>
+        <ul class="points focus">
+          <li><span><b>Autopilot keeps watch while Pilka is running,</b> also with the window closed: a float sits in the menu bar, or by the clock on Windows. It looks every three hours.</span></li>
+          <li><span><b>By itself it may pause a single ad or lower a budget,</b> and only where you have told that rule to do it right away and tell you.</span></li>
+          <li><span><b>It never raises a budget, and never pauses a whole campaign,</b> without your yes.</span></li>
+          <li><span><b>A ceiling for the month.</b> Say the most your ads may cost, all platforms together. When the pace is too high, Pilka proposes lowering every budget by the same share.</span></li>
+          <li><span><b>A report each morning.</b> Yesterday's cost and results, your real sales, the month against its ceiling, and the one thing most worth doing.</span></li>
+          <li><span><b>When a platform says no, he says why.</b> If only part of a change goes through, you see what was done, what was not, and what to do next.</span></li>
+        </ul>
+      </div>
+      <div class="shore pic focus"><img src="images/fisher-watch.jpg" alt="Pilka's fisher, watching his line" width="800" height="1000" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="waters">
+    <div class="wrap">
+      <div class="head focus">
+        <h2>The waters he knows.</h2>
+        <p class="lead">Where your ads run, and where your sales are counted.</p>
+      </div>
+      <div class="waters focus">
+        <div>
+          <h3>Ads</h3>
+          <dl>
+            <div><dt>Meta</dt><dd>Facebook and Instagram. One click with your Pilka account. Everything can be changed from Pilka: budgets, audiences, the words, the picture or film.</dd></div>
+            <div><dt>Google Ads and YouTube</dt><dd>Search campaigns, and film on YouTube through Demand Gen. Pause and start, budgets, names and bids. For now it asks for developer keys of your own.</dd></div>
+            <div><dt>TikTok</dt><dd>Pause and start, budgets and names, and new campaigns. For now it asks for a key of your own from TikTok for Business.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Sales</h3>
+          <dl>
+            <div><dt>Polar</dt><dd>One click with your Pilka account.</dd></div>
+            <div><dt>Stripe</dt><dd>A key that can only read. Pilka counts what is left after Stripe's fees.</dd></div>
+            <div><dt>Shopify</dt><dd>Your shop's address and an app that may read orders. Counted on the goods, without shipping.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="private">
+    <div class="wrap">
+      <div class="head focus">
+        <h2>Your numbers stay on your computer.</h2>
+        <p class="lead">What Pilka fetches from the platforms is kept on your own computer. Your customers' details are held in memory while it counts, and never written to disk.</p>
+      </div>
+      <div class="server focus">
+        <h3>Three things live on Pilka's server, and you should know which.</h3>
+        <ul class="points">
+          <li><span><b>A connection you make with one click</b> is kept there, so that you never handle a key. A key of your own stays on your computer, locked by the system's own keychain.</span></li>
+          <li><span><b>A question to the AI,</b> with the figures it needs, passes through on its way to Claude.</span></li>
+          <li><span><b>The addresses of the people who asked for your trial,</b> which Catches keeps, and deletes after six months without a purchase.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="wrap">
+      <div class="head focus">
+        <h2>Seven days free. Then one price for all of it.</h2>
+        <p class="lead">One price for the whole of Pilka: every platform, the AI, Catches and Autopilot. No share of what you spend, and none of what you sell.</p>
+      </div>
+      <div class="plans focus">
+        <div class="plan">
+          <p class="what">By the month</p>
+          <p class="price"><span data-bo-price="monthly">€99</span><small>a month</small></p>
+          <ul><li>Every update while you subscribe</li><li>The AI is included</li><li>For ad spend up to €10,000 a month</li><li>Cancel whenever you like</li><li data-bo-only>The first 7 days are free</li></ul>
+          <a class="btn" data-bo-buy="monthly" data-bo-label="Start 7 days free" data-lk-buy href="https://buy.polar.sh/polar_cl_KV86ppn9iaBUrsTOF6DbUn4Fqwmk5Fa20u9rn0QZnkL?theme=dark">Start 7 days free</a>
+        </div>
+        <div class="plan">
+          <p class="what">By the year</p>
+          <p class="price"><span data-bo-price="yearly">€990</span><small>a year</small></p>
+          <ul><li>Two months free against monthly</li><li>Every update while you subscribe</li><li>The AI is included</li><li>For ad spend up to €10,000 a month</li><li data-bo-only>The first 7 days are free</li></ul>
+          <a class="btn solid" data-bo-buy="yearly" data-bo-label="Start 7 days free" data-lk-buy href="https://buy.polar.sh/polar_cl_bpTc5Fg6XT8ycQDFk7Dwk19sq19GTh07Ex6Qk1QOCH0?theme=dark">Start 7 days free</a>
+        </div>
+      </div>
+      <div class="after focus">
+        <div class="ctas"><a class="btn solid" data-bo-try href="buy/">Try it free for 7 days</a></div>
+        <p class="fine">Everything works in the 7 days. You add a card at the checkout and nothing is charged for 7 days. Cancel before then and it costs nothing. VAT included. For Mac and Windows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="head focus"><h2>Questions.</h2></div>
+      <div class="faq focus">
+        <details><summary>Is the fisherman real?</summary><p>No. He is a drawing, and he will not answer the phone. What he tells you is worked out from your own numbers.</p></details>
+        <details><summary>Will Pilka change my ads by itself?</summary><p>Not unless you tell it to. Every change is shown first and waits for your yes. The one exception is Autopilot, which may pause a single ad or lower a budget where you have set that rule to act right away. It never raises a budget and never pauses a whole campaign by itself.</p></details>
+        <details><summary>What can it change on each platform?</summary><p>On Meta, everything: status, budgets, bids, audiences, the words, the picture or film, and new ads. On Google Ads and YouTube: pause and start, daily budgets, names and bids, and new campaigns for search and for film through Demand Gen. On TikTok: pause and start, daily budgets and names, and new campaigns. For anything else, every row has a link to the platform.</p></details>
+        <details><summary>Is there AI in it?</summary><p>Yes. Pilka uses Claude, by Anthropic, to answer questions about your account, to suggest changes and to write ad texts, and it can look at the picture in an ad. It suggests and never carries anything out. It is included in the price, up to roughly 200 questions a month, and a key of your own takes its place if you would rather use one or need more.</p></details>
+        <details><summary>Does Autopilot work while my computer is asleep?</summary><p>No. Autopilot works while Pilka is running and the computer is awake, and looks every three hours. Pilka does not need its window open: he sits as a float in the menu bar, or by the clock on Windows, and can start with the computer if you let him. The morning report comes as a notification at the hour you choose. When someone buys, the float is pulled under.</p></details>
+        <details><summary>What is Catches for?</summary><p>For things sold with a free trial, like an app or a plug-in. One line on your page lets Pilka see who asked for the trial and which ad they came from, and one small file in your app tells it whether the trial was opened and used. Then it follows each person to the sale.</p></details>
+        <details><summary>Where is my data kept?</summary><p>On your computer. What Pilka fetches from the platforms stays there, and your customers' details are never written to disk. Pilka's server keeps the connections you make with one click, passes your questions on to the AI, and holds the addresses Catches collects, each deleted after six months without a purchase.</p></details>
+        <details><summary>What does it need?</summary><p>A Mac with macOS 12 or later, or a PC with Windows 10 or 11 (64-bit), and a Pilka account, which is one sign-in. Meta and Polar connect with one click. Google Ads, YouTube and TikTok ask for developer keys of your own for now, and Stripe and Shopify for a key that can only read.</p></details>
+        <details><summary>What if I spend more than €10,000 a month on ads?</summary><p>Write to me. Pilka does the same work, and I would rather agree a fair price with you than guess one here.</p></details>
+        <details data-bo-only><summary>Can I try it first?</summary><p>Yes. The first 7 days are free, and all of Pilka works in them. You add a card at the checkout and nothing is charged for 7 days. Cancel before then and it costs nothing. Polar, which takes the payment, e-mails you a reminder three days before the first one. Before you subscribe you can look around the app with sample data.</p></details>
+        <details data-bo-only><summary>How do I cancel?</summary><p>In Polar's customer portal, which your receipt links to. In the first 7 days that means you are never charged. After them, Pilka keeps working until the end of the month or year you have paid for, and you are not charged again.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="end">
+    <div class="wrap split">
+      <div class="head focus">
+        <h2>Stop watching a still float.</h2>
+        <p class="lead">The whole of Pilka, AI and all, free for 7 days. Connect your ads tonight and see what he says in the morning.</p>
+        <div class="ctas"><a class="btn solid" data-bo-try href="buy/">Try it free for 7 days</a></div>
+        <p class="fine">For Mac and Windows. I made it for my own ads first.</p>
+      </div>
+      <div class="shore pic focus"><img src="images/fisher-cheer.jpg" alt="Pilka's fisher, cheering a catch" width="800" height="1000" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="name"><img src="images/pilka-icon-64.png" alt="" width="26" height="26">Pilka</span>
+    <a href="/">Made in Sweden by David Hjalmar Lindberg</a>
+    <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>
+    <a href="terms/">Licence agreement</a>
+    <a href="privacy/">Privacy</a>
+    <button type="button" data-bb-cookies hidden>Cookie settings</button>
+    <span>© 2026 David HJ Lindberg AB</span>
+  </div>
+</footer>
+<script src="mascot.js?v=1.1.0"></script>
+<script src="fisher-gate.js?v=1" data-fisher="fisher.js?v=4" defer></script>
+<script src="pilka.js?v=1.1.0"></script>
+</body>
+</html>

@@ -1,14 +1,14 @@
 /* davidhjalmarlindberg.com: the download first, then an offer of tips by e-mail.
 
-   Since 1 Dec 2026 (David: "ladda ner först, e-post efteråt", for Andrum, Blick, Ordna and Bobber) a trial download
+   Since 1 Dec 2026 (David: "ladda ner först, e-post efteråt", for Andrum, Blick, Ordna and Pilka) a trial download
    starts at once. Then the visitor is offered a few short e-mails with tips for the first days and a reminder before
-   the trial ends, and can leave an address or not. The e-mails themselves are sent by the trial system, Bobber (Napp),
-   which this hands the address to (window.BobberNapp, from the product's Napp script).
+   the trial ends, and can leave an address or not. The e-mails themselves are sent by the trial system, Pilka (Napp),
+   which this hands the address to (window.PilkaNapp, from the product's Napp script).
      - A link marked data-gate="<product>" (Andrum's Download for Mac and Download for Windows) downloads as any link
        does; a moment later a small dialog offers the tips.
      - A link marked data-gate-mailto (Andrum's "Send the link to my computer", on a phone) still asks first: the address
        is what the link is for, it becomes the e-mail's recipient.
-     - The download pages (/blick/download/, /ordna/download/, /bobber/download/) call DownloadGate.run with `after`,
+     - The download pages (/blick/download/, /ordna/download/, /pilka/download/) call DownloadGate.run with `after`,
        an element in the "Your download is starting" part: the download starts and the offer appears there.
 
    The address goes to the site's collector, the same Google Apps Script web app as /stats.js. stats-collector.gs
@@ -32,7 +32,7 @@
        a trial.
 
    Link attributes:
-     data-gate          the product: Andrum, Blick, Sortopus (Ordna until 8 Dec 2026) or Bobber
+     data-gate          the product: Andrum, Blick, Sortopus (Ordna until 8 Dec 2026) or Pilka
      data-gate-title    the dialog's heading (default "Download <product>")
      data-gate-text     the line under it
      data-gate-file     what is written in the sheet's Fil column (default: the file's name, from href)
@@ -91,12 +91,12 @@
      addresses: it reads k, n, x, p and test, and files the address as a download (nedladdning) in its tab Test.
      The new one (stats-collector.gs) sees lead: 1, writes the
      whole row to the tab E-post, and moves what the old one filed there once. */
-  /* Napp, Bobber's view of each trial (the Andrum page loads it): a download's address goes there too, with the link.
+  /* Napp, Pilka's view of each trial (the Andrum page loads it): a download's address goes there too, with the link.
      Not a buyer's, and nothing on pages without it. */
   var lastHref = '';
   function napp(email, buyer) {
-    if (buyer || !window.BobberNapp || typeof window.BobberNapp.lead !== 'function') return;
-    try { window.BobberNapp.lead(email, /^https:/.test(lastHref) ? lastHref : ''); } catch (e) {}
+    if (buyer || !window.PilkaNapp || typeof window.PilkaNapp.lead !== 'function') return;
+    try { window.PilkaNapp.lead(email, /^https:/.test(lastHref) ? lastHref : ''); } catch (e) {}
   }
 
   function send(product, file, email, buyer, kind) {

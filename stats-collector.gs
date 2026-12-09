@@ -52,7 +52,7 @@ var SYSTEMS = ['iOS', 'iPadOS', 'Android', 'macOS', 'Windows', 'Linux', 'ChromeO
 var EVENTS = { dl: 'nedladdning', buy: 'köpklick', notify: 'säg till', mail: 'mejl', out: 'utlänk', use: 'användning', exp: 'export' };
 var LEAD_HEADER = ['Tid', 'E-post', 'Produkt', 'Fil', 'Källa', 'Kampanj', 'Sida', 'Typ', 'Namn'];
 var LIST_HEADER = ['E-post', 'Namn', 'Produkter', 'Köpt', 'Först', 'Senast', 'Avregistrerad'];
-var PRODUCTS = ['Andrum', 'Blick', 'Lika', 'Colobri', 'Ordna', 'Sortopus', 'Bobber'];   // Ordna is called Sortopus since 8 Dec 2026; rows written before then say Ordna
+var PRODUCTS = ['Andrum', 'Blick', 'Lika', 'Colobri', 'Ordna', 'Sortopus', 'Pilka'];   // Ordna is called Sortopus since 8 Dec 2026; rows written before then say Ordna
 var ADDRESS = /^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[^\s@<>()",;:\\.]{2,}$/;
 
 function doGet() {

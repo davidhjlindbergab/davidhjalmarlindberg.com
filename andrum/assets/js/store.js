@@ -54,7 +54,7 @@
     try {
       var me = window.DownloadGate && window.DownloadGate.remembered();
       if (me && me.e) url += "&customer_email=" + encodeURIComponent(me.e);
-      var id = window.BobberNapp && window.BobberNapp.id();
+      var id = window.PilkaNapp && window.PilkaNapp.id();
       if (id) url += "&reference_id=" + encodeURIComponent(id);
     } catch (e) { /* the checkout opens anyway */ }
     return url;

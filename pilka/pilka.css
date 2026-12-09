@@ -1,6 +1,6 @@
-/* Bobber's product page.
+/* Pilka's product page.
    The look is a lake at night: a ground of deep water blue, the site's own type (SF Pro on Apple devices, Inter
-   elsewhere, weights 400 and 600, apple.com's scale) and one source of colour, the float. Bobber's own colours
+   elsewhere, weights 400 and 600, apple.com's scale) and one source of colour, the float. Pilka's own colours
    (blue, violet, pink and coral, the app's) meet only in the float and in the light it throws: on the fisherman,
    on the water, on the last knot of a line. Everything else is ink on the dark.
    What moves is light and focus, as on the rest of the site. The float, the rings on the water and the fisherman's
@@ -75,7 +75,7 @@ h3 { font-size: clamp(21px, 1.9vw, 26px); line-height: 1.1667; font-weight: 600;
 .who svg, .who img { width: 100%; height: 100%; overflow: visible; }
 .under { position: relative; padding: clamp(64px, 6.6vw, 104px) 0 clamp(36px, 5vh, 60px); max-width: 720px; }
 .under .ctas { margin: 26px 0 16px; }
-/* the light: large soft fields, as on the rest of the site, in Bobber's own blues */
+/* the light: large soft fields, as on the rest of the site, in Pilka's own blues */
 .sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .sky i { position: absolute; border-radius: 50%; filter: blur(60px); }
 .sky i:nth-child(1) { right: -6%; top: calc(var(--wy, 52%) - 34vw); width: 52vw; height: 52vw; background: radial-gradient(closest-side, rgba(47, 107, 255, .42), rgba(47, 107, 255, .12) 55%, transparent); }
@@ -113,7 +113,7 @@ h3 { font-size: clamp(21px, 1.9vw, 26px); line-height: 1.1667; font-weight: 600;
   -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, .5), transparent 58%); mask-image: linear-gradient(to top, rgba(0, 0, 0, .5), transparent 58%); transition: opacity 1.4s ease .5s; }
 .mirror-who svg { width: 100%; height: 100%; overflow: visible; }
 .hero.arrive .mirror-who { opacity: 1; }
-/* the rig: rods, lines, floats and rings, drawn over the picture in its own pixels (bobber.js measures the words) */
+/* the rig: rods, lines, floats and rings, drawn over the picture in its own pixels (pilka.js measures the words) */
 .rig { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
 .rig .dullman, .rig .dull { transition: opacity .8s ease, filter .9s ease; }
 .hero:not(.cold) .rig .dullman, .hero:not(.cold) .rig .dull { opacity: 0; filter: blur(8px); }
@@ -132,7 +132,7 @@ h3 { font-size: clamp(21px, 1.9vw, 26px); line-height: 1.1667; font-weight: 600;
 .again:hover { color: var(--ink); }
 .hero.live .again { opacity: 1; }
 
-/* the fisherman's face: the lids are moved by --lid, the eyes by the pointer (bobber.js) */
+/* the fisherman's face: the lids are moved by --lid, the eyes by the pointer (pilka.js) */
 .bm-eyes { transition: transform .16s ease-out; }
 .bm-eye { transform: translateY(calc(var(--lid, 0) * 18px)); transition: transform .45s cubic-bezier(.3, .7, .2, 1); }
 .blink .bm-eye { transform: translateY(20px); transition-duration: .08s; }
@@ -209,7 +209,7 @@ section { padding: clamp(84px, 11vw, 170px) 0 0; }
 .waters dd { color: var(--body); max-width: 30em; text-wrap: pretty; }
 @media (max-width: 800px) { .waters { grid-template-columns: 1fr; } }
 
-/* what lives on Bobber's server */
+/* what lives on Pilka's server */
 .server { margin-top: clamp(40px, 5vw, 70px); padding-top: clamp(26px, 3vw, 40px); border-top: 1px solid var(--line); max-width: 900px; display: grid; gap: 22px; }
 
 /* the price: two ways to pay, side by side, divided by a hairline */
@@ -290,7 +290,7 @@ footer .name img { width: 26px; height: 26px; border-radius: 6px; }
 .shore.pic::after { display: none; }
 .aside { margin-top: clamp(30px, 4vw, 48px); }
 
-/* ---------- Bobber beside the ads managers ---------- */
+/* ---------- Pilka beside the ads managers ---------- */
 .versus { display: grid; gap: 0; margin-top: clamp(26px, 3vw, 44px); border-top: 1px solid var(--line, rgba(150, 180, 255, .16)); }
 .versus > div { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(14px, 2.4vw, 36px); padding: 18px 0; border-bottom: 1px solid var(--line, rgba(150, 180, 255, .16)); align-items: baseline; }
 .versus b { color: var(--ink); font-weight: 600; }

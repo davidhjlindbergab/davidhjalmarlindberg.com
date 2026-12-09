@@ -2,101 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Download · Bobber</title>
+<title>Pilka: download</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#050a1c">
-<!--
-  The trial download. The product page's "Try it free for 7 days" comes here, and so does the line in Bobber that
-  says a newer version is out. It reads ../store.js. Mac or Windows: what the visitor's computer says, or ?os=mac /
-  ?os=windows (the links under it set it). The download starts at once; under it, tips by e-mail are offered
-  (/download-gate.js, as on Blick's, Andrum's and Sortopus's pages), unless the visitor gave an address before.
--->
-<link rel="canonical" href="https://davidhjalmarlindberg.com/bobber/">
-<link rel="icon" href="../images/bobber-icon-64.png" sizes="64x64" type="image/png">
-<link rel="apple-touch-icon" href="../images/bobber-touch-180.png">
-<link rel="stylesheet" href="../bobber.css?v=1.1.0">
-<link rel="stylesheet" href="../pages.css?v=1.1.0">
-<script src="../store.js?v=1.5.0"></script>
-<script src="../pixel.js?v=1"></script>
-<script src="/download-gate.js"></script>
-<script src="/stats.js" defer></script>
-<!-- Napp (Bobber): who tries Bobber, from the ad to the purchase, and the trial's e-mails. It asks nothing itself; /download-gate.js hands it the address. -->
-<script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&amp;k=nk_11da85e8d38c7ba359cc21" defer></script>
+<link rel="canonical" href="https://davidhjalmarlindberg.com/pilka/download/">
+<!-- The app is called Pilka now. This address only forwards to the new one, with whatever came after ? or #. -->
+<script>location.replace('/pilka/download/' + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=/pilka/download/">
 </head>
-<body>
-<header class="bar"><div class="wrap"><a class="name" href="../"><img src="../images/bobber-icon-64.png" alt="" width="28" height="28">Bobber</a><a class="back" href="../">Back to Bobber</a></div></header>
-<main class="doc"><div class="wrap">
-<div id="ask" hidden>
-  <div class="top"><div><h1 id="ask-title">Download Bobber</h1><p class="lead">Bobber works in full for 7 days, with no card.</p></div><div class="fisher" id="fisher" aria-hidden="true"><img src="../images/fisher-mark.webp" alt="" width="380" height="400"></div></div>
-  <div id="ask-form"></div>
-  <p class="fine" id="other" hidden><a id="other-link" href="?os=windows"></a></p>
-</div>
-<div id="wait" hidden>
-  <h1>Your download is starting…</h1>
-  <ol class="steps" id="steps-mac">
-    <li><span><b>Open the zip</b> in your Downloads folder, and move <b>Bobber</b> to Applications.</span></li>
-    <li><span><b>Open Bobber.</b> It is signed and notarized by Apple, so it opens like any app.</span></li>
-    <li><span><b>Follow the setup.</b> Make a Bobber account, connect where you advertise, and Bobber reads your account. It changes nothing until you have said yes.</span></li>
-  </ol>
-  <ol class="steps" id="steps-win" hidden>
-    <li><span><b>Open the installer</b> from your downloads. It installs Bobber for you only, asks for no administrator, and opens it when it is done.</span></li>
-    <li><span>Bobber for Windows is new and not yet signed with a Windows certificate, so the first time Windows may say it protected your PC: choose <b>More info</b>, then <b>Run anyway</b>.</span></li>
-    <li><span><b>Follow the setup.</b> Make a Bobber account, connect where you advertise, and Bobber reads your account. It changes nothing until you have said yes.</span></li>
-  </ol>
-  <div id="tips" hidden></div>
-  <div class="ctas"><a class="btn solid" data-lk-buy href="../buy/">See the two ways to pay</a><a class="btn" href="../">Back to Bobber</a></div>
-  <p class="fine"><span id="wait-for">Bobber <span id="ver"></span> for Macs with Apple silicon or Intel, macOS 12 or later.</span> If the download did not start, <a id="again" href="#">start it again</a>.<span id="other-wait" hidden> <a id="other-link-wait" href="?os=windows"></a></span></p>
-</div>
-<div id="soon">
-  <h1>The download is not up yet.</h1>
-  <p class="lead">Bobber is not on sale yet. Leave me a line and I'll write to you the day it is.</p>
-  <div class="ctas"><a class="btn solid" href="mailto:me@davidhjalmarlindberg.com?subject=Bobber%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Bobber%20is%20on%20sale.">Tell me when it's on sale</a><a class="btn" href="../">Back to Bobber</a></div>
-</div>
-</div></main>
-<footer><div class="wrap"><span class="name"><img src="../images/bobber-icon-64.png" alt="" width="26" height="26">Bobber</span><a href="/">Made in Sweden by David Hjalmar Lindberg</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><a href="../terms/">Licence agreement</a><a href="../privacy/">Privacy</a><button type="button" data-bb-cookies hidden>Cookie settings</button><span>© 2026 David HJ Lindberg AB</span></div></footer>
-<script>
-(function () {
-  /* Mac or Windows: what the visitor's computer says, or ?os=mac / ?os=windows. Windows is offered only when the
-     store names a file for it. */
-  var s = window.BOBBER_STORE || {}, q;
-  try { q = new URLSearchParams(location.search).get('os'); } catch (e) { q = null; }
-  var win = !!s.downloadWin && (q ? /^win/i.test(q) : /Windows/i.test(navigator.userAgent || ''));
-  var to = win ? s.downloadWin : s.download;
-  function go() {
-    if (window.bobberPixel) window.bobberPixel('StartTrial', { content_name: 'Bobber', content_category: win ? 'Windows' : 'Mac' });
-    document.getElementById('ask').hidden = true;
-    document.getElementById('wait').hidden = false;
-    location.href = to;
-  }
-  document.getElementById('again').addEventListener('click', function (e) { e.preventDefault(); if (to) location.href = to; });
-  if (!(to && s.live)) return;
-  document.getElementById('soon').hidden = true;
-  document.getElementById('ver').textContent = s.version || '';
-  document.getElementById('ask-title').textContent = win ? 'Download Bobber for Windows' : 'Download Bobber for Mac';
-  if (win) {
-    document.getElementById('steps-mac').hidden = true;
-    document.getElementById('steps-win').hidden = false;
-    document.getElementById('wait-for').textContent = 'Bobber ' + (s.version || '') + ' for Windows 10 and 11, 64-bit.';
-  }
-  if (s.downloadWin && s.download) {
-    /* the other system's file, under the form and beside "start it again" (a visitor who gave the address before
-       never sees the form); the campaign tags in the address go along */
-    var href = '?os=' + (win ? 'mac' : 'windows');
-    try { var u = new URLSearchParams(location.search); u.set('os', win ? 'mac' : 'windows'); href = '?' + u.toString(); } catch (e) { /* the plain link is fine */ }
-    ['other-link', 'other-link-wait'].forEach(function (id) {
-      var a = document.getElementById(id);
-      a.textContent = win ? 'On a Mac? Download for Mac' : 'On Windows? Download for Windows';
-      a.href = href;
-    });
-    document.getElementById('other').hidden = false;
-    document.getElementById('other-wait').hidden = false;
-  }
-  // the download first; then tips by e-mail are offered under it (/download-gate.js), unless they gave an address before
-  var gate = window.DownloadGate, file = decodeURIComponent(to.split('/').pop());
-  if (!gate) go();
-  else gate.run({ product: 'Bobber', file: file, href: to, after: document.getElementById('tips') }, go);
-})();
-</script>
-</body>
+<body><p><a href="/pilka/download/">Pilka: download</a></p></body>
 </html>
