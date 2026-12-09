@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download · Sortopus</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07050e">
+<!--
+  The trial download. The product page's "Try it free for 14 days" comes here. It reads ../store.js and offers the file
+  for the visitor's computer: Windows when the browser says Windows (or ?os=windows), otherwise the Mac. The other
+  one is a link under it. The download starts at once; under it, tips by e-mail are offered (/download-gate.js, as on
+  Blick's, Andrum's and Pilka's pages), unless the visitor gave an address before or bought Sortopus.
+-->
+<link rel="icon" href="../images/sortopus-icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="../images/sortopus-touch-180.png">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+/* Sortopus's store pages: the product page's indigo, one column of text */
+:root {
+  color-scheme: dark;
+  --bg: #07050e; --card: #110d20; --line: #2a2342; --ink: #f8f5ff; --soft: #bbb3da; --faint: #8a83aa;
+  --violet: #a892ff; --violet-ink: #140e2c; --marker: #ffcd2e; --marker-deep: #e9a70e;
+  --f: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --g: max(22px, 4.5vw);
+  --dg-ink: var(--ink); --dg-on-ink: var(--violet-ink); --dg-hover: var(--violet); --dg-mist: var(--soft); --dg-dim: var(--faint); --dg-line: var(--line); --dg-focus: var(--violet);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--f); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+::selection { background: rgba(168, 146, 255, .35); }
+:focus-visible { outline: 2.5px solid var(--violet); outline-offset: 3px; border-radius: 8px; }
+[hidden] { display: none !important; }
+.wrap { width: 100%; max-width: calc(680px + 2 * var(--g)); margin: 0 auto; padding: 0 var(--g); }
+.bar { border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; max-width: calc(1240px + 2 * var(--g)); }
+.bar a { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+.bar a img { width: 28px; height: 28px; }
+.bar a.back { font-size: 14px; font-weight: 400; color: var(--soft); letter-spacing: 0; }
+.bar a.back:hover { color: var(--ink); }
+main { padding: clamp(48px, 8vw, 96px) 0 clamp(64px, 9vw, 120px); }
+h1 { margin: 0 0 16px; font-size: clamp(36px, 6vw, 58px); line-height: 1.02; font-weight: 800; letter-spacing: -0.04em; text-wrap: balance; }
+p { margin: 0 0 14px; color: var(--soft); text-wrap: pretty; }
+.lead { font-size: clamp(19px, 2vw, 22px); line-height: 1.42; }
+ol.steps { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; color: var(--soft); background: var(--card); border-radius: 16px; padding: 14px 16px; }
+ol.steps li::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--marker); box-shadow: inset 0 -3px 0 var(--marker-deep); color: var(--violet-ink); font-weight: 800; font-size: 14px; }
+ol.steps b { color: var(--ink); }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 30px 0 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 999px; font: 700 17px/1 var(--f); text-decoration: none; white-space: nowrap; border: 1.5px solid var(--line); color: var(--ink); background: transparent; cursor: pointer; }
+.btn:hover { border-color: var(--violet); }
+.btn.solid { background: linear-gradient(100deg, #c3b3ff 0%, #ff9ed6 100%) border-box; border-color: transparent; color: var(--violet-ink); }
+.btn.solid:hover { filter: brightness(1.08); }
+.fine { margin-top: 22px; font-size: 14px; color: var(--faint); }
+.fine a { color: var(--ink); }
+footer { padding: 28px 0 calc(28px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 22px; max-width: calc(1240px + 2 * var(--g)); }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+footer a { color: var(--soft); text-decoration: none; }
+footer a:hover { color: var(--ink); }
+</style>
+<script src="../store.js?v=4"></script>
+<script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&k=nk_bfd13a9eb7b3f036e5a5e0" defer></script>
+<script src="/download-gate.js"></script>
+<script src="../pixel.js?v=1.0.1"></script>
+<script src="/stats.js" defer></script>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a href="../"><img src="../images/sortopus-icon-64.png" alt="" width="28" height="28">Sortopus</a><a class="back" href="../">Back to Sortopus</a></div></header>
+<main><div class="wrap">
+<div id="ask" hidden><h1 id="ask-title">Download Sortopus</h1><p class="lead">Sortopus works in full for 14 days; no card, no account.</p><div id="ask-form"></div><p class="fine" id="other" hidden><a id="other-link" href="?os=windows"></a></p></div>
+<div id="wait" hidden><h1>Your download is starting…</h1>
+<ol class="steps" id="steps-mac">
+  <li><span><b>Open the zip</b> in your Downloads folder, and move <b>Sortopus</b> to Applications.</span></li>
+  <li><span><b>Open Sortopus.</b> It is signed and notarized by Apple, so it opens like any app. If you have Ordna, Sortopus is the same app under its new name: it takes Ordna's place, keeps your projects, settings and licence, and offers to move the old app to the Trash.</span></li>
+  <li><span><b>Follow the setup.</b> Sortopus shows what it found and files nothing until you have said yes.</span></li>
+</ol>
+<ol class="steps" id="steps-win" hidden>
+  <li><span><b>Open the installer</b> from your downloads. It installs Sortopus for you only and asks for no administrator. If you have Ordna, the installer takes it away and Sortopus takes its place, with your projects, settings and licence as they were.</span></li>
+  <li><span>Sortopus for Windows is not yet signed with a Windows certificate, so the first time Windows may say it protected your PC: choose <b>More info</b>, then <b>Run anyway</b>.</span></li>
+  <li><span><b>Follow the setup</b> in the window that opens. While it files, the Sortopus sits by the clock in the taskbar.</span></li>
+</ol>
+<div id="tips" hidden></div>
+<div class="ctas"><a class="btn solid" data-lk-buy href="../buy/">See the plans</a><a class="btn" href="../">Back to Sortopus</a></div>
+<p class="fine" id="wait-for">For Macs with Apple silicon or Intel, macOS 12 or later. If the download did not start, <a id="again" href="#">start it again</a>.</p><p class="fine" id="other-wait" hidden><a id="other-link-wait" href="?os=windows"></a></p><p class="fine" id="sum" hidden></p></div>
+<div id="soon"><h1>The download is not up yet.</h1>
+<p class="lead">Sortopus is not on sale yet. Leave me a line and I'll write to you the day it is.</p>
+<div class="ctas"><a class="btn solid" href="mailto:me@davidhjalmarlindberg.com?subject=Sortopus%3A%20tell%20me%20when%20it%27s%20on%20sale&amp;body=Tell%20me%20when%20Sortopus%20is%20on%20sale.">Tell me when it's on sale</a><a class="btn" href="../">Back to Sortopus</a></div>
+</div>
+</div></main>
+<footer><div class="wrap"><span>© 2026 David HJ Lindberg AB</span><nav><a href="../terms/">Licence agreement</a><a href="/privacy/">Privacy</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><button type="button" data-or-cookies hidden>Cookie settings</button></nav></div></footer>
+<script>
+(function () {
+  /* Mac or Windows: what the visitor's computer says, or ?os=mac / ?os=windows (the link under the form sets it).
+     Windows is offered only when the store names a file for it. */
+  var s = window.SORTOPUS_STORE || {}, q;
+  try { q = new URLSearchParams(location.search).get('os'); } catch (e) { q = null; }
+  var win = !!s.downloadWin && (q ? /^win/i.test(q) : /Windows/i.test(navigator.userAgent || ''));
+  var to = win ? s.downloadWin : s.download;
+  function go() {
+    if (window.ordnaPixel) window.ordnaPixel('StartTrial', { content_name: 'Sortopus', content_category: win ? 'Windows' : 'Mac' });
+    document.getElementById('ask').hidden = true;
+    document.getElementById('wait').hidden = false;
+    location.href = to;
+  }
+  document.getElementById('again').addEventListener('click', function (e) { e.preventDefault(); location.href = to; });
+  if (!(to && s.live)) return;
+  document.getElementById('soon').hidden = true;
+  document.getElementById('ask-title').textContent = win ? 'Download Sortopus for Windows' : 'Download Sortopus for Mac';
+  if (win) {
+    document.getElementById('steps-mac').hidden = true;
+    document.getElementById('steps-win').hidden = false;
+    document.getElementById('wait-for').firstChild.textContent = 'For Windows 10 and 11, 64-bit. If the download did not start, ';
+  }
+  var sum = (s.sha256 || {})[win ? 'win' : 'mac'];              // for whoever checks a download before running it (/sortopus/it/)
+  if (sum) { var line = document.getElementById('sum'); line.textContent = 'Version ' + s.version + '. SHA-256 of ' + decodeURIComponent(to.split('/').pop()) + ': ' + sum; line.hidden = false; }
+  if (s.downloadWin && s.download) {
+    ['other-link', 'other-link-wait'].forEach(function (id) {
+      var other = document.getElementById(id);
+      other.textContent = win ? 'On a Mac? Download for Mac' : 'On Windows? Download for Windows';
+      other.href = '?os=' + (win ? 'mac' : 'windows');
+    });
+    document.getElementById('other').hidden = false;
+    document.getElementById('other-wait').hidden = false;
+  }
+  // the download first; then tips by e-mail are offered under it (/download-gate.js), unless they bought Sortopus or gave an address before
+  var gate = window.DownloadGate, file = decodeURIComponent(to.split('/').pop());
+  if (!gate) go();
+  else gate.run({ product: 'Sortopus', file: file, href: to, after: document.getElementById('tips') }, go);
+})();
+</script>
+</body>
+</html>

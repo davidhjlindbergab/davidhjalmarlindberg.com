@@ -20,7 +20,7 @@
    still paused. It is prepared: the two products at Polar carry a 7-day trial with the card asked for, "Try it free
    for 7 days" leads to /blick/buy/ once `live` is true (blick.js), and /blick/buy/ says how the free week works. When
    Blick goes back on sale, three things are left: /blick/download/ and /blick/terms/ still describe the trial the app
-   counts by itself (7 days, no card), /blick/thanks/ should count StartTrial where it counts Purchase (as Ordna's
+   counts by itself (7 days, no card), /blick/thanks/ should count StartTrial where it counts Purchase (as Pilka's
    does), and the app itself must ask for a key instead of starting a trial of its own (in Blick's source). */
 window.BLICK_STORE = {
   live: false,

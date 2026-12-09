@@ -1,4 +1,4 @@
-/* Pilka's store, in one place, after Ordna's. The product page (/pilka/), /pilka/buy/ and /pilka/download/ read
+/* Pilka's store, in one place, after Sortopus's. The product page (/pilka/), /pilka/buy/ and /pilka/download/ read
    it, and so does Pilka itself: once a day the app reads the version here, and when the store is on sale and the
    version is newer than its own it says so and points at /pilka/download/.
    The prices are shown on the page as they stand here: 99 euros a month, or 990 a year, VAT included, after a free

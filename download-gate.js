@@ -32,7 +32,7 @@
        a trial.
 
    Link attributes:
-     data-gate          the product: Andrum, Blick, Ordna or Pilka
+     data-gate          the product: Andrum, Blick, Sortopus (Ordna until 8 Dec 2026) or Pilka
      data-gate-title    the dialog's heading (default "Download <product>")
      data-gate-text     the line under it
      data-gate-file     what is written in the sheet's Fil column (default: the file's name, from href)
@@ -43,6 +43,10 @@
   'use strict';
   var COLLECTOR = 'https://script.google.com/macros/s/AKfycbzAxRBJJ3Ye9d7uVjYTOEIfM--ebkrDToTGJ05YVL8s1462Mr4qS8DPadJ7mMQ_NW7Q/exec';
   var HOST = 'davidhjalmarlindberg.com';
+  /* Ordna became Sortopus on 8 Dec 2026. The collector (stats-collector.gs, as deployed) takes an address only for a product
+     it knows, and it knows this one as Ordna until it is deployed again with Sortopus in its list. So the sheet's Produkt
+     column keeps saying Ordna for now, and no address is turned away. Once the collector knows Sortopus, take this out. */
+  var KNOWN_AS = { Sortopus: 'Ordna' };
   var KEY = 'davidhjalmarlindberg.email';
   var ADDRESS = /^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[^\s@<>()",;:\\.]{2,}$/;
 
@@ -99,7 +103,7 @@
     var q = new URLSearchParams(location.search), test = q.get('stats') === 'test';
     var lead = {
       v: 1, k: 'ev', n: test ? 'out' : 'dl', x: email, test: 1,
-      lead: 1, e: email, pr: product, f: file || '',
+      lead: 1, e: email, pr: KNOWN_AS[product] || product, f: file || '',
       p: location.pathname.replace(/\/index\.html$/, '/'), s: source(q), c: q.get('utm_campaign') || ''
     };
     if (test) lead.lt = 1;

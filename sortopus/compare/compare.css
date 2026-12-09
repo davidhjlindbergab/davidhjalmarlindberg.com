@@ -1,0 +1,77 @@
+/* Sortopus's comparison pages (/sortopus/compare/). Builds on ../sortopus.css: its colours, its type, its parts.
+   A page here is an opening, a table, three differences, two "choose it if" cards, the sources, and a way to try Sortopus. */
+
+.intro { padding: clamp(44px, 7vw, 96px) 0 clamp(48px, 7vw, 92px); }
+.intro .kick { color: var(--soft); font-weight: 700; font-size: 15px; margin-bottom: 20px; }
+.intro .kick a { color: var(--violet); text-decoration: none; }
+.intro .kick a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.intro h1 { font-size: clamp(36px, 4.5vw, 64px); line-height: 1.02; max-width: none; }
+.intro h1 span { display: block; text-wrap: balance; }
+.intro .lead { margin-top: 28px; max-width: 37em; }
+.intro .fine { margin-top: 20px; max-width: 46em; }
+
+.head .note a, .sources a, .cmp a { text-underline-offset: 3px; }
+
+/* The table. On a phone each row is a block: the question, then each tool's answer under its name. */
+.cmp { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border-radius: 24px; overflow: hidden; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 18px 24px; border-top: 1px solid var(--line); }
+.cmp thead th, .cmp thead td { border-top: 0; padding-top: 24px; padding-bottom: 18px; }
+.cmp thead th { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.cmp tbody th { width: 21%; color: var(--ink); font-weight: 700; }
+.cmp td { color: var(--soft); text-wrap: pretty; }
+.cmp thead th:nth-child(2), .cmp td:nth-child(2) { background: rgba(168, 146, 255, .08); color: var(--ink); }
+.cmp thead th:nth-child(2) { color: var(--violet); }
+.cmp.wide th, .cmp.wide td { padding: 16px 18px; font-size: 15.5px; }
+.cmp.wide thead th { font-size: 18px; }
+.cmp.wide tbody th { width: 14%; }
+
+.others { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.others a { height: 100%; background: var(--card); border: 1.5px solid transparent; border-radius: 24px; padding: 26px 26px 24px; display: grid; gap: 10px; align-content: start; grid-template-rows: auto 1fr auto; text-decoration: none; }
+.others a:hover { border-color: var(--violet); }
+.others p { color: var(--soft); }
+.others .more { color: var(--violet); font-weight: 700; margin-top: 8px; }
+.others .more::after { content: " →"; }
+
+.pick { background: var(--card); border-radius: 24px; padding: 30px 30px 32px; display: grid; gap: 20px; align-content: start; }
+.pick.ours { background: linear-gradient(160deg, #2f2563 0%, var(--card) 70%); outline: 1.5px solid #4a3d92; }
+.pair { margin-top: 0; }
+
+.sources { list-style: none; display: grid; gap: 10px; max-width: 50em; color: var(--faint); font-size: 15px; }
+.sources a { color: var(--ink); }
+.three, .points { list-style: none; }
+#try .head { margin-bottom: 30px; }
+
+@media (max-width: 1080px) {
+  .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp.wide, .cmp.wide tbody, .cmp.wide tr, .cmp.wide th, .cmp.wide td { display: block; }
+  .cmp.wide thead { display: none; }
+  .cmp.wide tr { padding: 20px 22px 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+  .cmp.wide tr:first-child { border-top: 0; }
+  .cmp.wide tbody th { grid-column: 1 / -1; width: auto; padding: 0; border: 0; font-size: 17px; }
+  .cmp.wide td { padding: 0; border: 0; background: none; color: var(--soft); }
+  .cmp.wide td:nth-child(2) { background: none; color: var(--ink); }
+  .cmp.wide td::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 700; color: var(--faint); margin-bottom: 2px; }
+  .cmp.wide td:nth-child(2)::before { color: var(--violet); }
+}
+@media (max-width: 760px) {
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; }
+  .cmp thead { display: none; }
+  .cmp tr, .cmp.wide tr { padding: 20px 20px 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .cmp tr:first-child { border-top: 0; }
+  .cmp tbody th, .cmp.wide tbody th { width: auto; padding: 0; border: 0; font-size: 17px; }
+  .cmp td, .cmp.wide td { padding: 0; border: 0; background: none; font-size: 16px; }
+  .cmp td:nth-child(2) { background: none; }
+  .cmp td::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 700; color: var(--faint); margin-bottom: 2px; }
+  .cmp td:not([data-l])::before { content: none; }
+  .cmp td:nth-child(2)::before { color: var(--violet); }
+  .pick { padding: 26px 22px 28px; }
+}
+@media (max-width: 560px) {
+  .others { grid-template-columns: 1fr; }
+}
+
+/* The pages for teams, for IT and for testers (1.5.0) are made of the same parts. */
+.cmp code, .sources code, .note code, .fine code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: rgba(255, 255, 255, .07); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+section > .wrap > .ctas { margin-top: 28px; }
+section > .wrap > .fine { margin-top: 18px; max-width: 62em; }
+.three + .three { margin-top: 18px; }

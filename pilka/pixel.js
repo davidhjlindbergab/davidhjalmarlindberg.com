@@ -1,5 +1,5 @@
 /* Pilka on davidhjalmarlindberg.com: the cookie choice and the Meta pixel, the same pixel and the same question as the
-   Andrum and Ordna pages (andrum/assets/js/pixel.js, ordna/pixel.js). The pixel loads only after a visitor accepts it,
+   Andrum and Sortopus pages (andrum/assets/js/pixel.js, sortopus/pixel.js). The pixel loads only after a visitor accepts it,
    and the answer is shared with those pages: one site, one question.
    Events: PageView on every Pilka page that carries this file; ViewContent on the product page (body[data-bb-product]);
    InitiateCheckout when a visitor opens a plan's checkout at Polar (content_category: monthly or yearly, with the
@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PIXEL_ID = '4475247569405091';   // the dataset named davidhjalmarlindberg.com in the David HJ Lindberg AB business portfolio. Empty: no banner, no pixel.
-  var KEY = 'colobri.cookies';         // 'yes' or 'no', kept in this browser: the key the Andrum and Ordna pages use too
+  var KEY = 'colobri.cookies';         // 'yes' or 'no', kept in this browser: the key the Andrum and Sortopus pages use too
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* (private window: asked again next time) */ } }
