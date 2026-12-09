@@ -1,11 +1,10 @@
 /* Sortopus on davidhjalmarlindberg.com: the cookie choice and the Meta pixel, the same pixel and the same question as the
    Andrum pages (andrum/assets/js/pixel.js). The pixel loads only after a visitor accepts it, and the answer is shared
    with Andrum's pages: one site, one question.
-   Events: PageView on every Sortopus page that carries this file; ViewContent on the product page; StartTrial when the
-   trial download starts on /sortopus/download/ (content_category: Mac or Windows; the page calls window.ordnaPixel);
-   InitiateCheckout when a visitor opens a plan's checkout at Polar (content_category: monthly, yearly or once, with
-   the plan's price); Purchase on /sortopus/thanks/, where Polar's checkout sends a buyer back (the checkout's id as the
-   event id, so an order is counted once). */
+   Events: PageView on every Sortopus page that carries this file; ViewContent on the product page; InitiateCheckout when a visitor opens a
+   plan's checkout at Polar; StartTrial on /sortopus/thanks/, where Polar's checkout sends a visitor back with the 7
+   free days begun and the card given (card first, from 9 Dec 2026; the checkout's id as the event id, the plan's price
+   as its value); Purchase there only for the pay-once plan. A download is no longer a trial. */
 (function () {
   'use strict';
   var PIXEL_ID = '4475247569405091';   // the dataset named davidhjalmarlindberg.com in the David HJ Lindberg AB business portfolio. Empty: no banner, no pixel.
@@ -38,7 +37,7 @@
     if (c === 'yes') { load(); send(name, params, options); }
     else if (c == null) queue.push([name, params || {}, options]);
   }
-  window.ordnaPixel = track;   // (the download page: StartTrial; the thank-you page: Purchase)
+  window.ordnaPixel = track;   // (the thank-you page: StartTrial, or Purchase for the pay-once plan)
 
   // ------------------------------------------------------------------------------------------------ the banner, in Sortopus's look
   var css = '.orc{position:fixed;z-index:2147483000;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:470px;padding:20px 22px;border-radius:16px;background:#110d20;border:1px solid #2a2342;box-shadow:0 24px 60px rgba(0,0,0,.6);color:#bbb3da;font:400 14px/1.5 "Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}'

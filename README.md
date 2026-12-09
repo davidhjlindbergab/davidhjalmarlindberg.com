@@ -69,10 +69,12 @@ Plain HTML, CSS and JavaScript with no build step. Served by GitHub Pages from t
   card asked for (Polar e-mails a reminder three days before the first payment); the thank-you page says the 7 days
   have begun, shows the key and the downloads, and counts `StartTrial` for the pixel with the plan's price as its
   value; a download is no longer counted as a trial. Pilka 1.6.0 asks for the key itself. Blick stays paused;
-  `blick/store.js` lists what is left for the day it is put back on sale. Sortopus (Ordna until 8 Dec 2026) was
-  left as it is: its pages, written on 8 and 9 Dec, sell 14 days with no card and no account (the comparison with
-  Sparkle rests on it), the app counts that trial itself, and there is a pay-once plan. Whether it goes card first
-  is David's to say.
+  `blick/store.js` lists what is left for the day it is put back on sale. Sortopus (Ordna until 8 Dec 2026) went card first on 9 Dec 2026, at
+  David's word: "Try it free for 7 days" goes to `sortopus/buy/`, the monthly, yearly and team subscriptions at
+  Polar carry a 7-day trial with the card asked for, the thank-you page counts `StartTrial` (and `Purchase` only for
+  the pay-once plan), the comparison pages say 7 days with a card first, and the licence agreement has the free week.
+  The app itself still counts a trial of its own for anyone who opens it without a key: that is changed in
+  Sortopus's own source.
 
 ## Pilka: the page (1 Dec 2026)
 

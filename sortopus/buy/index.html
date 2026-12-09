@@ -31,11 +31,11 @@
 </head>
 <body>
 <main>
-  <h1>Buy Sortopus</h1>
+  <h1>Start 7 days free</h1>
   <p id="say">Opening…</p>
   <div class="plans" id="plans" hidden>
-    <a class="plan" id="monthly" data-lk-buy href="../"><b></b><span>a month. Cancel whenever you like.</span></a>
-    <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year. Five months free, next to paying by the month.</span></a>
+    <a class="plan" id="monthly" data-lk-buy href="../"><b></b><span>a month, after 7 free days. Cancel whenever you like.</span></a>
+    <a class="plan" id="yearly" data-lk-buy href="../"><b></b><span>a year, after 7 free days. Five months free, next to paying by the month.</span></a>
     <a class="plan" id="team" href="../teams/" hidden><b></b><span>a seat a month, for a team (or US$39): seats on one invoice, from three. See what a team gets.</span></a>
   </div>
   <p><a class="back" href="../">Back to Sortopus</a></p>
@@ -62,7 +62,7 @@
       a.querySelector('b').textContent = s[k].price;
     });
     if (s.team && s.team.price) { var t = document.getElementById('team'); t.querySelector('b').textContent = s.team.price; t.hidden = false; }   // the team plan has a page of its own
-    say.textContent = 'Free for 14 days, then choose how to pay. Prices in euros include VAT.';
+    say.textContent = 'You add a card at the checkout and nothing is charged for 7 days. Cancel before then and it costs nothing. Polar e-mails a reminder three days before the first payment. Prices in euros include VAT.';
     document.getElementById('plans').hidden = false;
   })();
 </script>
