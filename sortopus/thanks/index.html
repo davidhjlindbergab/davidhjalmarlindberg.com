@@ -77,8 +77,8 @@ footer a:hover { color: var(--ink); }
 <body>
 <header class="bar"><div class="wrap"><a href="../"><img src="../images/sortopus-icon-64.png" alt="" width="28" height="28">Sortopus</a><a class="back" href="../">Back to Sortopus</a></div></header>
 <main><div class="wrap">
-<p class="eyebrow">Your free week</p>
-<h1 id="thanks">Your 7 free days have begun.</h1>
+<p class="eyebrow">Your 14 free days</p>
+<h1 id="thanks">Your 14 free days have begun.</h1>
 <p class="lead" id="lead">Nothing is charged until they are over. One key opens Sortopus on up to two computers of your own, Mac or Windows.</p>
 <div class="key" id="key" hidden><p class="label">Your licence key</p><div class="row"><code id="keyText"></code><button class="btn small" type="button" id="keyCopy">Copy</button></div></div>
 <p class="fine" id="keyWait">Your licence key is on its way. It is also in the e-mail from Polar: click <b>Access purchase</b> there.</p>
@@ -93,7 +93,7 @@ footer a:hover { color: var(--ink); }
   <li><span><b>No Sortopus on this computer yet?</b> <a id="dl-mac" href="../download/?os=mac">Download for Mac</a> or <a id="dl-win" href="../download/?os=windows">download for Windows</a>.</span></li>
 </ol>
 <div class="ctas"><a class="btn" href="../">Back to Sortopus</a></div>
-<p class="fine">Polar sells Sortopus for us, and e-mails you a reminder three days before the first payment of a subscription; cancel within the 7 days and nothing is ever charged. Its receipt links to your customer portal, where the key is kept and where a subscription is cancelled. No e-mail after a few minutes? Look in your spam folder, or write to <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>.</p>
+<p class="fine">Polar sells Sortopus for us, and e-mails you a reminder three days before the first payment of a subscription; cancel within the 14 days and nothing is ever charged. Its receipt links to your customer portal, where the key is kept and where a subscription is cancelled. No e-mail after a few minutes? Look in your spam folder, or write to <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>.</p>
 </div></main>
 <footer><div class="wrap"><span>© 2026 David HJ Lindberg AB</span><nav><a href="../terms/">Licence agreement</a><a href="/privacy/">Privacy</a><a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a><button type="button" data-or-cookies hidden>Cookie settings</button></nav></div></footer>
 <script>
@@ -106,7 +106,7 @@ footer a:hover { color: var(--ink); }
   if (s.download) document.getElementById('dl-mac').href = s.download;
   if (s.downloadWin) document.getElementById('dl-win').href = s.downloadWin;
   if (plan === 'team' || plan === 'teamYearly') {       // seats for a team: the keys go to the people the seats are handed to
-    document.getElementById('thanks').textContent = 'Your team\u2019s 7 free days have begun.';
+    document.getElementById('thanks').textContent = 'Your team\u2019s 14 free days have begun.';
     document.getElementById('lead').textContent = 'Each seat is Sortopus for one person, on two computers of theirs, Mac or Windows, with every update and Sortopus online, for as long as you subscribe.';
     document.getElementById('keyWait').hidden = true;
     document.getElementById('steps-one').hidden = true;
