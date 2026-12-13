@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Andrum: make room for the voice</title>
+<title>Andrum — Spectral Ducking for Music and Dialogue</title>
 <meta name="description" content="Andrum turns the music down only where it covers the voice, and only as much as it takes. The words come through and the music keeps its energy. For Mac and Windows, free for 7 days.">
 <link rel="canonical" href="https://davidhjalmarlindberg.com/andrum/">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Andrum">
-<meta property="og:title" content="Andrum: make room for the voice">
+<meta property="og:title" content="Andrum — Spectral Ducking for Music and Dialogue">
 <meta property="og:description" content="Turns the music down only where it covers the voice, and only as much as it takes. For Mac and Windows.">
 <meta property="og:url" content="https://davidhjalmarlindberg.com/andrum/">
 <meta property="og:image" content="https://davidhjalmarlindberg.com/andrum/assets/img/andrum-og.jpg">
@@ -21,9 +21,8 @@
 <link rel="icon" href="assets/img/andrum-icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/img/andrum-icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/andrum-icon-180.png">
-<link rel="preload" href="assets/fonts/InterDisplay-Light.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/product.css">
+<link rel="preload" href="assets/inter-var-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/css/listen.css">
 <script>document.documentElement.className = "js";</script>
 <script type="application/ld+json">
 {
@@ -49,236 +48,165 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the page</a>
-
-<header class="top">
-  <div class="top__in">
-    <div class="top__brand">
-      <a class="top__logo" href="#top" aria-label="Andrum, to the top of the page"><img src="assets/img/andrum-logo@2x.png" srcset="assets/img/andrum-logo@2x.png 2x, assets/img/andrum-logo@3x.png 3x" width="146" height="40" alt=""></a>
-      <a class="top__by" href="../">by David Hjalmar Lindberg</a>
-    </div>
-    <nav class="top__nav" aria-label="On this page">
-      <a class="top__link" href="#video">For picture</a>
-      <a class="top__link" href="#mix">For music</a>
-      <a class="top__link" href="#measured">Measured</a>
-      <a class="top__link" href="#buy">€59</a>
-      <a class="btn btn--small" href="#download">Try it free</a>
-    </nav>
-  </div>
-</header>
-
+<a href="#main" class="skip">Skip to content</a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.7Q6 2 8.5 3.4l12 7.3q2 1.3 0 2.6l-12 7.3Q6 22 6 19.3Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 15q0-2 2-2h1q2 0 2 2v4q0 2-2 2H5q-2 0-2-2zm18 0q0-2-2-2h-1q-2 0-2 2v4q0 2 2 2h1q2 0 2-2z"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-9v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M3 13l6 6L21 5"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#top" aria-label="Andrum home"><img src="assets/img/andrum-logo@3x.png" width="146" height="40" alt="Andrum"></a>
+<nav aria-label="Product" id="nav"><a href="#listen">Listen</a><a href="#inside">How it works</a><a href="#compare">Compare</a><a href="#faq">FAQ</a></nav>
+<div class="bar-cta"><a class="top__link" href="#buy">Buy €59</a><a class="btn mini" href="#download">Try free <svg><use href="#i-up"/></svg></a>
+<button id="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
 <main id="main">
+<div class="intro" id="top">
 
-  <!-- ─────────────────────────────────────────── the stage -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <h1 class="hero__title" id="hero-title">Make room<br>for the voice.</h1>
-    <div class="hero__side">
-      <p class="hero__lede">Andrum turns the music down only where it covers the voice, and only as much as it takes. The words come through. The music keeps its energy.</p>
-      <div class="hero__go">
-        <div class="actions">
-          <a class="btn btn--solid" href="#download">Download the free trial</a>
-          <a class="btn btn--line" href="buy/" data-an-buy>Buy for €59</a>
-        </div>
-        <p class="fine">Every feature free for 7 days. Mac and Windows.</p>
-      </div>
-    </div>
+<section class="hero wrap" aria-labelledby="headline">
+<div class="lead">
+<p class="eyebrow"><svg><use href="#i-wave"/></svg> Spectral ducking plug-in</p>
+<h1 id="headline">Clear vocals.<br><em>Full mix.</em></h1>
+<p class="sub">Andrum turns down only the parts of the music that mask the voice. The words come through and the track keeps its energy.</p>
+<div class="actions"><a class="btn primary" href="#download">Try free for 7 days <svg><use href="#i-dl"/></svg></a><a class="btn outline" href="buy/" data-an-buy>Buy for €59</a></div>
+<p class="formats">Mac &amp; Windows <span></span> AU &amp; VST3 <span></span> Standalone</p>
+</div>
+<div class="showcase">
+<img class="stage-art" src="assets/img/andrum-studio.webp" width="3600" height="2400" alt="Andrum 1.12.1 with the Vocal over pad preset, in violet studio light." fetchpriority="high">
+<button class="face" data-zoom="vocal" aria-label="See the Andrum 1.12.1 interface in motion">
+<span class="expand"><svg><use href="#i-expand"/></svg></span>
+<span class="listen-view" aria-hidden="true">
+<span class="live-head"><span class="live-mark"><svg><use href="#i-wave"/></svg> <span id="spectrum-title">Paper Crown</span></span><span class="mode">Original</span></span>
+<canvas id="bands"></canvas>
+<span class="axis"><span style="--pct:0.000%">20 Hz</span><span style="--pct:23.613%">100</span><span style="--pct:47.226%">500</span><span style="--pct:67.565%">2k</span><span style="--pct:87.904%">8k</span><span style="--pct:98.073%">16k</span></span>
+<span class="graph-top"><span class="key"><span id="backing">Music</span><span id="key">Voice</span><span>Reduction</span></span><span class="live-return">Show plug-in</span></span>
+</span>
+</button>
+</div>
+</section>
+<section class="wrap audition" id="listen" aria-label="Compare the original, fader down and Andrum mixes">
+<div class="desk">
+<div class="desk-top"><h2><svg aria-hidden="true"><use href="#i-headphones"/></svg> Listening tests</h2><div class="examples" role="group" aria-label="Play a recording"><button type="button" data-demo="rock" aria-pressed="true" aria-label="Play Paper Crown"><span>01</span>Indie rock</button>
+<button type="button" data-demo="pop" aria-pressed="false" aria-label="Play Half a Stop"><span>02</span>Synth pop</button>
+<button type="button" data-demo="soul" aria-pressed="false" aria-label="Play Kitchen Light"><span>03</span>Soul</button>
+<button type="button" data-demo="studio" aria-pressed="false" aria-label="Play Vocal over music"><span>04</span>Studio vocal</button>
+</div></div>
+<div class="transport">
+<button class="play" data-play aria-label="Play demo"><svg><use href="#i-play"/></svg></button>
+<div class="track"><h3 id="now">Paper Crown</h3><p id="status" role="status">Crowded starting mix</p></div>
+<div class="rail"><div class="wave"><canvas id="waveform" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="21.565" value="0" step="0.01" aria-label="Position in song"></div><div class="time"><span id="elapsed">0:00</span><span id="length">0:21</span></div></div>
+<div class="switches" role="group" aria-label="Choose a mix"><button type="button" data-way="untouched" aria-pressed="true">Original</button><button type="button" data-way="ducked" aria-pressed="false">Fader down</button><button type="button" data-way="andrum" aria-pressed="false">Andrum</button></div></div>
+</div>
+<div class="caption"><div class="cue"><button id="jump" aria-label="Jump to the suggested moment"><svg><use href="#i-play"/></svg> <span>0:02</span></button><span id="tip">Listen to the guitars behind “standing on a chair.”</span></div><button class="guided" id="tour" aria-pressed="false"><svg class="repeat-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M3 11V9a2 2 0 0 1 2-2h16M7 21l-4-4 4-4M21 13v2a2 2 0 0 1-2 2H3"/></svg><span class="led"></span> Compare the same phrase</button></div>
+<p class="error" role="alert" hidden></p>
+</section>
+</div>
+<section class="section wrap evidence" id="measured">
+<div class="split">
+<div><p class="eyebrow"><span class="dash"></span> <span id="source-name">Paper Crown</span></p><h2>Matched clarity.<br><em>More music.</em></h2></div>
+<div class="copy"><p>Pulling the fader down brings out the words. It also pulls down the kick, the bass and everything else in the backing track.</p><p>We raised the backing and boosted its low mids before making all three versions. The vocal level stays fixed.</p></div>
+</div>
+<div class="measure">
+<div class="map">
+<div class="map-head"><h3 id="map-title">Where Andrum cuts</h3><span>Less <i></i> More</span></div>
+<div class="map-body">
+<div class="freq"><span style="--pct:98.073%">16k</span><span style="--pct:77.734%">4k</span><span style="--pct:57.395%">1k</span><span style="--pct:37.056%">250</span><span style="--pct:16.118%">60</span><span style="--pct:0.000%">20 Hz</span></div>
+<div class="field"><canvas id="cuts" width="1122" height="60" aria-label="Reduction by frequency for the whole song"></canvas><div class="grid"></div><i class="needle"></i>
+<input type="range" min="0" max="21.565" step="0.05" value="0" aria-label="Seek by time on the reduction map" id="scrub"><div id="probe" hidden></div></div>
+</div>
+<div class="axis" id="time-axis"></div>
+<p class="hint">Brighter areas show deeper cuts before Output gain. Tap anywhere to listen from there.</p>
+</div>
+<div class="readings"><div class="read-head"><span>Play mix</span><span>Clarity</span><span id="stem-level">Music level</span></div>
+<button data-hear="untouched"><span><svg><use href="#i-play"/></svg>Original</span><b>—</b><b>—</b></button>
+<button data-hear="ducked"><span><svg><use href="#i-play"/></svg>Fader down</span><b>—</b><b>—</b></button>
+<button data-hear="andrum"><span><svg><use href="#i-play"/></svg>Andrum</span><b>—</b><b>—</b></button>
+<p id="explain" aria-live="polite">Listen to the words where the guitar chords ring out.</p>
+</div></div>
+<details class="notes"><summary>How we measured the mixes</summary><p>All three versions start with the same deliberately crowded mix. The vocal level stays fixed.</p></details>
+</section>
+<section class="inside section" id="inside">
+<div class="wrap">
+<p class="eyebrow"><span class="dash"></span> Inside Andrum 1.12.1</p>
+<h2>Start with one dial.</h2>
+<p class="sub">Choose how clearly the voice should come through. Andrum listens across 61 frequency bands and adjusts the music as the performance changes.</p>
+<div class="walk">
+<div class="steps" role="group" aria-label="Explore the plug-in">
+<button data-step="vocal" data-title="Vocal over pad" aria-pressed="true"><span>01</span><b>Set the clarity</b><small>Put Andrum on the track that should make room. Turn Clarity until the voice sits where you want it. Max cut sets the most Andrum can take away.</small></button>
+<button data-step="focus" data-title="Frequency limits and fades" aria-pressed="false"><span>02</span><b>Protect the low end</b><small>Drag the two limits to narrow the area Andrum can touch. Soften the edges with the fades and listen to the groove underneath.</small></button>
+<button data-step="freeze" data-title="Frozen spectrum" aria-pressed="false"><span>03</span><b>Freeze a moment</b><small>Right-click the spectrum and hover over a frequency. Read the key level and the cut while the song keeps playing. Click Resume to follow it again.</small></button>
+<button data-step="stereo" data-title="Wide pocket · Mid / Side" aria-pressed="false"><span>04</span><b>Keep the sides wide</b><small>For a vocal in the middle of a wide synth pad, choose Mid / Side. Lower Side so the centre makes room while the stereo edges stay full.</small></button>
+<button data-step="kick" data-title="Kick through bass" aria-pressed="false"><span>05</span><b>Make room for a kick</b><small>Let the bass dip around each hit. Andrum follows the key’s timing, so the gap can close quickly for a kick and hold through a vocal phrase.</small></button>
+<button data-step="dialogue" data-title="Dialogue over music · Link" aria-pressed="false"><span>06</span><b>Connect dialogue</b><small>Link sends the dialogue to the music instance inside a compatible host. If the receiver shows a timing warning, check the export and try a smaller buffer.</small></button>
 
-    <div class="stage" data-stage data-way="andrum">
-      <div class="stage__view" data-view>
-        <canvas class="stage__picture" data-picture aria-hidden="true"></canvas>
-        <ul class="stage__key" aria-hidden="true">
-          <li class="k-music">The music</li>
-          <li class="k-voice">The voice</li>
-          <li class="k-room" data-key-room>The room Andrum makes</li>
-        </ul>
-      </div>
-      <div class="stage__controls">
-        <div class="deck">
-          <button type="button" class="play" data-play>
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M7.5 5.2v13.6L18.5 12z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
-            <span data-play-label>Listen</span>
-          </button>
-          <div class="ways" role="group" aria-label="What is done to the music">
-            <button type="button" data-way="untouched" aria-pressed="false">Untouched</button>
-            <button type="button" data-way="ducked" aria-pressed="false">Turned down</button>
-            <button type="button" data-way="andrum" aria-pressed="true">Andrum</button>
-          </div>
-          <dl class="read">
-            <div><dt>Voice</dt><dd><span data-clarity>87</span>&nbsp;% clear</dd></div>
-            <div><dt>Music</dt><dd data-music>4.6&nbsp;dB quieter</dd></div>
-          </dl>
-        </div>
-        <p class="stage__note" data-note role="status">A voice over a full track, three ways. Press Listen.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────────────────── the argument -->
-  <section class="band argue" aria-labelledby="argue-title">
-    <div class="wrap">
-      <h2 id="argue-title">The same clarity, for 4.6&nbsp;dB instead of 12.4.</h2>
-      <div class="cols">
-        <div class="prose">
-          <p class="lede">You know the two options. Leave the music where it is and lose the words. Or pull the whole track down until the voice comes through, and lose the song.</p>
-          <p>In the song above, Andrum’s own meter reads the voice as 25&nbsp;% clear while it sings over the music. To get it to 87&nbsp;% with the fader, the whole track has to come down 12.4&nbsp;dB.</p>
-          <p>Andrum gets to the same 87&nbsp;% by turning down only the parts of the music that cover the voice, and only while it sings. The music ends up 4.6&nbsp;dB quieter.</p>
-        </div>
-        <div>
-          <table class="ways-table">
-            <thead><tr><th scope="col"><span class="vh">What is done to the music</span></th><th scope="col">The voice</th><th scope="col">The music</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Untouched</th><td>25&nbsp;% clear</td><td>as it was</td></tr>
-              <tr><th scope="row">Turned down</th><td>87&nbsp;% clear</td><td>12.4&nbsp;dB quieter</td></tr>
-              <tr class="is-andrum"><th scope="row">Andrum</th><td>87&nbsp;% clear</td><td>4.6&nbsp;dB quieter</td></tr>
-            </tbody>
-          </table>
-          <p class="fine">The song at the top of the page, run through Andrum 1.9 with Clarity at 100&nbsp;% and Max cut at 21.8&nbsp;dB. Clarity is Andrum’s own meter, averaged while the voice sings over the music. The music’s level is its loudness (LUFS).</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────────────────── the dial -->
-  <section class="band dial" aria-labelledby="dial-title">
-    <div class="wrap">
-      <h2 id="dial-title">Ask for clarity, not decibels.</h2>
-      <div class="prose prose--two">
-        <p class="lede">There is one dial. Turn it to how clear the voice should be, and Andrum makes the smallest cut that gets it there.</p>
-        <p>Two bars show how clear the voice is with Andrum and without it, so you see what you get for what you give up. There are no thresholds, ratios or bands to set. And when the voice already comes through, the music is left alone.</p>
-      </div>
-      <figure class="shot shot--low">
-        <img src="assets/img/p-dial-1120.webp" srcset="assets/img/p-dial-1120.webp 1120w, assets/img/p-dial-2240.webp 2240w" sizes="(min-width: 1240px) 1160px, 100vw" width="2240" height="510" loading="lazy" alt="The lower half of Andrum's window: Key Clarity reads 76 % with Andrum and 65 % without, beside the Clarity dial at 80 % and the Max cut, Mix and Output knobs.">
-      </figure>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────────────────── picture -->
-  <section class="band video" id="video" aria-labelledby="video-title">
-    <div class="wrap">
-      <h2 id="video-title">Your editor can’t send a sidechain. Andrum doesn’t need one.</h2>
-      <div class="cols">
-        <div class="prose">
-          <p>Premiere Pro, DaVinci Resolve and Final Cut Pro can’t send a sidechain to a plug-in, so the tools that need one have nothing to listen to. Two Andrums link up instead, with no routing:</p>
-          <ol class="steps">
-            <li>Put Andrum on the dialogue and click <span class="ui">This is the dialogue</span>.</li>
-            <li>Put Andrum on the music and click <span class="ui">This is the music</span>.</li>
-          </ol>
-          <p>The music now makes room wherever someone speaks, without a single volume curve. Its Andrum starts out set for speech, and the dialogue’s Andrum shows how many Andrums are making room for it, so you can see the link is complete.</p>
-          <p>The export starts the way playback sounded.</p>
-        </div>
-        <figure class="shot">
-          <img src="assets/img/p-which-track-600.webp" srcset="assets/img/p-which-track-600.webp 600w, assets/img/p-which-track-1200.webp 1200w" sizes="(min-width: 860px) 540px, 100vw" width="1200" height="450" loading="lazy" alt="In Premiere Pro, Andrum asks Which track is this, with two buttons: This is the dialogue, and This is the music.">
-          <figcaption>What a new Andrum asks in a video editor.</figcaption>
-        </figure>
-      </div>
-      <div class="pair">
-        <figure class="shot">
-          <img src="assets/img/p-window-dialogue-1120.webp" srcset="assets/img/p-window-dialogue-1120.webp 1120w, assets/img/p-window-dialogue-2240.webp 2240w" sizes="(min-width: 1240px) 566px, (min-width: 860px) 46vw, 100vw" width="2240" height="1440" loading="lazy" alt="Andrum on the dialogue track: Link A, sending to 1, and a note that says Sending to Link A, not changing this track, 1 Andrum makes room.">
-          <figcaption>On the dialogue: it sends, changes nothing on its own track, and says that one Andrum is making room.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/img/p-window-music-1120.webp" srcset="assets/img/p-window-music-1120.webp 1120w, assets/img/p-window-music-2240.webp 2240w" sizes="(min-width: 1240px) 566px, (min-width: 860px) 46vw, 100vw" width="2240" height="1440" loading="lazy" alt="Andrum on the music track, linked: the preset Dialogue over music, Link A with one source, and the dialogue 75 % clear with Andrum against 37 % without.">
-          <figcaption>On the music: the dialogue is 75&nbsp;% clear with Andrum, 38&nbsp;% without.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────────────────── music -->
-  <section class="band mix" id="mix" aria-labelledby="mix-title">
-    <div class="wrap">
-      <h2 id="mix-title">In a mix, it stays out of the way.</h2>
-      <p class="lede">A vocal over pads and a wall of guitars. Rap over a dense beat. A kick through the bass. Reverb that steps back under the words and blooms in the gaps.</p>
-      <dl class="facts">
-        <div><dt>Only what it takes</dt><dd>A spectral ducker cuts deepest where the voice is loudest. Andrum cuts where the music hides the voice, and stops when the voice is clear.</dd></div>
-        <div><dt>No latency</dt><dd>Zero samples, so your app has nothing to make up for. Up to 30&nbsp;ms of lookahead when you want it.</dd></div>
-        <div><dt>No threshold</dt><dd>Andrum follows the level of the voice by itself. A voice at −12&nbsp;dBFS and one at −42 get the same room.</dd></div>
-        <div><dt>Breaths don’t count</dt><dd>Esses, breaths and reverb tails can be left out of what Andrum listens to, so the music doesn’t flutter around them.</dd></div>
-        <div><dt>Soft edges</dt><dd>Two limits keep Andrum to the part of the spectrum you pick. Past each one it fades out over as much as three octaves.</dd></div>
-        <div><dt>The width stays</dt><dd>Linked, Left and Right, or Mid and Side: let the centre make room while the sides stay wide.</dd></div>
-      </dl>
-      <figure class="shot shot--window">
-        <img src="assets/img/p-window-vocal-1120.webp" srcset="assets/img/p-window-vocal-1120.webp 1120w, assets/img/p-window-vocal-2240.webp 2240w" sizes="(min-width: 1240px) 1160px, 100vw" width="2240" height="1440" loading="lazy" alt="Andrum's window with the preset Vocal over pad: the music lit from blue to pink, stepping down where Andrum makes room, the voice as a bright line above it, and the Clarity dial at 80 %.">
-        <figcaption>Andrum’s window. Hover over anything in it and it tells you what it does, and switch Listen to Change to hear only what Andrum takes away.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────────────────── measured -->
-  <section class="band measured" id="measured" aria-labelledby="measured-title">
-    <div class="wrap">
-      <h2 id="measured-title">Measured, not claimed.</h2>
-      <p class="lede">Every number here is printed by Andrum’s own test suite, run on version 1.11.1.</p>
-      <ul class="sheet">
-        <li><h3>Only what it takes</h3><p class="n">2.7&nbsp;dB</p><p>With the voice 6&nbsp;dB over the music and the dial at 80&nbsp;%, Andrum cuts 2.7&nbsp;dB on average and the voice is 88&nbsp;% clear. Its engine run as a plain spectral ducker cuts 11.7&nbsp;dB.</p></li>
-        <li><h3>Left alone</h3><p class="n">0.0&nbsp;dB</p><p>With the voice 12&nbsp;dB over the music it is already 91&nbsp;% clear, and Andrum cuts 0.01&nbsp;dB on average. Where the music is 30&nbsp;dB over the voice, out of reach, it cuts nothing.</p></li>
-        <li><h3>Esses</h3><p class="n">2.4&nbsp;dB</p><p>What is left of a 12&nbsp;dB cut at 6.4&nbsp;kHz while the singer says “s”. The vowels keep all 12, and a reverb tail keeps 0.8.</p></li>
-        <li><h3>Any level</h3><p class="n">12.0 / 12.0&nbsp;dB</p><p>The same room for a voice at −12 and at −42&nbsp;dBFS. A fixed threshold gives 12.0 and 2.8.</p></li>
-        <li><h3>Latency</h3><p class="n">0 samples</p><p>Nothing for your DAW or editor to make up for. Up to 30&nbsp;ms of lookahead when you want it, for a kick through a bass.</p></li>
-        <li><h3>Resolution</h3><p class="n">61 bands</p><p>A sixth of an octave apart, from 20&nbsp;Hz to 20.5&nbsp;kHz, worked out again every 5&nbsp;ms.</p></li>
-        <li><h3>Precision</h3><p class="n">0.64&nbsp;dB</p><p>The most a cut strays from the one Andrum means to make, anywhere in the spectrum, from 44.1 to 192&nbsp;kHz.</p></li>
-        <li><h3>Transparency</h3><p class="n">Bit-exact</p><p>With no voice to make room for, the music comes out exactly as it went in, with lookahead or without.</p></li>
-        <li><h3>Load</h3><p class="n">5.5&nbsp;%</p><p>Of one core on our test machine, at 48&nbsp;kHz in stereo with everything on. When its inputs fall silent, Andrum rests.</p></li>
-      </ul>
-      <p class="fine">In the tests the voice is a sung voice and the music is pink noise, with Max cut at 12&nbsp;dB. The song at the top of the page is measured separately, on that song.</p>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────────────────── where it runs -->
-  <section class="band runs" aria-labelledby="runs-title">
-    <div class="wrap">
-      <h2 id="runs-title">Where it runs.</h2>
-      <dl class="rows">
-        <div><dt>For music</dt><dd>Logic Pro, Ableton Live, FL Studio, Cubase, Studio One, Bitwig Studio, Reaper and GarageBand.</dd></div>
-        <div><dt>For picture</dt><dd>Premiere Pro, DaVinci Resolve and Final Cut Pro.</dd></div>
-        <div><dt>It comes as</dt><dd>An Audio Unit and a VST3 on a Mac, a VST3 on Windows, and a standalone app on both.</dd></div>
-        <div><dt>Coming soon</dt><dd>AAX for Pro Tools. It runs in testing and is waiting for its signature.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────────────────── get it -->
-  <section class="band get" aria-labelledby="get-title">
-    <div class="wrap">
-      <h2 id="get-title">Try it free. Buy it once.</h2>
-      <div class="cols cols--even">
-
-        <div class="get__try" id="download">
-          <h3>The free trial</h3>
-          <p>Every feature for 7 days. After that Andrum lets the sound through untouched and keeps every setting, so your sessions still open.</p>
-          <div class="send" data-an-send hidden>
+</div>
+<div class="window"><button data-zoom="vocal" class="machine" aria-label="Enlarge the selected view"><img loading="lazy" src="assets/img/vocal.webp" alt="Clarity controls and vocal over pad preset" width="2240" height="1440" id="view"><span class="expand"><svg><use href="#i-expand"/></svg></span></button>
+<div class="view-label"><span id="viewTitle">Vocal over pad</span><button id="watch"><svg><use href="#i-play"/></svg> See it in motion</button></div>
+</div></div>
+<div class="spec"><div><strong>0 <small>samples</small></strong><p>Added latency by default. Switch on up to 30 ms of lookahead if a transient needs it.</p></div>
+<div><strong>61 <small>bands</small></strong><p>Spaced a sixth of an octave apart, so a vocal can move without taking the entire track with it.</p></div>
+<div><strong>A/B <small>listening</small></strong><p>Switch between two settings. Select Change to hear exactly what Andrum takes away.</p></div></div>
+</div></section>
+<section class="section wrap compare" id="compare">
+<div class="split"><div><p class="eyebrow"><span class="dash"></span> Compare the tools</p><h2>Which part needs<br>to get quieter?</h2></div>
+<p class="copy">When a singer disappears into a chorus, you can turn down the band, cut a hole in the guitars or let the music move around the vocal. Each approach has its place.</p></div>
+<div class="matrix" role="table" aria-label="Mixing tools compared">
+<div class="labels" role="row"><span role="columnheader">Approach</span><span role="columnheader">What changes</span><span role="columnheader">When to reach for it</span></div>
+<div role="row"><div class="method" role="rowheader"><svg aria-hidden="true" viewBox="0 0 64 34"><path d="M1 4h62" class="ref"/><path d="M1 24h62"/></svg>Fader</div><p role="cell">The entire backing moves by the amount you set.</p><p role="cell">The whole backing is too loud throughout the mix.</p></div>
+<div role="row"><div class="method" role="rowheader"><svg aria-hidden="true" viewBox="0 0 64 34"><path d="M1 4h62" class="ref"/><path d="M1 4h11c13 0 10 24 20 24S39 4 52 4h11"/></svg>Static EQ</div><p role="cell">A fixed frequency range stays quieter, even in the gaps.</p><p role="cell">A guitar sounds boxy throughout the song.</p></div>
+<div role="row"><div class="method" role="rowheader"><svg aria-hidden="true" viewBox="0 0 64 34"><path d="M1 4h62" class="ref"/><path d="M1 4h11c13 0 10 13 20 13S39 4 52 4h11"/><path d="M1 4h11c13 0 10 24 20 24S39 4 52 4h11" class="ref"/></svg>Dynamic EQ</div><p role="cell">A detector triggers cuts in one or more bands you choose.</p><p role="cell">You know which frequencies clash and want precise control of each band.</p></div>
+<div role="row"><div class="method" role="rowheader"><svg aria-hidden="true" viewBox="0 0 64 34"><path d="M1 4h62" class="ref"/><path d="M1 4h8l6 7h3l4 14 6-16 5 5 3 12 6 3 4-17 5 4 5-12h6"/></svg>Spectral ducking</div><p role="cell">In a depth-based ducker, cuts follow the changing frequencies of a second track, with depth set by the user.</p><p role="cell">You want one sound to consistently carve its shape into another.</p></div>
+<div role="row" class="selected"><div class="method" role="rowheader"><svg aria-hidden="true" viewBox="0 0 64 34"><path d="M1 4h62" class="ref"/><path d="M1 4h15q5 1 7 11t5-4q4-14 8 6t9-6q1-7 6-7h12"/></svg>Andrum</div><p role="cell">You set a clarity target and a cut limit. The masking model estimates where a cut will help, and how much is needed.</p><p role="cell">A voice moves between quiet and crowded passages. You want room when it’s buried and the music left alone when it’s clear.</p></div>
+</div>
+<details class="notes"><summary>What changes when the vocal is already clear?</summary>
+<p>In a controlled test with a synthetic voice 6 dB above pink noise, Andrum’s internal reference ducker cut 11.7 dB on average. With an 80% clarity target, Andrum cut 2.8 dB and reached 88% on its meter. The reference reached 96%. Both had a 12 dB limit.</p><p>With the voice 12 dB above the noise, the meter already read 91% before processing. The average cut fell to 0.02 dB. These are engineering tests on version 1.12.1, separate from the song above. The reference is part of Andrum’s test suite.</p></details>
+</section>
+<section class="workflow section wrap" id="mix">
+<p class="eyebrow"><span class="dash"></span> Routing</p><h2>Two tracks. <em>One connection.</em></h2>
+<div class="routes" id="video">
+<div>
+<div class="route-diagram" aria-hidden="true"><div><b>Vocal</b><svg class="signal" viewBox="0 0 162 25"></svg><span>Send</span></div><i>Sidechain</i><div><b>Music</b><svg class="signal" viewBox="0 0 162 25"></svg><span>Andrum</span></div></div>
+<h3>In a music session</h3><p>Put Andrum on the music bus. Select the lead vocal as its sidechain and press play. Set Clarity by ear. For kick and bass, put Andrum on the bass and send it the kick.</p>
+<small>Logic Pro, Ableton Live, FL Studio, Cubase, Studio One, Bitwig Studio and REAPER</small>
+</div>
+<div>
+<div class="route-diagram" aria-hidden="true"><div><b>Dialogue</b><svg class="signal" viewBox="0 0 162 25"></svg><span>Andrum</span></div><i>Link</i><div><b>Score</b><svg class="signal" viewBox="0 0 162 25"></svg><span>Andrum</span></div></div>
+<h3>In a video edit</h3><p>Put an instance on the dialogue track and another on the score. Connect the two with Link. The score makes space as people speak, even in editors without a sidechain input.</p>
+<small>Final Cut Pro, DaVinci Resolve and Premiere Pro</small>
+</div>
+</div>
+</section>
+<section id="download" class="get section">
+<div class="wrap"><div class="split">
+<div><p class="eyebrow"><span class="dash"></span> Andrum 1.12.1</p><h2>Try it on<br><em>your own mix.</em></h2>
+<p class="sub">Every feature for 7 days. No payment details needed.</p>
+<div class="send" data-an-send hidden>
             <p><strong>On a phone or a tablet?</strong> Andrum runs on a Mac or a Windows computer. Send yourself the link and download it there.</p>
             <a class="btn btn--solid" href="mailto:?subject=Andrum%3A%20the%20free%207-day%20trial&amp;body=Download%20Andrum%20on%20your%20Mac%20or%20Windows%20computer%3A%0Ahttps%3A%2F%2Fdavidhjalmarlindberg.com%2Fandrum%2F%3Futm_medium%3Dsent-from-phone%23download" data-an-send-link data-gate="Andrum" data-gate-mailto data-gate-file="Link to a computer" data-gate-title="Send Andrum to your computer" data-gate-text="Leave your e-mail address, then send yourself the link.">Send the link to my computer</a>
             <span class="fine">It opens your share menu or your mail app.</span>
           </div>
-          <ul class="downloads" data-downloads>
-            <li><a class="btn btn--solid" href="download/Andrum-1.12.1-macOS.dmg" download data-gate="Andrum">Download for Mac</a><span class="fine">macOS 11 or later, Apple silicon and Intel. Disk image, 23&nbsp;MB.</span></li>
-            <li><a class="btn btn--solid" href="download/Andrum-1.12.1-Windows-Setup.exe" download data-gate="Andrum">Download for Windows</a><span class="fine">Windows 10 and 11, 64-bit. Installer, 10&nbsp;MB.</span></li>
-          </ul>
-          <details class="more">
-            <summary>Installing</summary>
-            <p>On a Mac, open the disk image and double-click Install Andrum. It’s signed and notarized by Apple, so it opens straight away.</p>
-            <p>The Windows installer isn’t signed by Microsoft yet, so the first time, Windows may say it protected your PC: click More info, then Run anyway.</p>
-            <p>Then rescan plug-ins in your app if it doesn’t find Andrum by itself. Version 1.12.1. File checksums: <a href="download/SHA256.txt">SHA-256</a>.</p>
-          </details>
-        </div>
-
-        <div class="get__buy" id="buy">
-          <div data-an-price>
-            <h3>The licence</h3>
-            <p class="price">€59 <span>once, VAT included</span></p>
-            <ul class="included">
-              <li>Every feature, as an Audio Unit, a VST3 and a standalone app</li>
-              <li>For one person, on up to two computers</li>
-              <li>Every 1.x update included</li>
-              <li>For any work, commercial and broadcast included</li>
-              <li>No subscription, no iLok and no account: Andrum goes online once to fetch your licence, then works offline</li>
-              <li>14 days to change your mind: your money back, no questions asked</li>
-            </ul>
-            <p><a class="btn btn--solid" href="buy/" data-an-buy>Buy for €59</a></p>
-            <p class="fine">Your licence key appears the moment you pay, and Polar e-mails you a link to it. <a href="license/">How to add it</a>.</p>
-          </div>
-          <div class="thanks" data-an-thanks hidden tabindex="-1" aria-labelledby="thanks-title">
+<div class="downloads" data-downloads>
+<a href="download/Andrum-1.12.1-macOS.dmg" download data-gate="Andrum"><svg><use href="#i-dl"/></svg><span>Download for Mac<small>macOS 11+ · Apple silicon &amp; Intel · AU, VST3, app</small></span></a>
+<a href="download/Andrum-1.12.1-Windows-Setup.exe" download data-gate="Andrum"><svg><use href="#i-dl"/></svg><span>Download for Windows<small>Windows 10 &amp; 11 · 64-bit · VST3, app</small></span></a>
+</div>
+<details class="notes"><summary>Installation and checksums</summary><p>On Mac, open the disk image and double-click Install Andrum. The Mac release is signed and notarized. On Windows, open the setup file. The Windows installer is unsigned and SmartScreen may show a warning. Verify your file against the <a href="download/SHA256.txt">SHA-256 checksums</a>. Restart your audio app and rescan plug-ins if necessary.</p></details>
+</div>
+<div id="buy">
+<div data-an-price>
+<p class="eyebrow">Perpetual licence</p>
+<h3 class="price">€59 <span>once, VAT included</span></h3>
+<ul><li>One person, up to two computers</li><li>Mac and Windows on the same licence</li><li>All 1.x updates included</li><li>Commercial and broadcast use</li><li>14-day money-back guarantee</li></ul>
+<a class="btn primary" href="buy/" data-an-buy>Buy Andrum for €59 <svg><use href="#i-up"/></svg></a>
+<p class="fine">Already using the trial? Paste your licence key into Andrum to unlock it. Your settings stay in place.</p>
+</div>
+<div class="thanks" data-an-thanks hidden tabindex="-1" aria-labelledby="thanks-title">
             <h3 id="thanks-title">Thank you.</h3>
             <div class="thanks__key" data-an-key hidden>
               <span class="thanks__label">Your licence key</span>
@@ -292,73 +220,41 @@
             </ol>
             <p class="actions"><a class="btn btn--solid" href="#download">Download Andrum</a><a class="btn btn--line" href="license/">How to add your licence</a></p>
           </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────────────────── questions -->
-  <section class="band asked" aria-labelledby="asked-title">
-    <div class="wrap">
-      <h2 id="asked-title">Questions.</h2>
-      <div class="asked__list">
-        <details><summary>What does the clarity percentage mean?</summary><p>How much of the voice a listener can make out over the music, as Andrum’s model of the ear measures it: 0&nbsp;% is fully masked, 100&nbsp;% fully clear. You choose the clarity you want on the dial, and Andrum shows what it reached, with its cut and without it.</p></details>
-        <details><summary>Does Andrum change the voice?</summary><p>No. Andrum only changes the track it’s on. The voice it listens to passes through untouched.</p></details>
-        <details><summary>Is it only for vocals?</summary><p>No. Anything can make room for anything: a kick through a bass, a snare through synths, a lead over chords, reverb and delay that step back under a vocal. There are 18 presets to start from, and you can make any setting the one new Andrums start with.</p></details>
-        <details><summary>Does it work in Pro Tools?</summary><p>Soon. AAX for Pro Tools is coming: it runs in testing and is waiting to be signed, which Pro Tools requires. It will be a free update for everyone who has bought Andrum.</p></details>
-        <details><summary>What happens when the trial ends?</summary><p>Andrum lets the sound through untouched until you add a licence. Nothing in your sessions breaks, and once you add a licence it works exactly as before.</p></details>
-        <details><summary>How do I add my licence?</summary><p>Right after you pay, your licence key appears on this page, and Polar’s receipt e-mail links to it (Access purchase). Copy the key, open Andrum, click Trial at the bottom of its window, then Paste license. On a computer without internet, <a href="license/">get your licence here</a> and add it as a file.</p></details>
-        <details><summary>Can I use it on more than one computer?</summary><p>Yes. One licence covers one person on up to two computers, Mac or Windows: paste the same key on each. When you get a new computer, remove the licence from the old one in Andrum and add it on the new one.</p></details>
-        <details><summary>Does it need the internet or an iLok?</summary><p>No iLok and no account. With a licence, Andrum goes online once, when you paste your licence key, to fetch your licence. After that it never connects to the internet, and your licence keeps working offline. During the trial it tells us at most once a day that it was opened or used (a random number, never your music), so we can help you and give you more days if you need them; without a connection it works just the same. <a href="privacy/#check-in">What it sends</a>.</p></details>
-        <details><summary>Can I get a refund?</summary><p>Yes. If Andrum isn’t right for you, write to <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a> within 14 days of buying and you get your money back in full, no questions asked. <a href="terms/#refunds">More about refunds</a>.</p></details>
-        <details><summary>Who takes the payment?</summary><p>Polar, which sells Andrum for us as merchant of record. It takes the payment (card, Apple Pay or Google Pay), adds the right VAT or sales tax for your country (the €59 includes it) and e-mails your receipt, with a link to your licence key.</p></details>
-        <details><summary>How do I remove Andrum?</summary><p>On a Mac, open the Andrum disk image and double-click Uninstall Andrum. On Windows, open Settings, then Apps, choose Andrum and click Uninstall.</p></details>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p class="foot__name">Andrum is Swedish for room to breathe.</p>
-    <p class="foot__by">Made in Sweden by <a href="../">David Hjalmar Lindberg</a>. Questions before you buy? Write to <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>.</p>
-    <nav class="foot__links" aria-label="Licence, help and press">
-      <a href="license/">Add your licence</a>
-      <a href="terms/">Licence and terms</a>
-      <a href="terms/#refunds">Refunds</a>
-      <a href="privacy/">Privacy</a>
-      <a href="press/Andrum-press-kit.zip" download>Press kit (zip, 11&nbsp;MB)</a>
-      <button type="button" data-an-cookies hidden>Cookie settings</button>
-    </nav>
-    <p class="fine">© 2026 David Hjalmar Lindberg. David HJ Lindberg AB, org.nr 559291-3353. Orders are processed by Polar, our reseller and merchant of record.<br>Audio Unit is a trademark of Apple Inc. VST is a registered trademark of Steinberg Media Technologies GmbH. Other product names are trademarks of their owners.</p>
-  </div>
-</footer>
-
-<!-- the three ways again, docked once the demo has been started and the picture is out of sight -->
-<div class="dock" data-dock hidden>
-  <button type="button" class="play play--round" data-play aria-label="Pause">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-play" d="M8 5.2v13.6L19 12z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
-  </button>
-  <div class="ways ways--small" role="group" aria-label="What is done to the music">
-    <button type="button" data-way="untouched" aria-pressed="false">Untouched</button>
-    <button type="button" data-way="ducked" aria-pressed="false">Turned down</button>
-    <button type="button" data-way="andrum" aria-pressed="true">Andrum</button>
-  </div>
-  <p class="dock__read"><span data-clarity>87</span>&nbsp;% clear</p>
-  <button type="button" class="dock__close" data-dock-close aria-label="Stop and close">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-  </button>
+</div></div></div>
+</section>
+<section class="section wrap faq" id="faq">
+<h2>Questions?</h2>
+<div>
+<details><summary>What does the Clarity percentage mean?</summary><p>Andrum estimates how much of the key, such as a vocal, is audible over the backing. The dial sets the target. The two meters estimate clarity with and without processing. Use it as a mixing guide. The percentage is a model estimate and doesn’t measure how many words a listener understands.</p></details>
+<details><summary>Can I use a finished stereo mix?</summary><p>Andrum needs the voice and the backing on separate tracks to make the backing respond to the voice. If the singer and instruments are already mixed into one file, start with separate stems.</p></details>
+<details><summary>Does it change the sound of the voice?</summary><p>Andrum processes the track you put it on. For a vocal, put it on the backing and feed the vocal to the sidechain. The voice stays untouched. Clean Key can reduce how much breaths, esses and reverb tails trigger a cut.</p></details>
+<details><summary>Can I stop breaths and esses from ducking the music?</summary><p>Open the Key panel. Raise Noise for breaths and spill, Esses for bright consonants or Tails for reverb. These controls affect the detector. In an isolated test with a synthetic voice, the music dipped 2.4 dB instead of 12 dB at 6.4 kHz during an “s”, while the cut at 650 Hz during vowels stayed at 12 dB.</p></details>
+<details><summary>Will it add latency to my session?</summary><p>With Lookahead off, Andrum reports zero samples of latency. The smoother spectrum in 1.12.1 runs on the display side. Optional Lookahead adds the amount you choose, up to 30 ms. When using Link, track processing order can affect timing. Check your export or use a direct sidechain when possible.</p></details>
+<details><summary>Which plug-in formats do I get?</summary><p>Mac includes Audio Unit and VST3, for both Apple silicon and Intel. Windows includes 64-bit VST3. Both include the standalone app. Pro Tools requires AAX, which is not included in this release.</p></details>
+<details><summary>Can I use it for more than vocals?</summary><p>Yes. Try a kick and bass, a snare against a synth or dialogue over a score. Put Andrum on the sound you want to turn down and send the sound you want to hear as its key.</p></details>
+<details><summary>What happens after the seven-day trial?</summary><p>Andrum passes audio through unchanged and keeps your settings. Buy a licence to resume processing. There’s no need to reinstall. One licence covers one person on up to two computers.</p></details>
+<details><summary>How do I activate my licence?</summary><p>Your key appears on the page after checkout. Polar also sends a link by email. In Andrum, click Trial, then Paste license. For a computer without internet access, <a href="license/">get your licence as a file</a>.</p></details>
+<details><summary>Do I need internet access or an iLok?</summary><p>No iLok is required. Once activated, Andrum works offline. During the trial, it sends a check-in at most once a day to record use. It never sends your audio. <a href="privacy/#check-in">Read about the trial check-in</a>.</p></details>
+<details><summary>Can I get a refund?</summary><p>Yes. Email <a href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a> within 14 days of purchase for a full refund. <a href="terms/#refunds">Read the refund terms</a>.</p></details>
+<details><summary>How do I uninstall Andrum?</summary><p>On Mac, open the disk image and double-click Uninstall Andrum. On Windows, find Andrum in Settings under Apps and choose Uninstall.</p></details>
 </div>
-
-<script src="assets/data/demo-data.js" defer></script>
-<script src="assets/js/product.js" defer></script>
+</section>
+</main>
+<footer class="wrap"><div class="signature"><a href="#top" class="brand"><img src="assets/img/andrum-logo@3x.png" width="146" height="40" alt="Andrum"></a><p>Swedish for breathing room.<br>Made by <a href="../">David Hjalmar Lindberg</a>.</p></div>
+<nav aria-label="Help and terms"><a href="license/">Activate</a><a href="terms/">Terms</a><a href="terms/#refunds">Refunds</a><a href="privacy/">Privacy</a><a href="press/Andrum-press-kit.zip" download>Press kit</a><a href="mailto:me@davidhjalmarlindberg.com">Email David</a><button type="button" data-an-cookies hidden>Cookie settings</button></nav>
+<small>© 2026 David HJ Lindberg AB · 559291-3353 · Orders are processed by Polar, our reseller and merchant of record.</small>
+</footer>
+<div class="dock" hidden><button class="play" data-play aria-label="Pause demo"><svg><use href="#i-pause"/></svg></button><div class="switches" role="group" aria-label="Select mix"><button type="button" data-way="untouched" aria-pressed="true">Original</button><button type="button" data-way="ducked" aria-pressed="false">Fader down</button><button type="button" data-way="andrum" aria-pressed="false">Andrum</button></div><button id="stop" aria-label="Stop and close"><svg><use href="#i-close"/></svg></button></div>
+<dialog id="zoom" aria-label="Andrum at full size"><div class="zoomFrame"><div><span id="zoomTitle">Vocal over pad</span><button aria-label="Close" id="close"><svg><use href="#i-close"/></svg></button></div>
+<img alt="Enlarged plug-in view" id="large" hidden><video muted playsinline controls loop preload="none" poster="assets/img/vocal.webp" src="assets/video/andrum.mp4" aria-label="Silent capture of the live plug-in spectrum" hidden></video></div></dialog>
+<script src="assets/data/sessions.js" defer></script>
+<script src="assets/js/site-player.js" defer></script>
+<script src="assets/js/listen.js" defer></script>
 <script src="assets/js/store.js" defer></script>
 <script src="assets/js/pixel.js" defer></script>
 <!-- Napp (Pilka): who tries Andrum, from the ad to the purchase. It asks nothing itself here; /download-gate.js hands it the address. -->
 <script src="https://avzdgefsesfezpmdtiet.supabase.co/functions/v1/napp?a=js&k=nk_82cc4ae2f8be3f388c3b35" defer></script>
 <script src="/download-gate.js" defer></script>
 <script src="/stats.js" defer></script>
-</body>
-</html>
+
+</body></html>
