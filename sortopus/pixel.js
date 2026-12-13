@@ -103,6 +103,7 @@
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       var href = a.href || '';
+      if (a.hasAttribute('data-or-send')) { track('Lead', { content_name: 'Sortopus', content_category: 'Link to a computer' }); return; }
       if (!/^https:\/\/(buy\.)?polar\.sh\//.test(href)) return;
       track('InitiateCheckout', plan(href));
       // a moment for the count to go before the page does (only when it is sent, and only for a plain click)

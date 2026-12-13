@@ -14,9 +14,47 @@
     // the trial: /sortopus/download/ picks the Mac or the Windows file for the visitor's computer
     // card first (9 Dec 2026): the 14 free days begin at the checkout, which /sortopus/buy/ leads to
     each('[data-or-try]', function (a) { a.textContent = 'Try it free for 14 days'; a.href = 'buy/'; });
+    phone();
     each('[data-or-buy]', function (a) { var p = store[a.getAttribute('data-or-buy')]; if (!p || !p.checkout) return; a.href = p.checkout + '?theme=dark'; a.textContent = a.getAttribute('data-or-label'); a.setAttribute('data-lk-buy', ''); a.hidden = false; });
     each('[data-or-live]', function (el) { el.textContent = el.getAttribute('data-or-live'); });
     each('[data-or-only]', function (el) { el.hidden = false; });
+  }
+
+  /* ---- on a phone or a tablet (David, 13 Dec 2026: "För Sortopus på mobilen låt knappen istället vara skicka till
+     deras email som vi har på Andrum"). Sortopus runs on a computer, so the trial buttons become "Send the link to my
+     computer", as on Andrum's page: /download-gate.js asks for the address first (filed, and handed to Napp), puts it in
+     as the e-mail's recipient, and then the share menu or the mail app opens with the link to this page. An ad's
+     campaign names travel with the link, so a trial started on the computer still shows which ad it came from. */
+  function phone() {
+    var ua = navigator.userAgent || '';
+    if (!(/iPhone|iPod|iPad|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1))) return;
+    var page;
+    try {
+      page = new URL('https://davidhjalmarlindberg.com/sortopus/');
+      var q = new URLSearchParams(location.search), keys = ['utm_source', 'utm_campaign', 'utm_content', 'utm_term'];
+      keys.forEach(function (k) { var v = q.get(k); if (v) page.searchParams.set(k, v.slice(0, 120)); });
+      page.searchParams.set('utm_medium', 'sent-from-phone');
+    } catch (e) { return; }
+    var subject = 'Sortopus: 14 days free', text = 'Try Sortopus on your Mac or Windows computer, free for 14 days:';
+    var mail = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text + '\n' + page.href);
+    each('[data-or-try]', function (a) {
+      a.textContent = 'Send the link to my computer';
+      a.href = mail;
+      a.setAttribute('data-or-send', '');
+      a.setAttribute('data-gate', 'Sortopus');
+      a.setAttribute('data-gate-mailto', '');
+      a.setAttribute('data-gate-file', 'Link to a computer');
+      a.setAttribute('data-gate-title', 'Send Sortopus to your computer');
+      a.setAttribute('data-gate-text', 'Sortopus runs on a Mac or a Windows computer. Leave your e-mail address, then send yourself the link.');
+      a.addEventListener('click', function (e) {
+        if (!navigator.share) return;                                            // the mail app, with the address in
+        e.preventDefault();
+        navigator.share({ title: subject, text: text, url: page.href }).catch(function (err) {
+          if (!err || err.name !== 'AbortError') location.href = a.href;        // sharing isn't allowed here: the mail app
+        });
+      });
+    });
+    each('[data-or-phone]', function (el) { el.hidden = false; });
   }
 
   /* ---- the Sortopus at the top: it takes loose files from the pile, one at a time, and throws each to the project it
