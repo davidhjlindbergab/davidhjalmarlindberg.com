@@ -2,7 +2,7 @@
   "version": "4.10.4",
   "date": "2026-12-14",
   "notes": [
-    "Windows x64 is available. The Apple silicon Mac build is a preview and may be blocked by macOS until notarized.",
+    "The Windows x64 preview is unsigned and hasn’t been tested on a Windows PC. The Apple silicon Mac build is a preview and may be blocked by macOS until notarized.",
     "Look Atlas now follows the reference’s lightness and palette more closely. Choose a look again to use the new rendering.",
     "Saved grades keep their existing appearance."
   ]
