@@ -1,9 +1,8 @@
 {
-  "version": "4.10.4",
+  "version": "4.10.5",
   "date": "2026-12-14",
   "notes": [
     "The Windows x64 preview is unsigned and hasn’t been tested on a Windows PC. The Mac app is signed and notarized for Apple silicon on macOS 13 or later.",
-    "Look Atlas now follows the reference’s lightness and palette more closely. Choose a look again to use the new rendering.",
-    "Saved grades keep their existing appearance."
+    "New users can choose to share first-open and local trial start counts with Pilkoo. Your choice does not affect the seven-day trial."
   ]
 }
