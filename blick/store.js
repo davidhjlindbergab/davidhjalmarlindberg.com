@@ -4,7 +4,7 @@ window.BLICK_STORE = {
   monthly: { price: '€49', checkout: 'https://buy.polar.sh/polar_cl_ckr0X9FwjOHj01flRe8hq6phO5JdZixgoTARB2yzqwe' },
   yearly: { price: '€495', checkout: 'https://buy.polar.sh/polar_cl_ZSTUFMM4WkBDfQlGgL7B5v69gHi7ND5iS0fOl4U5LT4' },
   download: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/blick-4.11.0/Blick-Color-4.11.0-Mac.zip',
-  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/blick-4.11.0/Blick-Color-4.11.0-Windows-x64.zip',
+  downloadWin: 'https://github.com/davidhjlindbergab/davidhjalmarlindberg.com/releases/download/blick-4.11.1/Blick-Color-4.11.1-Windows-x64.zip',
   version: '4.11.0',
-  versionWin: '4.11.0'
+  versionWin: '4.11.1'
 };
