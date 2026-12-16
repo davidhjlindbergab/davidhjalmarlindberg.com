@@ -1,9 +1,9 @@
 {
-  "version": "4.11.0",
-  "date": "2026-12-14",
+  "version": "4.11.2",
+  "date": "2026-12-16",
   "notes": [
     "The Windows x64 preview is unsigned and hasn’t been tested on a Windows PC. The Mac app is signed and notarized for Apple silicon on macOS 13 or later.",
-    "Grade → Film adds 16 original film recipes, stock previews and two-negative mixing.",
-    "New users can choose to share first-open and local trial start counts with Pilkoo. Your choice does not affect the seven-day trial."
+    "Verify your email in Licence to link optional trial activity and receive extensions. You can turn sharing off at any time.",
+    "Use the full installer for this release. Your projects and paid licence stay in place."
   ]
 }
