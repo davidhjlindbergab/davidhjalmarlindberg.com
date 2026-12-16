@@ -103,9 +103,9 @@ footer a:hover { color: var(--ink); }
   var BENEFITS = ['abd83c0d-1848-4c0e-9a42-f7b7c9d1ec13', 'ad978632-6739-477c-812a-f2a1e4c96a9d', '265093a6-e636-4561-8c95-a06a1e63116a'];   // Polar: "Sortopus licence key", "Sortopus licence key (pay once)", "Sortopus licence key (team)"
   try { q = new URLSearchParams(location.search); id = q.get('bought') || ''; plan = q.get('plan') || ''; session = q.get('customer_session_token') || ''; } catch (e) { return; }
   try { var u = new URL(location.href); ['bought', 'plan', 'customer_session_token'].forEach(function (k) { u.searchParams.delete(k); }); history.replaceState(null, '', u.pathname + u.search); } catch (e) { /* fine */ }
-  // straight to the files: a buyer is never asked for an address
-  if (s.download) document.getElementById('dl-mac').href = s.download;
-  if (s.downloadWin) document.getElementById('dl-win').href = s.downloadWin;
+  // The checkout return stays here. Never forward a buyer session to another site.
+  document.getElementById('dl-mac').href = 'https://sortopus.com/#download';
+  document.getElementById('dl-win').href = 'https://sortopus.com/#download';
   if (plan === 'team' || plan === 'teamYearly') {       // seats for a team: the keys go to the people the seats are handed to
     document.getElementById('thanks').textContent = 'Your team\u2019s 14 free days have begun.';
     document.getElementById('lead').textContent = 'Each seat is Sortopus for one person, on two computers of theirs, Mac or Windows, with every update and Sortopus online, for as long as you subscribe.';
