@@ -65,6 +65,7 @@ footer a:hover { color: var(--ink); }
 <script src="/download-gate.js"></script>
 <script src="../pixel.js?v=1.0.1"></script>
 <script src="/stats.js" defer></script>
+<script src="/portfolio-count.js?v=1" defer></script>
 </head>
 <body>
 <header class="bar"><div class="wrap"><a href="../"><img src="../images/sortopus-icon-64.png" alt="" width="28" height="28">Sortopus</a><a class="back" href="../">Back to Sortopus</a></div></header>
@@ -98,13 +99,21 @@ footer a:hover { color: var(--ink); }
   try { q = new URLSearchParams(location.search).get('os'); } catch (e) { q = null; }
   var win = !!s.downloadWin && (q ? /^win/i.test(q) : /Windows/i.test(navigator.userAgent || ''));
   var to = win ? s.downloadWin : s.download;
+  function requestInstaller() {
+    // A deferred counter can pick up the first request even if the transfer starts immediately.
+    try {
+      window.sortopusFileRequested = win ? 'windows' : 'mac';
+      document.dispatchEvent(new Event('sortopus-file-request'));
+    } catch (_) {}
+    location.href = to;
+  }
   function go() {
     /* (the 14 free days begin at the checkout now, so a download is no longer counted as a trial: /sortopus/thanks/ counts it) */
     document.getElementById('ask').hidden = true;
     document.getElementById('wait').hidden = false;
-    location.href = to;
+    requestInstaller();
   }
-  document.getElementById('again').addEventListener('click', function (e) { e.preventDefault(); location.href = to; });
+  document.getElementById('again').addEventListener('click', function (e) { e.preventDefault(); requestInstaller(); });
   if (!(to && s.live)) return;
   document.getElementById('soon').hidden = true;
   document.getElementById('ask-title').textContent = win ? 'Download Sortopus for Windows' : 'Download Sortopus for Mac';
