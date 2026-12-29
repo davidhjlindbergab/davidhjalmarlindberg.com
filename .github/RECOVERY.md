@@ -21,8 +21,8 @@ The read-only portfolio workflow runs the same command for pull requests into
 feeds, Andrum installer checksums, local links, image sources, canonical URLs and
 the sitemap entries for the portfolio. It checks the 57 Nakãya and 36 The Human
 Testament gallery files, image order, four Sauna Ceremony pictures, the film formats,
-frame counts and duration, work filters and links
-to Andrum, Blick Color and Sortopus. Retired products stay out of the portfolio.
+frame counts and duration, project captions, button spacing and links
+to Andrum, Blick and Sortopus. Retired products stay out of the portfolio.
 Historical legal disclosures, old stores, tracking code and external services have
 separate lifecycles.
 
@@ -35,7 +35,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Open `http://127.0.0.1:8000/` in a temporary browser profile with requests outside
 localhost blocked. Test a narrow phone and a desktop viewport, keyboard navigation,
 reduced motion, tap and keyboard pause, portrait rotation, grid resizing on scroll
-and focus, list view, project filters, gallery order,
+and focus, project titles and work types, gallery order,
 the contact sheet, opening and closing stills,
 software selection, the grading slider and back navigation.
 Check the destinations of product and contact links without starting a download,

@@ -88,25 +88,12 @@
 
   function startCatalogue(catalogue) {
     const projects = all('.project', catalogue);
-    const filters = one('.filters');
-    const buttons = all('button', filters);
-    const layout = one('.switch');
     const narrow = matchMedia('(max-width: 700px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     // Reading order stays the same on every screen. Each group gives one row's
     // resting proportions. A single cell is a full-width feature on phones.
-    const desktop = {
-      all: [[61,39], [35,65], [31,43,26], [65,35], [33,42,25]],
-      film: [[61,39], [39,61]], design: [[59,41]],
-      live: [[42,35,23]], software: [[33,42,25]]
-    };
-    const mobile = {
-      all: [[100], [53,47], [100], [41,59], [39,61], [43,57], [60,40]],
-      film: [[100], [53,47], [100]], design: [[56,44]],
-      live: [[100], [60,40]], software: [[100], [60,40]]
-    };
-    let group = buttons.find(b => b.dataset.filter === history.state?.workFilter)?.dataset.filter || 'all';
-    let list = history.state?.workList === true;
+    const desktop = [[61,39], [35,65], [31,43,26], [65,35], [33,42,25]];
+    const mobile = [[100], [53,47], [100], [41,59], [39,61], [43,57], [60,40]];
     let bands = [];
     let hover = null;
     let focus = null;
@@ -115,7 +102,7 @@
     let dirty = false;
 
     function update() {
-      if (list || reduced.matches) return;
+      if (reduced.matches) return;
       dirty = true;
       if (!tick) tick = requestAnimationFrame(move);
     }
@@ -163,17 +150,16 @@
       tick = moving ? requestAnimationFrame(move) : 0;
     }
 
-    function arrange(animate = false) {
+    function arrange() {
       cancelAnimationFrame(tick);
       tick = last = 0;
       hover = focus = null;
       bands = [];
-      const selected = projects.filter(p => group === 'all' || p.dataset.group === group);
-      const arrangement = (narrow.matches ? mobile : desktop)[group];
+      const arrangement = narrow.matches ? mobile : desktop;
       // If the editor adds a project, keep it accessible until the layout is adjusted.
-      const pattern = arrangement?.flat().length === selected.length ? arrangement
-        : Array.from({length: Math.ceil(selected.length / 2)}, (_, i) =>
-            i * 2 + 1 < selected.length ? [50,50] : [100]);
+      const pattern = arrangement.flat().length === projects.length ? arrangement
+        : Array.from({length: Math.ceil(projects.length / 2)}, (_, i) =>
+            i * 2 + 1 < projects.length ? [50,50] : [100]);
       const previousFocus = document.activeElement;
       const fragment = document.createDocumentFragment();
       let index = 0;
@@ -181,7 +167,7 @@
         const row = document.createElement('div');
         row.className = shares.length === 3 ? 'band triple' : 'band';
         const cells = shares.map(base => {
-          const item = selected[index++];
+          const item = projects[index++];
           item.style.setProperty('--share',base);
           row.append(item);
           return {item, base, value:base, target:base, speed:0};
@@ -189,29 +175,11 @@
         if (cells.length > 1) bands.push({row, cells});
         fragment.append(row);
       }
-      catalogue.classList.toggle('rows',list);
       catalogue.replaceChildren(fragment);
-      if (selected.includes(previousFocus)) previousFocus.focus({preventScroll:true});
-      layout.textContent = list ? 'Grid view' : 'List view';
-      buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === group));
-      if (animate) {
-        one('#matches').textContent = selected.length + ' projects shown';
-        history.replaceState({...history.state, workFilter:group, workList:list},'');
-        if (!reduced.matches) selected.forEach((item, i) => {
-          item.animate([{opacity:.25, transform:'translateY(14px)'}, {opacity:1, transform:'none'}],
-            {duration:420, delay:Math.min(i,5)*32, easing:'cubic-bezier(.22,.7,.21,1)', fill:'backwards'});
-        });
-      }
+      if (projects.includes(previousFocus)) previousFocus.focus({preventScroll:true});
       update();
     }
 
-    layout.hidden = filters.hidden = false;
-    layout.addEventListener('click', () => { list = !list; arrange(true); });
-    buttons.forEach(button => button.addEventListener('click', () => {
-      if (group === button.dataset.filter) return;
-      group = button.dataset.filter;
-      arrange(true);
-    }));
     catalogue.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse') return;
       const item = event.target.closest('.project');
@@ -258,7 +226,9 @@
   if (selector) {
     const links = all('a', selector);
     function selectTool() {
-      const current = links.find(link => link.hash === location.hash) || links[0];
+      // Footer and back-to-top anchors should preserve the last selected app.
+      const current = links.find(link => link.hash === location.hash) ||
+        (location.hash && links.find(link => link.hasAttribute('aria-current'))) || links[0];
       links.forEach(link => {
         if (link === current) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -279,12 +249,18 @@
   const compare = one('.compare');
   if (compare) {
     const range = one('input', compare);
+    const before = one('.before', compare);
+    const after = one('.after', compare);
     function refresh() {
+      const split = compare.clientWidth * range.valueAsNumber / 100;
+      before.style.visibility = split < before.offsetWidth + 18 ? 'hidden' : 'visible';
+      after.style.visibility = compare.clientWidth - split < after.offsetWidth + 18 ? 'hidden' : 'visible';
       compare.style.setProperty('--position', range.value + '%');
       range.setAttribute('aria-valuetext', range.value + '% original, ' + (100 - range.value) + '% graded');
     }
     one('.divider', compare).hidden = range.hidden = false;
     range.addEventListener('input', refresh);
+    new ResizeObserver(refresh).observe(compare);
     refresh();
   }
 

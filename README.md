@@ -16,8 +16,8 @@ There is no build or package installation.
 
 `index.html` opens with “I create worlds.” and “Creative Director | Filmmaker”
 over a silent 60 fps film. Select the film to pause or resume it. The work
-index has a responsive grid that resizes on scroll and a list view, with filters
-for nine projects and three software products. About and Contact keep the anchors
+index has a responsive grid that resizes on scroll. Each of the nine projects
+and three apps has a title and work type. About and Contact keep the anchors
 `/#about` and `/#contact`. Each project has its own static page and next-project link.
 
 Nakãya includes 57 stills and The Human Testament includes 36. Each has an introduction,
@@ -31,7 +31,7 @@ The former film title still redirects from `/the-last-testament/`. The standalon
 Music page keeps the existing SoundCloud player. The portfolio pages, privacy
 page and 404 share `/style.css`, `/main.js` and `/stats.js`.
 
-`/software/` presents Andrum, Blick Color and Sortopus. The old `/plugins/`
+`/software/` presents Andrum, Blick and Sortopus. The old `/plugins/`
 and retired advertising product landing page point there. The site hosts Andrum
 at `/andrum/` with its own styling, audio demos, installers and store. The public
 Blick and Sortopus sites are maintained separately. Keep existing product

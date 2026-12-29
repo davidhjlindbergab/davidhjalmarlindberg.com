@@ -148,12 +148,21 @@ for (const route of routes) {
     check(page.includes('<h1 id="title">Sauna Ceremony</h1>') &&
       new Set(stills.map(url => url.pathname)).size === 4, 'Check Sauna Ceremony title and photos');
   }
+  if (!route || route === 'software') {
+    const blick = links.filter(url => url.hostname === 'blickcolor.com');
+    check(!page.includes('Blick Color') && page.includes('Color grading app') &&
+      blick.some(url => url.href === 'https://blickcolor.com/') && blick.every(url => !url.search),
+      file + ' needs the short Blick name and clean links');
+  }
   if (!route) {
-    check(page.includes('src="/img/nakaya/43.webp"'), 'Check the Nakãya project cover');
-    const filters = new Set([...page.matchAll(/data-filter="([^"]+)"/g)].map(m => m[1]));
-    const groups = [...page.matchAll(/data-group="([^"]+)"/g)].map(m => m[1]);
-    check(groups.length === projects.length + 3 && groups.every(group => filters.has(group)) &&
-      [...filters].every(filter => filter === 'all' || groups.includes(filter)), 'Work filters and projects differ');
+    const photo = page.match(/class="project card-nakaya"[\s\S]*?<img ([^>]+)>/)?.[1] || '';
+    check(photo.includes('src="/img/nakaya/10.webp"') && photo.includes('/img/nakaya/10-sm.webp 1120w') &&
+      photo.includes('/img/nakaya/10.webp 2480w'), 'Check both Nakãya project cover sizes');
+    const captions = [...page.matchAll(/class="caption"><h3>([^<]+)<\/h3><span>([^<]+)<\/span>/g)];
+    const types = Object.fromEntries(captions.map(([, title, type]) => [title, type]));
+    check(Object.keys(types).length === projects.length + 3 && types['Nakãya'] === 'World building' &&
+      types['The Human Testament'] === 'Film' && types.DINOS === 'Immersive Art Exhibition' &&
+      !/Selected work|data-filter|List view|Grid view/i.test(page), 'Check project titles and work types');
     check(page.includes('<p class="role">Creative Director | Filmmaker</p>'), 'Check the home page credit');
     checkOpening(page);
     for (const slug of [...projects, 'software']) {
@@ -162,6 +171,12 @@ for (const route of routes) {
     }
   }
   if (route === 'software') {
+    const actions = [...page.matchAll(/<a class="product-link"[^>]*>Explore ([^<]+)<\/a>/g)];
+    check(actions.map(([, name]) => name).join() === 'Andrum,Blick,Sortopus',
+      'Each app needs a dedicated Explore link');
+    const button = read('style.css').match(/^\.product-link\s*\{([^}]+)\}/m)?.[1] || '';
+    check(/padding:\s*\d+px\s+(?:[2-9]\d)px/.test(button) && /min-height:\s*48px/.test(button),
+      'Check product button padding and minimum height');
     for (const product of [origin + '/andrum/', 'https://blickcolor.com/', 'https://sortopus.com/']) {
       check(links.some(url => url.origin + url.pathname === product), file + ' needs a link to ' + product);
     }
