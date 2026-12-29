@@ -29,9 +29,8 @@ at CRF 31 and the H.264 exports use x264 at CRF 22. Leave out audio and metadata
 The checked-in HTML is the source. Keep the common header and footer consistent
 on the home, nine project, software, privacy and 404 pages.
 
-1. Keep the project links in `.catalogue`. Both list and grid use the same
-   links. Match the filter values to each project's `data-group`. The grid
-   shows just the title. The list includes the discipline. In `startCatalogue`
+1. Keep the project links in `.catalogue`. Display the title and a smaller
+   work type on each image. The grid follows the film directly. In `startCatalogue`
    each array in the phone or desktop layout sets a row’s initial proportions.
    Keep each row at 100 in total and preserve the HTML order. Widths respond to
    scroll, hover and keyboard focus. Reduced motion keeps the same grid at rest.
@@ -47,6 +46,8 @@ on the home, nine project, software, privacy and 404 pages.
 5. The three software links use the same fragments as the product sections.
    The comparison on `/software/#blick-about` uses the same shot before and after
    grading. Replace the pair together, keeping dimensions and framing identical.
+   Keep the product buttons separate from the header Contact link. Use clean
+   links to Blick without campaign tags.
 6. Run `bash .github/verify.sh` and check keyboard, touch, reduced motion, gallery
    order, long titles, software, the contact links and history at phone and desktop sizes.
 
@@ -54,12 +55,12 @@ on the home, nine project, software, privacy and 404 pages.
 
 The 57 Nakãya stills, 36 The Human Testament stills, four Sauna Ceremony images
 and homepage film are web versions of David’s supplied work. The Nakãya card
-uses frame 43, the rainforest. The project opener uses frame 57. The social
+uses frame 10, the gold-patterned portrait. The project opener uses frame 57. The social
 image is a crop of frame 01. Keep private masters, messages and the presentation
 outside Git. The ceremony schedule goes to the venue’s general calendar.
 
 The Andrum image and icon come from [its product assets](andrum/assets/img/).
-The [Blick Color](https://blickcolor.com/) images are the Film workspace, the
+The [Blick](https://blickcolor.com/) images are the Film workspace, the
 Wildfire pair and its [eye icon](https://blickcolor.com/assets/mono-touch.png).
 [Sortopus](https://sortopus.com/) supplied the review screen, mascot and
 [app icon](https://sortopus.com/assets/icon.png?v=188) from its v188 site.
