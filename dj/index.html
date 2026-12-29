@@ -1,82 +1,79 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Music — David Hjalmar Lindberg</title>
-<meta name="description" content="A DJ set from Borderland 2026, on SoundCloud.">
+<meta name="description" content="David Hjalmar Lindberg’s Shamanic Ceremony Set from Borderland 2026.">
 <link rel="canonical" href="https://davidhjalmarlindberg.com/dj/">
 <meta name="theme-color" content="#0c0c0b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="David Hjalmar Lindberg">
 <meta property="og:title" content="Music — David Hjalmar Lindberg">
-<meta property="og:description" content="A DJ set from Borderland 2026, on SoundCloud.">
+<meta property="og:description" content="David Hjalmar Lindberg’s Shamanic Ceremony Set from Borderland 2026.">
 <meta property="og:url" content="https://davidhjalmarlindberg.com/dj/">
 <meta property="og:image" content="https://davidhjalmarlindberg.com/img/work/dj.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css">
-<script>/* the glow keeps time with the clock, so it is the same on every page (see style.css) */
-document.documentElement.style.setProperty('--t', Date.now() / 1000 % 86400);</script>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=grid-1">
 <script src="/stats.js" defer></script>
-<script src="/main.js" defer></script>
+<script src="/main.js?v=grid-1" defer></script>
 </head>
-<body class="project-page">
+<body class="dj">
+<a href="#main" class="skip">Skip to content</a>
 <header class="masthead wrap">
-  <a class="wordmark" href="../">David Hjalmar Lindberg</a>
-  <nav aria-label="Main navigation">
-    <a href="../#work">Selected work</a>
-    <div class="menu">
-      <a href="../software/">Software</a>
-      <div class="menu-list">
-        <a href="../andrum/">Andrum</a>
-        <a href="../blick/">Blick</a>
-        <a href="../sortopus/">Sortopus</a>
-        <a href="../pilka/">Pilka</a>
-      </div>
-    </div>
-    <a href="../#about">About</a>
-    <a href="#contact">Contact</a>
+  <a class="wordmark" href="/" aria-label="David Hjalmar Lindberg home">David Hjalmar Lindberg</a>
+  <nav aria-label="Main navigation" id="navigation">
+    <a href="/#work">Work</a>
+    <a href="/software/">Software</a>
+    <a href="/#about">About</a>
   </nav>
-  <span class="location">Stockholm, Sweden</span>
+  <a class="contact-link" href="#contact">Contact</a>
+  <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open menu" hidden>Menu</button>
 </header>
 
-<main>
-  <section class="intro wrap" aria-labelledby="title">
+<main id="main">
+  <header class="project-intro wrap">
+    <p class="eyebrow">DJ set</p>
     <h1 id="title">Music</h1>
-    <div class="intro-note">
-      <p>A DJ set from Borderland 2026, on SoundCloud.</p>
+    <p class="deck">Borderland 2026</p>
+  </header>
+  <section class="listen wrap" id="project" aria-labelledby="playlist">
+    <img src="/img/work/dj.webp" width="1024" height="1024" alt="Symmetrical forms in jade, gold and burgundy." fetchpriority="high">
+    <div>
+      <h2 id="playlist">Shamanic Ceremony Set</h2>
+      <iframe class="player" title="Borderland 2026 on SoundCloud" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/davidhjalmarlindberg/borderland2026&amp;color=%23f4f3ef&amp;visual=true&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false"></iframe>
+      <a class="text-link" href="https://soundcloud.com/davidhjalmarlindberg/borderland2026">Listen on SoundCloud</a>
     </div>
   </section>
-
-  <article class="wrap" id="project" aria-labelledby="title">
-    <div class="section-line"><h2>DJ set</h2><span>Borderland 2026</span></div>
-
-    <div class="listen">
-      <div class="image-frame square"><img src="../img/work/dj.webp" width="1024" height="1024" alt="An intricate, symmetrical organic creature in muted jade, gold and deep burgundy." fetchpriority="high" decoding="async"></div>
-      <div class="listen-copy">
-        <p class="lead">Borderland 2026</p>
-        <p class="small-copy">Press play to listen to the set here, or open it on SoundCloud.</p>
-        <iframe class="player" title="Borderland 2026 on SoundCloud" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/davidhjalmarlindberg/borderland2026&amp;color=%23f4f3ef&amp;visual=true&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false"></iframe>
-        <p class="links"><a href="https://soundcloud.com/davidhjalmarlindberg/borderland2026" target="_blank" rel="noopener">Listen on SoundCloud</a></p>
-      </div>
-    </div>
-
-    <a class="next" href="../nakaya/"><span class="next-k">Next project</span><span class="next-name">Nakãya <span aria-hidden="true">→</span></span></a>
-  </article>
+  <a class="onward wrap" href="/nakaya/">
+    <span class="eyebrow">Next project</span>
+    <span>Nakãya<span class="icon arrow-right" aria-hidden="true"></span></span>
+  </a>
 </main>
 
 <footer class="footer wrap" id="contact">
+  <div class="foot-head">
+    <h2 class="eyebrow">Contact</h2>
+    <a href="#top" class="round" aria-label="Back to top"><span class="icon arrow-up" aria-hidden="true"></span></a>
+  </div>
+  <div class="inquiries">
+    <a class="text-link" href="mailto:me@davidhjalmarlindberg.com?subject=Film%20and%20creative%20direction">Creative direction</a>
+    <a class="text-link" href="mailto:me@davidhjalmarlindberg.com?subject=Immersive%20installation">Installations</a>
+    <a class="text-link" href="mailto:me@davidhjalmarlindberg.com?subject=Speaking%20invitation">Speaking</a>
+    <a class="text-link" href="mailto:me@davidhjalmarlindberg.com?subject=Sauna%20ceremony">Sauna ceremonies</a>
+  </div>
   <div class="contact-line">
-    <p class="eyebrow">For collaborations &amp; conversations</p>
-    <button class="copy" type="button" data-done="Copied" aria-live="polite" hidden>Copy address</button>
     <a class="email" href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>
+    <button class="copy" type="button" aria-live="polite" hidden><span class="icon copy" aria-hidden="true"></span><span>Copy address</span></button>
   </div>
   <div class="colophon">
-    <span>© 2026 David Hjalmar Lindberg<br>David HJ Lindberg AB · org.nr 559291-3353 · <a href="../privacy/">Privacy</a></span>
-    <span>Based in Stockholm, working worldwide</span>
+    <span>© 2026 David HJ Lindberg AB <span>· 559291-3353</span></span>
+    <span>Stockholm, Sweden</span>
+    <a href="/privacy/">Privacy</a>
   </div>
 </footer>
 </body>
