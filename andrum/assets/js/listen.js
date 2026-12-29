@@ -14,21 +14,21 @@
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && nav.classList.contains('open')){ openMenu(false);menu.focus(); } });
   const zoom=$('#zoom'), video=$('video',zoom), big=$('#large'), view=$('#view');
   function enlarge(name) {
-    const isFilm=name==='vocal';
+    const isFilm=name==='film';
     video.hidden=!isFilm; big.hidden=isFilm;
     $('#zoomTitle').textContent=isFilm?'Andrum 1.12.1 · Vocal over pad · Silent preview':$('#viewTitle').textContent;
     if(!isFilm){ big.src=view.src;big.alt=view.alt; }
     zoom.showModal();
-    if(isFilm){video.currentTime=0;video.play().catch(()=>{});}
+    if(isFilm){video.currentTime=0;video.loop=!motion.matches;video.play().catch(()=>{});}
   }
-  $('#watch').onclick=()=>enlarge('vocal');
-  all('[data-zoom]').forEach(b=>b.onclick=()=>enlarge(b.dataset.zoom));
+  $('#watch').onclick=()=>enlarge('film');
+  all('[data-zoom]').forEach(b=>b.onclick=()=>enlarge(b===topButton?'film':b.dataset.zoom));
   $('#close').onclick=()=>zoom.close();
   zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close();});
   zoom.addEventListener('close',()=>video.pause());
   all('[data-step]').forEach(b=>b.onclick=()=>{
     all('[data-step]').forEach(k=>k.setAttribute('aria-pressed',k===b));
-    view.src='assets/img/'+b.dataset.step+'.webp';
+    view.src='assets/img/'+b.dataset.step+'.webp?v=1122';
     view.alt=b.dataset.title;
     view.parentNode.dataset.zoom=b.dataset.step;
     $('#viewTitle').textContent=b.dataset.title;
@@ -74,13 +74,86 @@
 
   const ways={untouched:'Original',ducked:'Fader down',andrum:'Andrum'};
   const wave=$('#waveform'), graph=$('#bands'), seek=$('#seek'), dock=$('.dock'), tour=$('#tour');
-  let centralVisible=true,guided=false,frame=0,graphVisible=true,playerVisible=true,played=false,previousTime=-1;
+  let readingsVisible=false,frame=0,graphVisible=true,playerVisible=true,played=false,previousTime=-1;
+  let shownWay,drag=null;
   const player=new AndrumPlayer({onChange:render,way:'untouched'});
+  dock.setAttribute('role','group');
   const library=window.ANDRUM_SESSIONS;
   const notes=$('.evidence .notes');
-  const descriptions={"rock":{"name":"Paper Crown","label":"Indie rock","tip":"Listen to the guitars behind \u201cstanding on a chair.\u201d","text":"We turned up the backing and boosted the low mids. Listen for \u201cstanding on a chair,\u201d then switch mixes and follow the guitars behind the words.","untouched":"Listen to the words where the guitar chords ring out.","ducked":"The vocal is easy to follow, but the whole band takes a step back.","andrum":"Listen for the words over the guitars and the snare underneath.","cue":2.04,"phrase":4.65},"pop":{"name":"Half a Stop","label":"Synth pop","tip":"Follow the bass pulse under the words \u201cpouring rain.\u201d","text":"We raised the backing until the synths started to mask the vocal. Listen to the singer stretch the word \u201crain,\u201d then follow the bass pulse into the next line.","untouched":"Listen for the soft consonants at the start of each word.","ducked":"The voice sits out front. Listen to the weight of the bass underneath.","andrum":"Follow the bass pulse as the singer stretches the word \u201crain.\u201d","cue":4.25,"phrase":4.25},"soul":{"name":"Kitchen Light","label":"Soul","tip":"Listen for the softer words at the end of \u201ca different name.\u201d","text":"We brought the band forward and thickened the low mids. As the singer drops from a high note to a near whisper, listen for \u201ca different name\u201d over the snare.","untouched":"Notice how the voice falls back as the line gets quieter.","ducked":"The words come forward, and the band pulls back for the whole phrase.","andrum":"Follow the softer syllables as the snare and bass carry the beat.","cue":15.43,"phrase":5.86},"studio":{"name":"Vocal over music","label":"Studio vocal","tip":"Listen for the bass beneath \u201clet it thunder.\u201d","text":"We brought the backing forward and added weight to the low mids. Follow the voice as the drums come in, then listen for the bass under the next line.","untouched":"The synths crowd the vocal when the drums come in.","ducked":"The vocal comes through, but the kick and bass fall back too.","andrum":"Follow the vocal and listen for the low notes underneath.","cue":5.03,"phrase":3.54}};
+  const descriptions={
+  "ferry": {
+    "name": "Last Ferry",
+    "label": "Film score",
+    "key": "Narrator",
+    "bed": "Score",
+    "cue": 8.8,
+    "phrase": 4.77,
+    "tip": "Listen for “the light in the kitchen” over the strings.",
+    "text": "As the ferry comes into view, the strings swell under the narrator. Follow the line about the kitchen light, then listen to the score in the pause.",
+    "untouched": "Listen to the quiet consonants as the strings rise.",
+    "ducked": "The words come forward. Listen to the strings in the pause.",
+    "andrum": "Follow the voice, then the swell between phrases."
+  },
+  "city": {
+    "name": "Loose Plate",
+    "label": "Podcast",
+    "key": "Voice",
+    "bed": "Music",
+    "cue": 9.85,
+    "phrase": 3.75,
+    "tip": "Follow “two quick knocks” against the beat.",
+    "text": "The narrator describes a rhythm while a drum loop plays behind him. Switch mixes on the same line and follow the kick beneath his voice.",
+    "untouched": "Hear where the consonants meet the snare.",
+    "ducked": "Listen to the drop in the kick and bass.",
+    "andrum": "Follow the short words and the pulse underneath."
+  },
+  "rock": {
+    "name": "Paper Crown",
+    "label": "Indie rock",
+    "tip": "Listen to the guitars behind “standing on a chair.”",
+    "text": "Listen for “standing on a chair,” then switch mixes and follow the guitars behind the words.",
+    "untouched": "Listen to the words where the guitar chords ring out.",
+    "ducked": "The vocal is easy to follow, but the whole band takes a step back.",
+    "andrum": "Listen for the words over the guitars and the snare underneath.",
+    "cue": 2.04,
+    "phrase": 4.56
+  },
+  "pop": {
+    "name": "Half a Stop",
+    "label": "Synth pop",
+    "tip": "Follow the bass pulse under the words “pouring rain.”",
+    "text": "Listen to the singer stretch the word “rain,” then follow the bass pulse into the next line.",
+    "untouched": "Listen for the soft consonants at the start of each word.",
+    "ducked": "The voice sits out front. Listen to the weight of the bass underneath.",
+    "andrum": "Follow the bass pulse as the singer stretches the word “rain.”",
+    "cue": 4.25,
+    "phrase": 4.46
+  },
+  "soul": {
+    "name": "Kitchen Light",
+    "label": "Soul",
+    "tip": "Listen for the softer words at the end of “a different name.”",
+    "text": "As the singer drops from a high note to a near whisper, listen for “a different name” over the snare.",
+    "untouched": "Notice how the voice falls back as the line gets quieter.",
+    "ducked": "The words come forward, and the band pulls back for the whole phrase.",
+    "andrum": "Follow the softer syllables as the snare and bass carry the beat.",
+    "cue": 15.43,
+    "phrase": 6.04
+  },
+  "studio": {
+    "name": "Vocal over music",
+    "label": "Studio vocal",
+    "tip": "Listen for the bass beneath “let it thunder.”",
+    "text": "Follow the voice as the drums come in, then listen for the bass under the next line.",
+    "untouched": "The synths crowd the vocal when the drums come in.",
+    "ducked": "The vocal comes through, but the kick and bass fall back too.",
+    "andrum": "Follow the vocal and listen for the low notes underneath.",
+    "cue": 5.03,
+    "phrase": 3.47
+  }
+};
   const vocal={
-    subject:'Vocal',key:'Voice',bed:'Music',
+    key:'Voice',bed:'Music',
     tip:'Listen to the backing between vocal lines.',
     title:'Matched clarity.', extra:'more music.',
     text:'Pulling the fader down brings out the words. It also pulls down the kick, the bass and everything else in the backing track.',
@@ -92,11 +165,12 @@
   let id,D,data,B,R,planeSize,music,voice,cut,points,desc;
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0');
   function labelRecording() {
-    const {name,key,bed,subject,cue,tip,title,extra,map,text}=desc;
+    const {name,key,bed,cue,tip,title,extra,map,text}=desc;
     const {clarity,musicDrop,settings}=D;
     const diff=(musicDrop.ducked-musicDrop.andrum).toFixed(1);
     const tick=D.loop/4;
     all('[data-demo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.demo===id));
+    dock.setAttribute('aria-label',name+' demo controls');
     $('#now').textContent=name;
     $('#length').textContent=clock(D.loop);
     seek.max=scrub.max=D.loop;
@@ -104,7 +178,7 @@
     $('#backing').textContent=bed;
     $('#key').textContent=key;
     $('#jump span').textContent=clock(Math.round(cue));
-    $('#jump').setAttribute('aria-label','Play '+name+' from '+cue+' seconds');
+    $('#jump').setAttribute('aria-label','Play '+name+' from '+clock(Math.round(cue)));
     $('#tip').textContent=tip;
     $('#source-name').textContent=name;
     $('#stem-level').textContent=bed+' level';
@@ -116,9 +190,8 @@
     heading.replaceChildren(match?title:'Vocal clarity.',document.createElement('br'),em);
     const [opening,result]=all('.evidence .copy p');
     opening.textContent=text;
-    const stem=bed.toLowerCase(), instrument=subject.toLowerCase();
     const readings=match?'Andrum and Fader down both reach '+a+'% on the plug-in’s clarity meter.':'The meter reads '+f+'% with the fader down and '+a+'% with Andrum.';
-    result.textContent='The vocal stays fixed. We set Andrum’s Output to +'+settings.output.toFixed(2)+' dB on the backing to match the loudness of Original. '+readings;
+    result.textContent='The voice stays at the same level in all three mixes. '+readings;
     all('[data-hear]').forEach(b=>{
       const mode=b.dataset.hear, [c,l]=all('b',b);
       c.textContent=Math.round(clarity[mode==='untouched'?'without':mode])+'%';
@@ -133,18 +206,19 @@
       return span;
     }));
     const summary=document.createElement('summary'),setup=document.createElement('p'),measure=document.createElement('p');
-    summary.textContent='How we measured '+name+' with Andrum 1.12.1';
-    const source=D.sourceKind==='Suno v6'?'We created the song in Suno v6 and used its vocal and backing stems. ':'';
+    summary.textContent='How we measured '+name+' with Andrum 1.12.2';
     const prep=document.createElement('p');
-    prep.textContent=source+D.preparation;
-    setup.textContent='The vocal and playback gain stay fixed. Only the backing goes through Andrum. We set Output to +'+settings.output.toFixed(2)+' dB, then measured the resulting mix. The fader lowers the entire backing by '+D.duckDb.toFixed(2)+' dB. For the processed mix we set Clarity to '+settings.target+'%, Max cut to '+settings.depth+' dB and the focus range to '+settings.focuslo+'–'+settings.focushi+' Hz. The render compensates for '+settings.lookahead+' ms of lookahead.';
-    measure.textContent='We measured each backing against the same '+instrument+' with Andrum’s meter. Clarity estimates how much of the vocal comes through while both parts play. The fader and Andrum readings were '+clarity.ducked.toFixed(2)+'% and '+clarity.andrum.toFixed(2)+'%. The '+stem+' column shows how much the backing’s integrated loudness changed over the whole excerpt, in loudness units (LU). With Andrum, the backing is '+Math.abs(diff).toFixed(1)+' LU louder than with the fader down. The graph shows the cuts before Output gain.';
+    prep.textContent=['ferry','city'].includes(id)
+      ? 'We made this scene with original narration and music generated separately in Sound. We edited and mixed them before comparing the three versions.'
+      : 'We separated the voice and backing from two aligned mixes of our earlier '+(id==='studio'?'studio demo':'Suno song')+' and rebalanced them. Some sound can bleed between the parts.';
+    setup.textContent='Only the backing goes through Andrum. We used “'+D.preset+'” at '+settings.target+'% Clarity, with a '+settings.depth+' dB maximum cut and 0 dB Output. The fader version lowers the whole backing by '+D.duckDb.toFixed(1)+' dB to match the processed clarity reading.';
+    measure.textContent='We averaged the meter at 30 frames per second while the voice was active, using the same voice for each pass. Clarity is Andrum’s estimate. The LU figures compare integrated backing loudness with the original over the entire clip, including pauses.';
     notes.replaceChildren(summary,prep,setup,measure);
   }
   function selectDemo(slug,play=true) {
-    if(id===slug){if(play){setTour(false);player.seek(0);player.play();}return;}
+    drag=null;
+    if(id===slug){if(play){player.seek(0);player.play();}return;}
     cancelAnimationFrame(frame);
-    setTour(false);
     id=slug;
     D=library[id];
     desc={...vocal,...descriptions[id]};
@@ -158,8 +232,12 @@
     if(play)player.play();
     else render(player.state);
   }
-  all('[data-demo]').forEach(b=>b.onclick=()=>selectDemo(b.dataset.demo));
-  $('#jump').onclick=()=>{setTour(false);player.seek(desc.cue);player.play();};
+  all('[data-demo]').forEach(b=>{
+    const item=descriptions[b.dataset.demo];
+    b.setAttribute('aria-label','Play '+item.label+' · '+item.name);
+    b.onclick=()=>selectDemo(b.dataset.demo);
+  });
+  $('#jump').onclick=()=>{player.seek(desc.cue);player.play();};
 
   // Recorded 30 Hz data. Each column spans all bands, low at the bottom.
   const canvas=$('#cuts'), needle=$('.needle'), scrub=$('#scrub'), probe=$('#probe');
@@ -184,7 +262,7 @@
     g.putImageData(image,0,0);
     canvas.setAttribute('aria-label',{
       untouched:'Original mix. No reduction anywhere on the track.',
-      ducked:'Fader down. The entire '+desc.bed.toLowerCase()+' track is '+D.duckDb+' dB lower throughout the recording.',
+      ducked:'Fader down. The entire '+desc.bed.toLowerCase()+' track is '+D.duckDb.toFixed(1)+' dB lower throughout the recording.',
       andrum:'Andrum. Reductions in the '+desc.bed.toLowerCase()+' track follow the '+desc.key.toLowerCase()+'.'
     }[way]);
   }
@@ -199,17 +277,67 @@
     probe.style.left=Math.max(4,Math.min(rect.width-probe.offsetWidth-5,x*rect.width-probe.offsetWidth/2))+'px';
     probe.style.top=y<.29?'73%':'6%';
   }
-  scrub.onpointermove=inspect;scrub.onpointerdown=inspect;
-  scrub.onpointerleave=scrub.onpointercancel=()=>{probe.hidden=true;};
-  scrub.oninput=()=>{setTour(false);player.seek(Math.min(D.loop-.01,Number(scrub.value)));};
+  // Preview drags on both timelines. Only seek on release so scrolling past the map
+  // never starts playback and a single swipe cannot restart the audio dozens of times.
+  const bounded=t=>Math.max(0,Math.min(D.loop-.01,t));
+  for(const slider of [seek,scrub]){
+    const position=e=>{
+      const rect=slider.getBoundingClientRect();
+      return bounded((e.clientX-rect.left)*D.loop/rect.width);
+    };
+    slider.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0||drag)return;
+      e.preventDefault();
+      slider.focus({preventScroll:true});
+      slider.setPointerCapture(e.pointerId);
+      drag={pointer:e.pointerId,time:position(e)};
+      if(slider===scrub)inspect(e);
+      progress(true);
+    };
+    slider.onpointermove=e=>{
+      if(slider===scrub&&e.isPrimary)inspect(e);
+      if(drag?.pointer!==e.pointerId)return;
+      drag.time=position(e);
+      progress(true);
+    };
+    slider.onpointerup=e=>{
+      if(drag?.pointer!==e.pointerId)return;
+      drag=null;
+      if(e.pointerType==='touch')probe.hidden=true;
+      player.seek(position(e));
+      if(slider===scrub)player.play();
+    };
+    slider.onpointercancel=slider.onlostpointercapture=e=>{
+      if(drag?.pointer!==e.pointerId)return;
+      drag=null;
+      probe.hidden=true;
+      progress(true);
+    };
+    slider.oninput=()=>{if(!drag)player.seek(bounded(slider.valueAsNumber));};
+    slider.setAttribute('aria-keyshortcuts','Space Enter ArrowRight ArrowLeft');
+    slider.onkeydown=e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey||drag)return;
+      if(e.key===' '||e.key==='Enter'){
+        e.preventDefault();
+        if(!e.repeat)player.toggle();
+        return;
+      }
+      const direction={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];
+      if(direction){
+        e.preventDefault();
+        player.seek(bounded(player.time()+direction*(e.shiftKey?5:1)));
+      }
+    };
+  }
+  scrub.onpointerleave=()=>{probe.hidden=true;};
   function showSpectrum(){
     const active=player.playing&&!keepEditor&&!motion.matches;
     topButton.classList.toggle('tracking',active);
-    topButton.setAttribute('aria-label',active?'Show the plug-in instead of the song spectrum':'See the Andrum 1.12.1 interface in motion');
+    topButton.setAttribute('aria-label',active?'Show the plug-in instead of the live spectrum':'See the Andrum 1.12.1 interface in motion');
   }
   topButton.onclick=()=>{
     if(topButton.classList.contains('tracking')){keepEditor=true;showSpectrum();return;}
-    enlarge('vocal');
+    enlarge('film');
   };
 
   function plane(n,alpha) {
@@ -274,15 +402,15 @@
     const x=t/D.loop*w;
     if(t>0){g.globalCompositeOperation='source-atop';g.fillStyle='#09081399';g.fillRect(x,0,w-x,h);g.globalCompositeOperation='source-over';g.fillStyle='#fff';g.fillRect(x,0,1.5,h);}
   }
-  function showDock(){dock.hidden=playerVisible||!player.playing||!centralVisible;}
+  function showDock(){dock.hidden=playerVisible||readingsVisible||(!played&&!player.loading);}
   function progress(refresh) {
-    const t=player.time();
-    if(guided && player.playing && player.passage!==player.way){
-      player.way=player.passage;
+    const now=player.time(),t=drag?.time??now;
+    if(player.playing&&player.passage!==shownWay){
       render(player.state);
       return;
     }
     const secs=Math.floor(t);
+    if(!refresh&&motion.matches&&Math.floor(previousTime)===secs)return;
     if(refresh||Math.floor(previousTime)!==secs){
       $('#elapsed').textContent=clock(secs);
       scrub.setAttribute('aria-valuetext',secs+' of '+Math.floor(D.loop)+' seconds');
@@ -293,16 +421,22 @@
 
     needle.style.left=(100*t/D.loop)+'%';
     if(playerVisible || refresh)transport(t,refresh);
-    if(!motion.matches || refresh)spectrum(motion.matches?D.rest:t,player.way);
+    if(!motion.matches)spectrum(now,shownWay);
   }
   function loop(){
     if(!player.playing)return;
     progress(false);
     cancelAnimationFrame(frame);frame=requestAnimationFrame(loop);
   }
-  function setTour(on){guided=on;tour.setAttribute('aria-pressed',on);tour.lastChild.textContent=on?' Stop comparison':' Compare the same phrase';}
+  function setTour(on){
+    if(tour.getAttribute('aria-pressed')===String(on))return;
+    tour.setAttribute('aria-pressed',on);
+    tour.lastChild.textContent=on?' Stop comparison':' Compare the same phrase';
+  }
   function setPlay(b,on){$('use',b).setAttribute('href',on?'#i-pause':'#i-play');}
   function render(s) {
+    shownWay=s.way;
+    setTour(s.comparing);
     if(s.playing)played=true;
     if(!s.playing)keepEditor=false;
     showSpectrum();
@@ -312,36 +446,44 @@
     all('[data-way]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.way===s.way));
     all('[data-hear]').forEach(b=>{
       const sel=b.dataset.hear===s.way;
-      b.setAttribute('aria-pressed',sel);setPlay(b,sel&&s.playing);
-      b.setAttribute('aria-label',(s.playing&&sel?'Pause ':'Play ')+ways[b.dataset.hear]);
+      const [clarity,level]=all('b',b);
+      b.setAttribute('aria-pressed',sel);setPlay(b,sel&&(s.playing||s.loading));
+      const action=sel&&s.loading?'Cancel loading ':sel&&s.playing?'Pause ':'Play ';
+      b.setAttribute('aria-label',action+ways[b.dataset.hear]+', clarity '+clarity.textContent+', '+desc.bed+' level '+level.textContent);
     });
     all('[data-play]').forEach(b=>{setPlay(b,s.playing||s.loading);b.setAttribute('aria-label',s.loading?'Cancel loading':s.playing?'Pause demo':'Play demo');});
-    $('.mode').textContent=ways[s.way];$('#explain').textContent=desc[s.way];
-    $('#status').textContent=guided&&s.playing?(1+Object.keys(ways).indexOf(s.way))+' of 3 · '+ways[s.way]:s.loading?'Loading audio…':s.playing?ways[s.way]+' · Playing':played?'Paused · '+ways[s.way]:'Crowded starting mix';
+    $('.mode').textContent=ways[s.way];
+    if($('#explain').textContent!==desc[s.way])$('#explain').textContent=desc[s.way];
+    const status=s.comparing&&s.playing?(1+Object.keys(ways).indexOf(s.way))+' of 3':
+      s.loading?'Loading audio…':s.error?'Playback failed':s.playing?'Playing':played?'Paused':'Ready';
+    const label=status+' · '+ways[s.way];
+    if($('#status').textContent!==label)$('#status').textContent=label;
     $('.error').hidden=!s.error;$('.error').textContent=s.error||'';
-    if(s.error||(!s.playing&&!s.loading&&guided))setTour(false);
     progress(true);showDock();
     cancelAnimationFrame(frame);if(s.playing)frame=requestAnimationFrame(loop);
   }
-  all('[data-way]').forEach(b=>b.onclick=()=>{setTour(false);player.setWay(b.dataset.way);});
+  all('[data-way]').forEach(b=>b.onclick=()=>player.setWay(b.dataset.way));
   all('[data-hear]').forEach(b=>b.onclick=()=>{
-    setTour(false);
-    if(player.way===b.dataset.hear&&player.playing)player.pause();
+    if(shownWay===b.dataset.hear&&(player.playing||player.loading))player.pause();
     else {player.setWay(b.dataset.hear);player.play();}
   });
   all('[data-play]').forEach(b=>b.onclick=()=>player.toggle());
-  $('#stop').onclick=()=>{setTour(false);player.pause();player.seek(0);};
-  seek.addEventListener('input',()=>{setTour(false);player.seek(Math.min(D.loop-.01,Number(seek.value)));});
+  $('#stop').onclick=e=>{
+    played=false;
+    player.pause();
+    player.seek(0);
+    if(e.detail===0)$('.transport [data-play]').focus();
+  };
   tour.onclick=()=>{
-    if(guided){setTour(false);player.pause();return;}
-    player.pause();setTour(true);player.compare(desc.cue,desc.phrase);
+    if(player.phrase)player.pause();
+    else player.compare(desc.cue,desc.phrase);
   };
   if('IntersectionObserver' in window){
-    new IntersectionObserver(([e])=>{centralVisible=!e.isIntersecting;showDock();},{rootMargin:'0px 0px -110px 0px'}).observe($('.readings'));
+    new IntersectionObserver(([e])=>{readingsVisible=e.isIntersecting;showDock();},{rootMargin:'-70px 0px -110px 0px'}).observe($('.readings'));
     new IntersectionObserver(([e])=>{graphVisible=e.isIntersecting;if(graphVisible)progress(true);}).observe(graph);
     new IntersectionObserver(([e])=>{playerVisible=e.isIntersecting;showDock();if(playerVisible)progress(true);},{rootMargin:'-70px 0px 0px'}).observe($('.transport'));
   }
-  motion.addEventListener?.('change',()=>{showSpectrum();progress(true);});
+  motion.addEventListener?.('change',()=>{video.loop=!motion.matches;showSpectrum();progress(true);});
   let resize;
   window.addEventListener('resize',()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(()=>{alignStage();progress(true);});});
   alignStage();selectDemo(Object.keys(descriptions)[0],false);

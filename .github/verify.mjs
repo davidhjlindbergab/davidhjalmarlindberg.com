@@ -22,12 +22,6 @@ for (const feed of globSync('*/latest.json')) {
   check(JSON.parse(read(feed)).version, feed + ' is missing a version');
 }
 
-// Verify the published installers without running them.
-for (const line of read('andrum/download/SHA256.txt').trim().split(/\r?\n/)) {
-  const [hash, name] = line.split(/\s+/);
-  check(hash === digest('andrum/download/' + name), 'Andrum checksum mismatch for ' + name);
-}
-
 // Use exact casing even on case-insensitive developer volumes.
 const files = new Set(globSync('**/*', { exclude: ['node_modules/**'] }));
 const targets = new Set();
@@ -48,6 +42,104 @@ function reference(from, value) {
     }
   }
   return url;
+}
+
+// Keep older releases on disk, but only advertise and checksum the active pair.
+function checkInstallers(links, metadata) {
+  const apps = metadata.filter(item => item?.['@type'] === 'SoftwareApplication' && item.name === 'Andrum');
+  const version = apps[0]?.softwareVersion;
+  if (apps.length !== 1 || !/^\d+\.\d+\.\d+$/.test(version)) {
+    errors.push('Andrum needs one SoftwareApplication JSON-LD version');
+    return;
+  }
+  check(JSON.parse(read('andrum/latest.json')).version === version, 'Andrum update feed must match the installers');
+  const names = ['macOS.dmg', 'Windows-Setup.exe'].map(suffix => 'Andrum-' + version + '-' + suffix);
+  const root = origin + '/andrum/download/';
+  const linked = new Set(links.filter(url => /\.(dmg|exe)$/i.test(url.pathname)).map(url => url.origin + url.pathname));
+  check(linked.size === names.length && names.every(name => linked.has(root + name)),
+    'Andrum installer URLs must match version ' + version);
+  check(links.some(url => url.origin + url.pathname === root + 'SHA256.txt'), 'Andrum needs its checksum link');
+  const lines = read('andrum/download/SHA256.txt').trim().split(/\r?\n/);
+  const hashes = new Map(lines.map(line => {
+    const [hash, name] = line.split(/\s+/);
+    return [name, hash];
+  }));
+  check(lines.length === names.length && names.every(name => hashes.has(name)),
+    'Andrum checksum inventory must match both installers for ' + version);
+  for (const name of names) {
+    const file = 'andrum/download/' + name;
+    check(files.has(file) && hashes.get(name) === digest(file), 'Missing installer or checksum mismatch for ' + name);
+  }
+}
+
+// Walk the MPEG-1 Layer III frames so missing tails and HTML saved as MP3s fail offline.
+function mp3Timeline(file) {
+  const bytes = readFileSync(file);
+  let offset = 0, rate = 0, frames = 0;
+  if (bytes.toString('ascii', 0, 3) === 'ID3') {
+    // ID3v2 sizes use the low seven bits of each byte.
+    offset = 10 + bytes.subarray(6, 10).reduce((size, value) => size * 128 + (value & 127), 0);
+  }
+  const bitrates = [0,32,40,48,56,64,80,96,112,128,160,192,224,256,320];
+  while (offset + 4 <= bytes.length) {
+    const header = bytes[offset + 2];
+    const kbps = bitrates[header >> 4];
+    const hz = [44100, 48000, 32000][(header >> 2) & 3];
+    if (bytes[offset] !== 255 || (bytes[offset + 1] & 254) !== 250 ||
+        !kbps || !hz || (rate && hz !== rate)) return null;
+    rate = hz;
+    offset += Math.floor(144000 * kbps / hz) + ((header >> 1) & 1);
+    frames++;
+  }
+  return frames && offset === bytes.length ? { rate, frames } : null;
+}
+
+function checkSessions(slugs) {
+  const file = 'andrum/assets/data/sessions.js';
+  const assignment = read(file).trim().match(/^window\.ANDRUM_SESSIONS\s*=\s*(\{[\s\S]*\})\s*;?$/);
+  if (!assignment || !targets.has(file)) {
+    errors.push('Andrum must load sessions.js with a window.ANDRUM_SESSIONS assignment');
+    return;
+  }
+  const sessions = JSON.parse(assignment[1]); // Treat the embedded data as JSON. Never evaluate it.
+  const keys = Object.keys(sessions);
+  check(keys.length > 0 && slugs.length === keys.length && keys.every(key => slugs.includes(key)),
+    'Andrum demo buttons and session IDs must match one to one');
+  for (const slug of keys) {
+    if (!/^[\w-]+$/.test(slug)) {
+      errors.push('Invalid Andrum demo ID');
+      continue;
+    }
+    const { rows, bands, data, lead, loop, rate, clarity, musicDrop, settings, wave, duckDb } = sessions[slug];
+    check(bands === 61 && Math.abs(rows - loop * rate) < 0.01 && Array.isArray(wave) &&
+      wave.length > 0 && wave.every(x => Number.isInteger(x) && x >= 0 && x <= 255),
+      'Invalid Andrum display data for ' + slug);
+    check([clarity?.without, clarity?.ducked, clarity?.andrum].every(x => Number.isFinite(x) && x >= 0 && x <= 100) &&
+      Math.round(clarity.ducked) === Math.round(clarity.andrum) &&
+      Number.isFinite(musicDrop?.andrum) && Math.abs(musicDrop?.ducked - duckDb) < 0.001 &&
+      settings?.output === 0, 'Andrum comparison and gain labels must match the renders for ' + slug);
+    const decoded = Buffer.from(typeof data === 'string' ? data : '', 'base64');
+    check(Number.isSafeInteger(rows) && rows > 0 && Number.isSafeInteger(bands) && bands > 0 &&
+      decoded.length === 3 * rows * bands && decoded.toString('base64') === data,
+      'Andrum ' + slug + ' needs three complete base64 spectrum planes');
+    const mixes = new Set();
+    let first;
+    for (const way of ['untouched', 'turned-down', 'andrum']) {
+      const path = 'andrum/assets/audio/' + slug + '/listen-' + way + '.mp3';
+      if (!files.has(path) || !statSync(path).isFile()) {
+        errors.push('Missing Andrum recording ' + path);
+        continue;
+      }
+      const timeline = mp3Timeline(path);
+      first ??= timeline;
+      check(timeline && timeline.rate === first.rate && timeline.frames === first.frames &&
+        Number.isFinite(lead) && lead >= 0 && Number.isFinite(loop) && loop > 0 &&
+        timeline.frames * 1152 >= (lead + loop) * timeline.rate,
+        path + ' must contain complete MP3 frames on the same timeline as the other mixes');
+      mixes.add(digest(path));
+    }
+    check(mixes.size === 3, 'Andrum ' + slug + ' needs three distinct mixes');
+  }
 }
 
 function checkGallery(name, links, page) {
@@ -105,15 +197,17 @@ for (const route of routes) {
   if (route !== 'andrum') check(!retired.test(portfolio), file + ' still promotes a retired product');
 
   // Inspect the static, quoted HTML attributes used in this repository.
-  const links = [], stills = [], canonicals = [];
+  const links = [], stills = [], canonicals = [], demos = [], metadata = [];
   const markup = page.replace(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi, (_, tag, body) => {
-    if (/application\/(?:ld\+)?json/i.test(tag)) JSON.parse(body);
+    if (/application\/ld\+json/i.test(tag)) metadata.push(JSON.parse(body));
+    else if (/application\/json/i.test(tag)) JSON.parse(body);
     else if (body.trim()) new Script(body, { filename: file });
     return tag;
   });
   for (const [, tag, attrs] of markup.matchAll(/<([\w-]+)\b((?:"[^"]*"|'[^']*'|[^'">])*)>/g)) {
     const a = Object.fromEntries([...attrs.matchAll(/\s([\w-]+)\s*=\s*(["'])(.*?)\2/gs)]
       .map(([, key, , value]) => [key, value]));
+    if (tag === 'button' && 'data-demo' in a) demos.push(a['data-demo']);
     if (a.href !== undefined) {
       const url = reference(file, a.href);
       if (tag === 'link' && a.rel === 'canonical') canonicals.push(a.href);
@@ -144,6 +238,10 @@ for (const route of routes) {
     check(sitemap.includes('<loc>' + canonical + '</loc>'), canonical + ' missing from sitemap.xml');
   }
   if (galleries[route]) checkGallery(route, stills, page);
+  if (route === 'andrum') {
+    checkInstallers(links, metadata);
+    checkSessions(demos);
+  }
   if (route === 'sacred-sauna') {
     check(page.includes('<h1 id="title">Sauna Ceremony</h1>') &&
       new Set(stills.map(url => url.pathname)).size === 4, 'Check Sauna Ceremony title and photos');
@@ -199,5 +297,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   const imageCount = Object.values(galleries).reduce((sum, count) => sum + count, 0);
-  console.log('Verified', routes.length, 'routes,', targets.size, 'local targets,', imageCount, 'gallery images, four 60 fps films, software links, scripts, feeds and Andrum checksums.');
+  console.log('Verified', routes.length, 'routes,', targets.size, 'local targets,', imageCount, 'gallery images, four 60 fps films, software links, scripts, feeds, Andrum installers and listening tests.');
 }

@@ -231,6 +231,7 @@ footer{gap:28px;padding-block:40px}.signature{flex-wrap:wrap;font-size:13px}.doc
 .grid{background:repeating-linear-gradient(to bottom,#ffffff14 0 1px,transparent 1px 20%),repeating-linear-gradient(to right,#ffffff16 0 1px,transparent 1px 26.738%)}
 .needle{position:absolute;top:0;bottom:0;left:0;width:1.5px;background:#fff;box-shadow:0 0 4px #f8eaff88}
 #scrub{appearance:none;opacity:0;cursor:crosshair;margin:0}
+#seek,#scrub{touch-action:pan-y pinch-zoom}
 #probe{white-space:nowrap;position:absolute;top:6%;padding:5px 9px;border-radius:7px;background:#06050eee;border:1px solid #e8caff33;color:#fff;pointer-events:none;font-size:12px;font-variant-numeric:tabular-nums}
 .map .axis{margin:10px 0 0 52px;font-size:12px;display:grid;grid-template-columns:repeat(3,26.74%) auto auto;color:#a6a4b1}
 .map .axis span:last-child{text-align:right}
@@ -359,3 +360,14 @@ h1{letter-spacing:-.043em;font-weight:550}
 .guided .repeat-icon{width:17px;height:17px}
 .guided[aria-pressed=false] .led,.guided[aria-pressed=true] .repeat-icon{display:none}
 .guided[aria-pressed=true] .led{width:9px;height:9px;border-radius:2px}
+
+/* Keep each listening test reachable when the six names outgrow the transport. */
+@media (min-width:601px) and (max-width:1050px){
+  .desk-top{display:block;padding:0 20px}
+  .desk-top h2{padding:16px 0 4px}
+  .examples{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+  .examples button{justify-content:center;min-height:44px}
+}
+@media (max-width:600px){
+  .examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}
+}

@@ -52,6 +52,16 @@ The offline check cannot establish browser behavior or the health of live servic
   for frame numbering. Keep private messages, presentations, source images and videos,
   signing keys, credentials, local profiles and real customer exports out of Git.
 - The Andrum binaries named in `andrum/download/SHA256.txt` ship with the checkout.
+  Restore both installers with their checksums, andrum/index.html and
+  andrum/latest.json at the same revision. The feed contains only the version.
+  The Mac disk image is signed and notarized. The Windows setup file is unsigned.
+  The six Andrum listening tests require andrum/assets/data/sessions.js, the
+  three stereo MP3s under each assets/audio subfolder and both player scripts.
+  Restore the CSS and product images alongside them. The 48 kHz recordings
+  include a 0.5 second wraparound pad at each end. The playback data has three
+  planes of 61 bands. Keep the matching cache versions in the HTML and player.
+  No raw voices, project files or account access are needed to serve the demos.
+  Check all mixes and the comparison button locally with network access blocked.
   Other product releases and hosted videos may live outside Git. Keep a separate
   release inventory with the original URLs, tags and trusted SHA-256 digests.
   Retrieve a missing external asset from its recorded release and compare
