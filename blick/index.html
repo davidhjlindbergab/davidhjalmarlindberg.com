@@ -1,1 +1,21 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://blickcolor.com/"><link rel="canonical" href="https://blickcolor.com/"><title>Blick Color</title><script>location.replace("https://blickcolor.com/"+location.search+location.hash)</script></head><body><a href="https://blickcolor.com/">Visit Blick Color</a></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="refresh" content="0;url=https://blickcolor.com/">
+<link rel="canonical" href="https://blickcolor.com/">
+<title>Blick</title>
+<script>
+  const target = new URL('https://blickcolor.com/');
+  target.search = location.search;
+  for (const key of [...target.searchParams.keys()]) {
+    if (/^utm_/i.test(key)) target.searchParams.delete(key);
+  }
+  target.hash = location.hash;
+  location.replace(target.href);
+</script>
+</head>
+<body><a href="https://blickcolor.com/">Visit Blick</a></body>
+</html>
