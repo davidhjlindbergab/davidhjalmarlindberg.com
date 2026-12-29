@@ -142,19 +142,21 @@ img { display: block; width: 100%; height: auto }
 .home .masthead, .story .masthead { position: absolute; inset: 0 0 auto; color: var(--ink) }
 .cinema {
   position: relative;
+  height: 100vh;
   height: 100svh;
-  min-height: 490px;
+  min-height: 280px;
   isolation: isolate;
   overflow: clip;
   background: #070808;
 }
 #opening {
   position: absolute;
+  inset: 0;
   height: 100%;
   width: 100%;
   object-fit: cover;
   object-position: 54% 40%;
-  z-index: -2;
+  z-index: 0;
 }
 .cinema::before {
   content: "";
@@ -163,16 +165,20 @@ img { display: block; width: 100%; height: auto }
   background: linear-gradient(90deg, #080809aa, #10101251 36%, transparent 64%),
               linear-gradient(180deg, #050506a5, transparent 27%, transparent 48%, #08070633 65%, #070705c4 100%);
   transition: opacity .65s;
-  z-index: -1;
+  z-index: 1;
+  pointer-events: none;
 }
 .overture {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  pointer-events: none;
   display: flex;
-  height: 100%;
   align-items: flex-end;
-  align-items: last baseline;
   justify-content: space-between;
   gap: 2vw;
-  padding-bottom: max(34px,9svh);
+  padding-bottom: 36px;
+  padding-bottom: max(34px,9svh,env(safe-area-inset-bottom));
 }
 .role {
   font-size: clamp(15px,1.3vw,24px);
@@ -184,7 +190,7 @@ img { display: block; width: 100%; height: auto }
   white-space: nowrap;
   margin-right: max(0px,50% - 45.1vw);
 }
-.playback { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom }
+.playback { position: absolute; inset: 0; z-index: 2; appearance: none; width: 100%; height: 100%; touch-action: pan-y pinch-zoom }
 .playback:focus-visible { outline-offset: -5px }
 .playback:focus-visible::after {
   content: attr(aria-label);
@@ -210,13 +216,15 @@ img { display: block; width: 100%; height: auto }
   .round:hover, .product-link:hover { background-color: #ffffff29; border-color: #fff }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .overture { animation: emerge .9s var(--ease) }
   @keyframes emerge { from { opacity: .6; transform: translateY(16px) } }
   @keyframes appear { from { opacity: .2; transform: translateY(8px) } }
 }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (min-width: 761px) {
+  .overture { animation: emerge .9s var(--ease) }
+}
 @media (max-aspect-ratio: 1/1) {
   #name { font-size: min(15vw,13.4svh) }
-  .overture { padding-bottom: max(7svh,env(safe-area-inset-bottom)) }
+  .overture { padding-bottom: max(7svh,calc(20px + env(safe-area-inset-bottom))) }
   .cinema::before { background: linear-gradient(#060603aa, transparent 26%, #0c08080a 39%, #0c090736 50%, #0b0908a8 80%, #080705e6) }
 }
 @media (max-width:760px) {
@@ -232,9 +240,8 @@ img { display: block; width: 100%; height: auto }
   #opening:not(.ready) { object-position: 62% 40% }
 }
 @media (max-height:520px) and (orientation:landscape) {
-  .cinema { min-height: 370px }
   #name { font-size: min(15vw,15.5svh) }
-  .overture { padding-bottom: 7svh }
+  .overture { padding-bottom: max(7svh,calc(12px + env(safe-area-inset-bottom))) }
   .role { font-size: min(2.95vw,13px) }
 }
 
