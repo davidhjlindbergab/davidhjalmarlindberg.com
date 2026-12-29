@@ -183,6 +183,10 @@ for (const route of routes) {
   }
 }
 
+for (const file of ['blick/index.html', 'blick/buy/index.html', 'blick/download/index.html', 'blick/thanks/index.html']) {
+  check(!/Blick Color/i.test(read(file)), file + ' needs the short Blick name');
+}
+
 for (const file of targets) {
   if (!file.endsWith('.css')) continue;
   const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '');
