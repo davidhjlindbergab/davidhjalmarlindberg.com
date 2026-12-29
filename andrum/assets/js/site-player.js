@@ -62,9 +62,10 @@
     get playing() { return this.session !== null; }
 
     get state() {
+      const time = this.time(); // Updates the audible passage, even between animation frames.
       return {
-        way: this.way, playing: this.playing, loading: this.loading, error: this.error,
-        time: this.time(), duration: this.duration
+        way: this.passage, comparing: !!this.phrase, playing: this.playing,
+        loading: this.loading, error: this.error, time, duration: this.duration
       };
     }
 
@@ -83,14 +84,18 @@
       return (s.offset + s.elapsed) % this.duration;
     }
 
+    _cancelLoad() {
+      this.controller?.abort();
+      this.controller = null;
+      this.pending = null;
+    }
+
     select(demo, audio, base) {
       // Keep the output clock and crossfade ramps. Retire the old loads before
       // asking for a different arrangement, even on a slow mobile connection.
       ++this.request;
       this._stop();
-      this.controller?.abort();
-      this.controller = null;
-      this.pending = null;
+      this._cancelLoad();
       this.buffers = null;
       this.loading = false;
       this.error = null;
@@ -105,20 +110,20 @@
     async _read(way) {
       const encoded = this.audio[way] || this.audio[files[way]];
       if (encoded) return unpack(encoded);
-      const response = await fetch(this.base + files[way], {signal:this.controller.signal});
+      const response = await fetch(this.base + files[way] + "?v=1122", {signal:this.controller.signal});
       if (!response.ok) throw new Error("Missing audio for " + way);
       return response.arrayBuffer();
     }
 
-    // Keep a single decode job even if a visitor cancels and immediately presses play again.
+    // A canceled decode can finish after a retry. Only the current request owns the buffers.
     _load(ctx) {
       if (this.buffers) return Promise.resolve(this.buffers);
       if (!this.pending) {
-        this.controller?.abort();
         const owner = this.controller = new AbortController();
         const length = this.lead + this.duration;
         const decode = async way => {
           const bytes = await this._read(way);
+          if (owner.signal.aborted) throw new Error("Audio load canceled");
           const buffer = await new Promise((resolve, reject) => {
             const result = ctx.decodeAudioData(bytes, resolve, reject);
             if (result) result.then(resolve, reject);
@@ -131,16 +136,30 @@
             if (!this.disposed && owner === this.controller) this.buffers = buffers;
             return buffers;
           })
-          .finally(() => { if (owner === this.controller) this.pending = null; });
+          .catch(error => {
+            owner.abort(); // Stop sibling downloads after a timeout or missing file.
+            throw error;
+          })
+          .finally(() => {
+            if (owner === this.controller) {
+              this.pending = null;
+              this.controller = null;
+            }
+          });
       }
       return this.pending;
     }
 
     compare(offset, seconds) {
-      this.pause();
+      if (this.playing) this.pause();
       this.position = offset;
       this.way = 'untouched';
       this.phrase = seconds;
+      if (this.loading) {
+        // The in-flight play request will start at this cue with the same recordings.
+        this.onChange(this.state);
+        return;
+      }
       return this.play();
     }
 
@@ -152,10 +171,10 @@
       return ways[Math.min(2, Math.floor(group.elapsed / group.phrase))];
     }
 
-    _start() {
+    _start(delay = 0.03) {
       const ctx = this.context;
       const master = ctx.createGain();
-      const start = ctx.currentTime + 0.03;
+      const start = ctx.currentTime + delay;
       const group = { start, phrase: this.phrase, offset: this.position, elapsed: 0, switched: start, master, tracks: [] };
       master.gain.setValueAtTime(0, start);
       master.gain.linearRampToValueAtTime(1, start + fade);
@@ -253,6 +272,7 @@
         this._start();
       } catch (error) {
         if (request !== this.request) return false;
+        this._cancelLoad();
         this.phrase = 0;
         this.error = !Audio ? "This browser doesn’t support Web Audio."
           : "The demo couldn’t start. Press Play to retry.";
@@ -276,7 +296,9 @@
       if (!this.playing && !this.loading) return;
       ++this.request;
       this.position = this.time();
+      this.way = this.passage;
       this.phrase = 0;
+      if (this.loading) this._cancelLoad();
       this.loading = false;
       this._stop();
       this._rest();
@@ -294,8 +316,7 @@
     setWay(way) {
       if (!ways.includes(way)) return;
       if (this.phrase) {
-        this.way = way;
-        this.seek(this.time());
+        this.seek(this.time(), way);
         return;
       }
       if (this.way === way) return;
@@ -315,13 +336,15 @@
       this.onChange(this.state);
     }
 
-    seek(seconds) {
+    seek(seconds, way = this.passage) {
       if (!Number.isFinite(seconds)) return;
+      this.way = way;
       this.phrase = 0;
       this.position = Math.max(0, seconds) % this.duration;
       if (this.playing) {
         this._stop();
-        this._start();
+        // Fade in under the retiring group rather than inserting a gap on each seek.
+        this._start(0.003);
       }
       this.onChange(this.state);
     }
