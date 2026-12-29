@@ -1,31 +1,53 @@
 # davidhjalmarlindberg.com
 
-The website of David Hjalmar Lindberg: the front page, a page for each project, and product pages for Andrum (`/andrum/`) and Blick (`/blick/`, with four pages under it).
+David Hjalmar Lindberg’s portfolio is served directly from the repository root.
+There is no build or package installation.
 
-Plain HTML, CSS and JavaScript with no build step. Served by GitHub Pages from the root of `main`; `CNAME` holds the custom domain.
+- Verify a checkout with Bash and Node 24 by running `bash .github/verify.sh`.
+- For a local preview run `python3 -m http.server 4182 --bind 127.0.0.1` and visit
+  [the portfolio](http://127.0.0.1:4182/). Use a web server because paths start at the site root.
+- [Design and asset notes](DESIGN.md) describe the portfolio. See [recovery](.github/RECOVERY.md)
+  for setup, checks, other services, release triggers and rollback.
+- GitHub Pages serves the root of `main`. Keep the domain in `CNAME`, preserve `.nojekyll`
+  and check remote history before and after editing. The online editor can publish changes.
+  The existing auto-merge workflow targets branches starting with `claude/`.
 
 ## Pages
 
-- **Front page** (`index.html`): it opens on "I build worlds." set exactly as wide as the page, with "Film, art, music, software" and one sentence under it. Then twelve projects in the order Nakãya, Andrum, Blick, Sortopus (called Ordna until 8 Dec 2026), Pilka, Avicii, TESTAMENT, DINOS, Norrsken, Aware App, Talks, Music. Each links to its page. Ordna took Fladder's place on 30 Nov 2026, at David's request; its picture is `img/work/ordna.webp`. Pilka joined on 2 Dec 2026. Fladder was on the page from 2 to 8 Dec 2026 and is gone (see "Fladder: taken off the site"). A grid with an odd number of projects sets its last one across both columns (`.project-grid > .project:last-child:nth-child(odd)` in `style.css`).
-- **Project pages**: `nakaya/`, `avicii/`, `testament/`, `dinos/`, `norrsken/`, `aware/`, `talks/` and `dj/`, each an `index.html`. The film was called The Last Testament until 1 Dec 2026, when David renamed it TESTAMENT (written in capitals) and gave the page its story; `the-last-testament/` only forwards to `testament/`, and the pictures keep their old paths (`img/last-testament/`, `img/work/last-testament.webp`). Andrum, Blick and Colobri link to their product pages.
-- **The pictures of Sortopus (Ordna until 8 Dec 2026) and Pilka** (`img/work/sortopus.webp`, `pilka.webp`, 2400 by 1500, made again on 2 Dec 2026 at David's request for "much nicer" covers): each app's mascot as the hero of one moment, not a screenshot of the window. Ordna's violet octopus throws golden file tiles into three folder cards; Pilka's fisher stands at the water with his line ringing it, beside what a shop sold in 14 days. The octopus is a 3D render made for this in Higgsfield (GPT Image 2.6) from the flat marks, in the material of Pilka's fisher (`pilka/images/fisher-cheer.jpg`, used as it is); the cards, lens, water and light are drawn in HTML and rendered at 1.5x. The compositions and renders are not in this repo. The same two pictures are on the front page and the Software page.
-- **Software** (`software/index.html`, called Plugins until 2 Dec 2026; `plugins/` sends a visitor there): Andrum, Blick, Sortopus and Pilka, each linking to its product page. Every page’s menu reads Selected work, Software, About, Contact; phones show the first two.
-- **One stylesheet** (`style.css`) and one script (`main.js`) for the front page, the project pages, the Plugins page, Privacy and `404.html`: a nearly black ground `#0c0c0b` with ink `#f5f5f7`, and apple.com's typography since 14 Nov 2026 (SF Pro on Apple devices, Inter elsewhere, Apple's sizes, weights 400 and 600, line heights and letter spacing; a 52px bar of blurred glass that stays at the top). David asked for it again after the switch of 1 Nov was undone the same day; the product pages keep their own looks. Image corners come from `--radius` (tiles) and `--radius-lg` (full-width images), both 16px on phones. `DESIGN.md` describes the design language: colours, type sizes, components, motion and what not to do.
-- **The dark** (13 Nov 2026): every page is dark. David first had words on paper and pictures in the dark, then asked to "remove the white completely and only have the dark gradients". The ground is `#0c0c0b`, the text `#f4f3ef`; on the ground lie two very large, faint fields of light (`body::before`) that drift slowly and whose colours (`--glow-a`, `--glow-b`) change over two to three minutes, under a fine grain (`body::after`). Only print is on white. `DESIGN.md` has the values.
-  - The page grows a little darker as you scroll down from the header: the glow fades to 55% over the first screen (`deepen` in `style.css`, a scroll-driven animation; other browsers keep the glow as it is).
-  - The glow keeps time with the clock. Each page's `<head>` has a one-line script, right after the stylesheet, that sets `--t` to the seconds since midnight (UTC); the animations begin that far in (`animation-delay`). So the light is the same on every page and does not start over between pages. A page without the line simply starts the glow from its beginning.
-- **From page to page**: the pages dissolve into each other, and a project's picture travels from the front page to the top of its own page and back (`@view-transition` in `style.css`; `main.js` names the picture that was pressed). Browsers without view transitions just load the page.
-- **A page's opening**: its headline is pulled into focus once, like a shot. What moves on the site is light and focus, never position; with Reduce motion on, nothing moves and only the glow's colours change.
-- **Lines as wide as the page**: the front page's headline (class `fit`) and every page's e-mail address are set exactly as wide as the page: their size is the page's width divided by the width of their letters (5.19em and 12.19em in Helvetica Neue, in `style.css`). `main.js` measures the words in the visitor's own font, and as they now read, and passes the measure to the stylesheet (`--fit`, `--fit-left`), so the line also fits in Arial or after the headline has been edited. Keep the headline to one short line. Copy address, beside the address, copies it.
-- **Buttons** follow apple.com: 44px pills with 17px regular text, 17px apart. On the main site the links under a project's text are buttons (`.links`: the first filled, the rest outlined); the Andrum page's `.btn` and `.play` use the same size and text. On every pill (buttons and the Colobri page's chips) the words start and end exactly where the round ends meet the straight edge: the side padding is half the height, border included (a circle at an end, like the play dot, sits centred in that round end instead). Pills are as wide as their words, never stretched by the layout (no full-width or minimum-width buttons), so this holds everywhere. The site editor keeps it when it changes a pill's height.
-- **Images on hover**: on computers, a project's image on the front page and the Plugins page rests a touch darker and softer in colour. On hover the light comes first (0.6s) and the picture follows: it grows 3% over one second, starting gently and slowing to a stop (the `.project .image-frame img` rules in `style.css`). `will-change` keeps each picture on its own layer on the graphics card, so nothing is redrawn when the growth begins or ends. Phones and tablets always show the images in full. Measured on David's MacBook Pro on 14 Nov 2026: the hover runs at a steady 120 frames a second, and the images are light (the largest on the front page is 339 KB), so do not shrink them to make it smoother.
-- **The Plugins menu**: hovering Plugins rolls Andrum and Colobri down under it (`.menu` in every page's header). Touch screens go straight to the Plugins page.
+`index.html` opens with “I create worlds.” and “Creative Director | Filmmaker”
+over a silent 60 fps film. Select the film to pause or resume it. The work
+index has a responsive grid that resizes on scroll and a list view, with filters
+for nine projects and three software products. About and Contact keep the anchors
+`/#about` and `/#contact`. Each project has its own static page and next-project link.
+
+Nakãya includes 57 stills and The Human Testament includes 36. Each has an introduction,
+an untitled image sequence, an overview grid and a full-size viewer with shareable
+links such as `/nakaya/#frame-35`. Keep related shots close together in the HTML.
+
+The nine projects live at `/nakaya/`, `/testament/` (The Human Testament),
+`/dinos/`, `/sacred-sauna/` (Sauna Ceremony), `/avicii/`, `/norrsken/`, `/aware/`,
+`/talks/` and `/dj/`.
+The former film title still redirects from `/the-last-testament/`. The standalone
+Music page keeps the existing SoundCloud player. The portfolio pages, privacy
+page and 404 share `/style.css`, `/main.js` and `/stats.js`.
+
+`/software/` presents Andrum, Blick Color and Sortopus. The old `/plugins/`
+and retired advertising product landing page point there. The site hosts Andrum
+at `/andrum/` with its own styling, audio demos, installers and store. The public
+Blick and Sortopus sites are maintained separately. Keep existing product
+redirects, download URLs, measurement and historical privacy disclosures intact.
+
+## Statistics and product history
+
+The following notes document past releases, including discontinued software.
+Check the current source for live product behaviour, pricing and configuration.
+
 - **Statistics** (`stats.js`, loaded by every page, and `stats-collector.gs`): the site counts itself, without cookies or anything that identifies a visitor, so there is no cookie question for it.
   - `stats.js` sends each count to a Google Apps Script web app (its `/exec` address is `COLLECTOR` at the top). It counts page views (missing pages as 404); visits, a page view that came from outside the site, with the source (the referring site or `utm_source`), `utm_campaign`, time zone, device, browser, system and language; arrivals at Andrum or Colobri from the rest of the site; the time a page is in view; and clicks on downloads, Buy (also Andrum's in-app Buy, which opens `/andrum/buy/`), Tell me when it's on sale, e-mail links and links out.
   - `stats-collector.gs` is the script's source. It is attached to the Google Sheet "Statistik för davidhjalmarlindberg.com" in David's Google Drive and writes daily totals to its first tab, Data (day, part of the site, measure, key, count, seconds). Once a day it adds equal rows together and turns days older than 120 days into months. To change it, paste the file into the sheet's Extensions > Apps Script, save, and deploy a new version of the same web app (Deploy > Manage deployments > Edit > Version: New version), so the address in `stats.js` stays.
   - The dashboard is a Claude artifact, made from the Dashboard type, that reads the sheet through David's Google Drive connector.
   - `?stats=off` on any page stops the counting in that browser, `?stats=on` starts it again, and `?stats=test` sends that page's counts to the sheet's Test tab.
-  - New pages need `<script src="/stats.js" defer></script>` in their head (and, if they use `style.css`, `<script src="/main.js" defer></script>` and the one-line clock script for the glow, copied from any other page).
+  - New portfolio pages load `/stats.js`, `/main.js` and `/style.css`.
 - **The download first, then tips by e-mail** (`download-gate.js`, from 1 Dec 2026, David: "ladda ner först, e-post efteråt", for Andrum, Blick, Ordna and Pilka): a trial download starts at once. Then the visitor is offered a few short e-mails with tips for the first days and a reminder before the trial ends; an address is optional. On the download pages (`blick/download/`, `ordna/download/`, `pilka/download/`) the offer sits under "Your download is starting" (`DownloadGate.run` with `after`); Andrum's Download for Mac and for Windows download as plain links and a dialog offers the tips a moment later. Andrum's "Send the link to my computer" (`data-gate-mailto`, on a phone) still asks first. The address goes to the sheet as before and to Pilka's trial system (Napp), which sends the e-mails: each product is a site there (Andrum, Ordna, Blick `nk_4279ce7d0111d319bcd4bd`, Pilka `nk_11da85e8d38c7ba359cc21`), with its own welcome mail, tips by what the visitor answers, and what happens after the trial. Each product's pages load its Napp script. The text below is how it was before.
 - **An e-mail address before a trial download** (`download-gate.js`, 17 Nov 2026): David asked for the address of everyone who downloads a trial. Andrum's Download for Mac, Download for Windows and, on a phone, Send the link to my computer (links marked `data-gate="Andrum"`) first open a small dialog: the address, the button with the link's own words, and a line saying the address is for following up on the trial and for news now and then, linking to Privacy. (The first hour it had an unticked box for news; David took it out the same day: he wants to be able to send news to everyone.) The download starts the moment the address is in. On a phone the link to the computer then goes to the visitor's own address (`data-gate-mailto`). `/lika/download/` shows the same form in the page itself (`DownloadGate.run` with `mount`) before it forwards to the app; the Lika product page's Download the free trial goes there.
   - The address goes to the stats collector's web app (the same `/exec` address as `stats.js`), and `stats-collector.gs` writes one row per download to the tab **E-post** in the sheet "Statistik för davidhjalmarlindberg.com": Tid, E-post, Produkt, Fil, Källa, Kampanj, Sida. Rows are never added up or removed. `?stats=test` sends them to "E-post test". A hidden field catches robots, whose addresses are not sent.
@@ -43,7 +65,7 @@ Plain HTML, CSS and JavaScript with no build step. Served by GitHub Pages from t
 - **Colobri's type**: SF Pro through the system font, with Inter (`fonts/inter-var-latin.woff`, SIL Open Font Licence in `fonts/OFL.txt`) on other devices.
 - **Images**: front-page images in `img/work/`, each project's gallery in `img/<project>/`.
 - **The Music page** (`dj/`, named Music since David renamed its tile on the front page) plays the Borderland 2026 set through SoundCloud's own player, in its artwork view (`visual=true`), which suits the dark page.
-- **Voice**: the site speaks in the first person on every page. `DESIGN.md`, part 11, has the rules for its texts.
+- The portfolio uses the first person throughout. See [design notes](DESIGN.md).
 
 ## Fladder: taken off the site (8 Dec 2026)
 

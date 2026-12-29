@@ -1,16 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found — David Hjalmar Lindberg</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c0c0b">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="/style.css">
-<script>/* the glow keeps time with the clock, so it is the same on every page (see style.css) */
-document.documentElement.style.setProperty('--t', Date.now() / 1000 % 86400);</script>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=grid-1">
 <script>
 /* the color grading app's old addresses go to Blick, which it became */
 (function () {
@@ -25,43 +24,46 @@ document.documentElement.style.setProperty('--t', Date.now() / 1000 % 86400);</s
 })();
 </script>
 <script src="/stats.js" defer></script>
-<script src="/main.js" defer></script>
+<script src="/main.js?v=grid-1" defer></script>
 </head>
-<body>
+<body class="404">
+<a href="#main" class="skip">Skip to content</a>
 <header class="masthead wrap">
-  <a class="wordmark" href="/">David Hjalmar Lindberg</a>
-  <nav aria-label="Main navigation">
-    <a href="/#work">Selected work</a>
-    <div class="menu">
-      <a href="/software/">Software</a>
-      <div class="menu-list">
-        <a href="/andrum/">Andrum</a>
-        <a href="https://blickcolor.com/">Blick</a>
-        <a href="https://sortopus.com">Sortopus</a>
-        <a href="https://pilkoo.com/">Pilkoo</a>
-      </div>
-    </div>
+  <a class="wordmark" href="/" aria-label="David Hjalmar Lindberg home">David Hjalmar Lindberg</a>
+  <nav aria-label="Main navigation" id="navigation">
+    <a href="/#work">Work</a>
+    <a href="/software/">Software</a>
     <a href="/#about">About</a>
-    <a href="#contact">Contact</a>
   </nav>
-  <span class="location">Stockholm, Sweden</span>
+  <a class="contact-link" href="#contact">Contact</a>
+  <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open menu" hidden>Menu</button>
 </header>
 
-<main class="lost wrap">
-  <h1>This world doesn’t exist.</h1>
-  <p>The page has moved, or it was never built.</p>
-  <p class="links"><a href="/">Go to the front page</a></p>
+<main id="main" class="lost wrap">
+  <h1>Page not found</h1>
+  <p>Check the address or return to the portfolio.</p>
+  <p class="links"><a class="text-link" href="/">Back to the portfolio</a></p>
 </main>
 
 <footer class="footer wrap" id="contact">
+  <div class="foot-head">
+    <h2 class="eyebrow">Contact</h2>
+    <a href="#top" class="round" aria-label="Back to top"><span class="icon arrow-up" aria-hidden="true"></span></a>
+  </div>
+  <div class="inquiries">
+    <a class="text-link" href="mailto:me@davidhjalmarlindberg.com?subject=Film%20and%20creative%20direction">Creative direction</a>
+    <a class="text-link" href="mailto:me@davidhjalmarlindberg.com?subject=Immersive%20installation">Installations</a>
+    <a class="text-link" href="mailto:me@davidhjalmarlindberg.com?subject=Speaking%20invitation">Speaking</a>
+    <a class="text-link" href="mailto:me@davidhjalmarlindberg.com?subject=Sauna%20ceremony">Sauna ceremonies</a>
+  </div>
   <div class="contact-line">
-    <p class="eyebrow">For collaborations &amp; conversations</p>
-    <button class="copy" type="button" data-done="Copied" aria-live="polite" hidden>Copy address</button>
     <a class="email" href="mailto:me@davidhjalmarlindberg.com">me@davidhjalmarlindberg.com</a>
+    <button class="copy" type="button" aria-live="polite" hidden><span class="icon copy" aria-hidden="true"></span><span>Copy address</span></button>
   </div>
   <div class="colophon">
-    <span>© 2026 David Hjalmar Lindberg<br>David HJ Lindberg AB · org.nr 559291-3353 · <a href="/privacy/">Privacy</a></span>
-    <span>Based in Stockholm, working worldwide</span>
+    <span>© 2026 David HJ Lindberg AB <span>· 559291-3353</span></span>
+    <span>Stockholm, Sweden</span>
+    <a href="/privacy/">Privacy</a>
   </div>
 </footer>
 </body>
